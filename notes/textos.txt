@@ -1,0 +1,54 @@
+0 2 	· 	T I P O G R A F Í A S
+TIPOGRAFÍAS
+H 1
+ATLAS FC A n t o n 	R E G U L A R 	9 6 / 1 0 0 / 0
+M Ó V I L 	4 6 / 5 0 / 0
+H 2
+PRÓXIMO PARTIDO A n t o n 	R E G U L A R 	6 4 / 7 0 / 0 . 1
+M Ó V I L 	3 4 / 3 8 / 0 . 1
+H 3
+NOMBRE DEL JUGADOR B E B A S 	N E U E 	r 	6 4 / 7 0 / 0 . 1
+M Ó V I L 	5 8 / 6 2 / 0 . 1
+H 4
+NOMBRE DEL JUGADOR B E B A S 	N E U E 	R E G U L A R 	4 8 / 5 2 / 0 . 5
+M Ó V I L 	3 6 / 4 0 / 0 . 5
+H 5
+H 6
+JERSEY OFICIAL
+MÉXICO
+B E B A S 	N E U E 	R E G U L A R 	3 2 / 2 4 / 0
+S A I R A 	C O N D E S E D 	B O L D 	3 2 / 3 4 / 0
+M Ó V I L 	2 6 / 3 4 / 0
+M Ó V I L 	2 6 / 3 0 / 0
+T I T L E 	1 PRECIO DEL PRODUCTO B E B A S 	N E U E 	R E G U L A R 	2 8 / 3 0 / 0
+M Ó V I L 	2 0 / 2 4 / 0
+T I T L E 	2 GOLEADORES S A I R A 	C O N D E S E D 	B O L D 	2 2 / 2 0 / 0
+M Ó V I L 	1 8 / 2 2 / 0
+T I T L E 	3 COMPRAR AHORA S A I R A 	C O N D E S E D 	B O L D 	1 6 / 1 8 / 0 . 5
+M Ó V I L 	1 4 / 1 8 / 0 . 5
+P R E T I T L E
+T A G S 	B O L D
+AMERICA 1- 2 CRUZ AZUL
+J O R N A D A 	1 6 	C L A U S U R A 	2 0 2 6 J E T B R A I N S 	M O N O 	E X T R A B O L D 	1 2 / 1 4 / 2
+S A I R A 	C O N D E S E D 	B O L D 	1 2 / 1 4 / 1
+M Ó V I L 	1 0 / 1 2 / 2
+M Ó V I L 	1 0 / 1 2 / 1
+T A G S
+B O D Y 	R
+C A P T I O N
+B O D Y 	S M A L L
+JORNADA 	16 	CLAUSURA 	2026
+El club fue fundado el 15 de agosto
+Foto: Atlas FC Estadio Jalisco
+J O R N A D A 	1 6 	C L A U S U R A 	2 0 2 6
+J E T B R A I N S 	M O N O 	R E G U L A R 	1 2 / 1 4 / 2
+J E T B R A I N S 	M O N O 	R E G U L A R 	8 / 1 0 / 3
+I N T E R 	R E G U L A R 	1 4 / 1 8 / 0
+I N T E R 	R E G U L A R 	1 2 / 1 4 / 0
+M Ó V I L 	1 0 / 1 2 / 2
+M Ó V I L 	1 2 / 1 6 / 0
+M Ó V I L 	1 2 / 1 4 / 0
+M Ó V I L 	8 / 1 0 / 3
+
+-- 1 of 1 --
+

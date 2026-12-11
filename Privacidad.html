@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Pol&iacute;tica de privacidad &middot; Atlas FC</title>
+<meta name="description" content="Política de privacidad y aviso de privacidad del sitio web AtlasFC.com.mx.">
+<meta property="og:title" content="Pol&iacute;tica de privacidad &middot; Atlas FC">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="menu2.css">
+<link rel="stylesheet" href="newsletter.css">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body class="atlas-dark">
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" fill="#0d0d0f"/><circle cx="120" cy="120" r="58" fill="#e2001a"/><text x="120" y="140" font-family="Helvetica,Arial,sans-serif" font-size="54" font-weight="700" fill="#fff" text-anchor="middle">V</text></svg></template>
+
+  <nav class="nav" data-comment-anchor="site-nav" aria-label="Navegación principal">
+    <!-- LEFT -->
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+
+    <!-- CENTER · BRAND -->
+    <a class="nav__brand" href="Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+
+    <!-- RIGHT -->
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- MOBILE ACTIONS · Tienda + Boletos (solo móvil) — centro;
+         se ocultan al hacer scroll hacia abajo y reaparecen al subir -->
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MENU DESPLEGABLE — fullscreen overlay
+       Toggle via .nav__hamburger; cierre con X, ESC o clic en backdrop
+       Mismo patrón que atlasfc.com.mx: 5 labels huge stack + panel contextual
+       Patrocinadores aparece en el panel IDLE (Destacados) con accent rojo
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="menu" id="site-menu" aria-hidden="true" inert>
+
+    <!-- TOP BAR -->
+    <header class="menu__topbar">
+      <a class="menu__shield" href="Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- BODY: primary labels + contextual panel -->
+    <div class="menu__body">
+
+      <!-- LEFT · Primary labels -->
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="Academia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT · Contextual panel -->
+      <div class="menu__panels">
+
+        <!-- IDLE · Destacados — visible cuando no hay hover o cuando se hover Tienda -->
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-corta-2627.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- VARONIL -->
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- FEMENIL -->
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- AFICIÓN -->
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- INTERNACIONAL -->
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- ACADEMIA -->
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="Academia.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Palmares.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- TIENDA -->
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+  </div><!-- /glow-band -->
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="Terminos.html">Términos y Condiciones</a></li>
+        <li><a href="Privacidad.html">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+
+  </aside>
+
+<main class="lg" data-screen-label="Política de privacidad" data-nav-theme="dark">
+  <header class="lg-head">
+    <div class="lg-wrap">
+      <span class="lg-eyebrow">Documentaci&oacute;n oficial</span>
+      <h1 class="lg-title">Pol&iacute;tica de privacidad</h1>
+      <p class="lg-lead">C&oacute;mo el Club trata y protege los datos personales de sus usuarios en AtlasFC.com.mx.</p>
+      <nav class="lg-tabs" aria-label="Documentos legales">
+        <a class="lg-tab" href="Terminos.html">T&eacute;rminos y condiciones</a>
+        <a class="lg-tab is-active" href="Privacidad.html" aria-current="page">Pol&iacute;tica de privacidad</a>
+      </nav>
+    </div>
+  </header>
+  <div class="lg-wrap lg-grid">
+    <aside class="lg-toc" aria-label="Contenido"><span class="lg-toc__label">Contenido</span><ol class="lg-toc__list"></ol></aside>
+    <article class="lg-doc">
+<div class="lg-intro"><p>Club de Futbol Rojinegros S.A. de C.V. (el "Club") está consciente de la importancia de proteger correctamente los Datos Personales de nuestros usuarios, y en atención a ello y de conformidad con lo establecido por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su Reglamento (las "Leyes"), el Club, con domicilio en Parcela 7 Z1 P2/6, Del Ejido Venta del Astillero, C.P. 45221, Zapopan, Jalisco, en su calidad de responsable de los datos personales, pone a su disposición el siguiente Aviso de Privacidad, a fin de que tenga pleno conocimiento sobre el tratamiento que se le dará a sus datos personales, así como facilitarle el ejercicio de los derechos que la Ley le otorga.</p><p>Esta política de privacidad es válida para el sitio web de AtlasFC.com.mx. La política de privacidad descrita a continuación corresponde a ATLAS FC, donde el manejo de la privacidad es fundamental. Hemos elaborado esta política para garantizar que su privacidad esté protegida en todo momento que use el sitio de AtlasFC.com.mx. Al usar el sitio web de ATLAS FC usted manifiesta estar de acuerdo con nuestra Política de Privacidad. Si no está de acuerdo con alguno de los términos, por favor no navegue en este sitio web.</p><p>Usted y todos los aficionados al equipo de futbol ATLAS FC, o al futbol en general, pueden visitar la mayoría de las páginas de nuestro sitio sin proporcionarnos ninguna información personal. Sin embargo, para acceder a ciertos módulos y funcionalidades del sitio web AtlasFC.com.mx deberá proporcionar sus datos personales, o hacer login a través de las aplicaciones de Social Login de Facebook o Twitter, sin que esto implique que ATLAS FC podrá publicar contenido en dichas redes sociales sin consentimiento del usuario.</p><p>De igual manera, usted y todos los aficionados al equipo de futbol ATLAS FC, o al futbol en general, podrán realizar los pagos de algún producto que estén interesados en comprar (boletos, playeras, etc.), para lo cual será necesario utilizar cualquiera de los métodos de pago disponibles, donde deberá proporcionar sus datos personales, sin que esto implique que ATLAS FC tenga acceso a dichos datos, ya que dicha información es única y exclusivamente manejada y administrada por los sistemas de pago.</p><p>Al utilizar este sitio, es probable que rastreemos automáticamente cierta información, como su IP. Muchos sitios reúnen dicha información con un propósito analítico. Si decide difundir información personal utilizando cualquiera de nuestros medios de comunicación, como mensajes electrónicos, la información personal que divulgue será su responsabilidad. Nos reservamos el derecho de eliminar las cuentas de los usuarios que utilicen este sitio sin acatar nuestras condiciones de uso.</p></div>
+<section class="lg-sec" id="datos"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Datos personales tratados</h2><p>ATLAS FC no recopila datos de identificación personal sobre los individuos, excepto cuando estos suministran dicha información de manera voluntaria, al registrarse en el sitio web de AtlasFC.com.mx, al hacer Social Login a través de las aplicaciones de Facebook o Twitter, al registrarse para recibir el newsletter de ATLAS FC o al enviar correo electrónico u otra comunicación dirigida a ATLAS FC. Los Datos Personales que recopilamos de nuestros usuarios en nuestro sitio son: nombre, apellidos, correo electrónico, cuenta de Twitter, cuenta de Facebook, fecha de nacimiento, teléfono y género. En caso de no contar con los datos señalados, el usuario no podrá dejar sus datos para recibir los servicios para los que fueron requeridos. Los datos de identificación personal recopilados por ATLAS FC no se venderán ni serán suministrados a terceros sin el consentimiento del usuario.</p><p>A pesar de su política general de no divulgar los datos de identificación personal a terceros, es posible que ATLAS FC divulgue dicha información en situaciones como las siguientes:</p><p>a) Cuando ATLAS FC tenga motivos para creer que la divulgación de dicha información es necesaria para identificar, comunicarse con, o emprender una acción legal en contra de alguien que pudiera estar perjudicando u obstaculizando los derechos o la propiedad de ATLAS FC;</p><p>b) Según lo requiera la ley (tenga en cuenta que, bajo determinadas circunstancias, es posible que los datos personales deban divulgarse debido a citaciones, mandamientos u órdenes judiciales);</p><p>c) Según lo indicado de otra manera por ATLAS FC en el sitio web de www.Atlasfc.com.mx, donde solo se utiliza información personal para fines específicos. La información que usted proporcione se mantendrá confidencial y se utilizará para dar soporte a su relación con ATLAS FC.</p></section>
+<section class="lg-sec" id="finalidades"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Finalidades del tratamiento</h2><p>Los Datos Personales que usted proporcione al momento de su ingreso y/o registro al sitio web tienen como finalidad proporcionar información en relación con el equipo de fútbol propiedad de ATLAS FC, como venta de boletos, programa de abonados, fechas de partidos, concursos, trivias, dinámicas, votaciones, promociones y eventos especiales organizados por ATLAS FC, sus empresas controladoras, filiales, subsidiarias y/o relacionadas. ATLAS FC podrá solicitar y/o recabar, a través del sitio web, Facebook, Twitter y otros medios, los Datos Personales señalados en el punto anterior, y para los fines señalados en el presente apartado, así como para dar cumplimiento a disposiciones legales que así lo establezcan.</p><p>En caso de que usted no desee que sus Datos Personales sean tratados para las finalidades comerciales y de promoción antes descritas, podrá contactarnos en cualquier momento para limitar dicho tratamiento, a través de nuestro correo electrónico <a href="mailto:juridico@orlegi.mx">juridico@orlegi.mx</a> o directamente en nuestras oficinas ubicadas en Patria 2300-A, Atlas Colomos, en Zapopan, Jalisco.</p></section>
+<section class="lg-sec" id="seguridad"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Mecanismos de seguridad</h2><p>Para garantizar el correcto resguardo de sus Datos Personales y para dar pleno cumplimiento a las obligaciones que la ley establece en la materia, se hace de su conocimiento que el Club ATLAS FC, a través de su proveedor de desarrollo de sitio web, tiene implementadas las medidas de seguridad necesarias y suficientes para la correcta protección de sus datos. De igual manera, ATLAS FC expresa que los datos personales recopilados por herramientas externas, como en el caso de Mailchimp para el newsletter, son tratados directamente por Mailchimp, por lo que ATLAS FC se deslinda de la responsabilidad por robo de información atribuible a dicha marca o institución.</p></section>
+<section class="lg-sec" id="consentimiento"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Consentimiento</h2><p>El ingreso y/o registro a través del sitio web y/o por otros medios implica el consentimiento pleno y sin reservas de los usuarios para el tratamiento de sus Datos Personales de acuerdo con el presente Aviso de Privacidad. El titular de los Datos Personales manifiesta que es mayor de edad a la fecha en que se proporcionen los mismos y que cuenta con plena capacidad jurídica.</p><p>En caso de que, como excepción, se traten datos personales de menores de edad o de personas que se encuentren en estado de interdicción o incapacidad establecida por la ley, no se recabarán Datos Personales de dichos titulares sin contar con el consentimiento previo de la persona que ejerce la patria potestad o, en su caso, del tutor o representante legal, de conformidad con las reglas de representación aplicables para cada caso en específico. Si ATLAS FC, por algún error humano o técnico, o por inadvertencia del titular, llegara a recopilar Datos Personales de menores de edad o incapaces, dichos datos serán eliminados de las bases de datos que los contengan en cuanto se tenga conocimiento de ello.</p></section>
+<section class="lg-sec" id="arco"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Derechos ARCO y revocación del consentimiento</h2><p>Usted puede ejercer ante ATLAS FC, en cualquier momento, sus derechos de acceso, rectificación, cancelación y oposición al tratamiento de sus Datos Personales mediante solicitud que podrá presentar por escrito directamente en nuestras oficinas ubicadas en Patria 2300-A, Atlas Colomos, en Zapopan, Jalisco, en un horario de 9:00 a.m. a 1:00 p.m., o en cualquier momento a través de nuestro correo electrónico <a href="mailto:juridico@orlegi.mx">juridico@orlegi.mx</a>.</p><p>Dicha solicitud deberá contener por lo menos: (i) nombre y domicilio, u otro medio para comunicarle la respuesta a su solicitud; (ii) los documentos que acrediten fehacientemente su identidad o, en su caso, la representación legal; (iii) la descripción clara y precisa de los datos personales respecto de los que revoca su consentimiento para el tratamiento; (iv) la manifestación expresa para revocar su consentimiento al tratamiento de sus datos personales y, por tanto, para que se suspenda su uso; y (v) cualquier otro elemento que facilite la localización de los datos personales.</p><p>Es importante aclarar que, en caso de que sea requerido por ley, no en todos los casos podremos atender su solicitud para cancelar sus Datos Personales, oponerse al tratamiento o revocar su consentimiento. El usuario deberá considerar que, para ciertos fines, la revocación de su consentimiento implicará la suspensión del servicio o la conclusión de la relación con el Club.</p></section>
+<section class="lg-sec" id="transferencias"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Transferencias</h2><p>El Club podrá transferir sus Datos Personales a sus empresas filiales, subsidiarias y/o relacionadas, para las finalidades comerciales y de promoción descritas en el presente Aviso de Privacidad. En dicho supuesto, le informamos que ATLAS FC adoptará las medidas necesarias para que las personas que tengan acceso a sus datos personales cumplan con la presente política de privacidad, así como con los principios de protección de datos personales establecidos en la Ley.</p></section>
+<section class="lg-sec" id="exclusion"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Exclusión de responsabilidad del sitio</h2><p>El sitio podrá contener hipervínculos, banners y/o secciones que, al ser utilizados por los usuarios, llevarán a otros sitios de internet que podrían ser propiedad de terceros. Los Datos Personales que los usuarios lleguen a proporcionar a través de otros sitios de internet no se encuentran contemplados en el presente Aviso de Privacidad y su tratamiento no es responsabilidad de ATLAS FC. Dado lo anterior, se recomienda verificar los Avisos de Privacidad publicados y aplicables a dichos sitios de internet.</p><p>El Club hace de su conocimiento que algunos servicios del sitio web podrían incluir foros de discusión a través de Facebook, Twitter u otros medios, por lo que los Datos Personales que se revelen a través de dichos medios podrán, en algunos casos, ser accesibles por terceras personas. Por ello, ATLAS FC no será responsable por el uso, publicación, revelación y/o divulgación que se haga respecto de los Datos Personales usados, publicados, revelados y/o divulgados a través de los medios antes enunciados. Se solicita y recomienda ser extremadamente cuidadoso y responsable con toda información de carácter personal que se proporcione en dichos medios.</p></section>
+<section class="lg-sec" id="cambios"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Cambios al Aviso de Privacidad</h2><p>El Club se reserva el derecho de cambiar en cualquier momento el presente Aviso de Privacidad. Cualquier cambio al presente Aviso de Privacidad le será notificado por cualquiera de los canales autorizados por las Leyes para tal efecto.</p></section>
+<section class="lg-sec" id="aceptacion"><h2 class="lg-sec__t"><span class="lg-sec__n"></span>Aceptación de la política</h2><p>Al usar el sitio de ATLAS FC, usted indica que acepta esta política de privacidad. Si no acepta esta política, no utilice el sitio web de ATLAS FC. El uso continuo del sitio web de ATLAS FC implica que usted acepta esta política y cualquier modificación de la misma. El sitio web de ATLAS FC se reserva el derecho de cambiar esta política en cualquier momento. Esta política no crea ningún derecho legal o contractual, ni pretende hacerlo, en nombre de ninguna institución ni en beneficio de ninguna institución.</p></section>
+      <p class="lg-updated">Club de Futbol Rojinegros S.A. de C.V. &middot; AtlasFC.com.mx</p>
+    </article>
+  </div>
+</main>
+<template id="lg-unused">
+<div class="vis">
+
+  <!-- ═══ 01 · HERO ═════════════════════════════════════════════ -->
+  <header class="vis-hero" data-screen-label="01 Hero" data-nav-theme="dark">
+    <div class="vis-hero__media">
+      <img class="vis-hero__bg hero-bg-slide is-active" src="assets/visorias-1.avif" alt="Juveniles rojinegros festejando en una visoria">
+      <img loading="lazy" decoding="async" class="vis-hero__bg hero-bg-slide" src="assets/visorias-3.avif" alt="Celebración de gol en fuerzas básicas">
+      <img loading="lazy" decoding="async" class="vis-hero__bg hero-bg-slide" src="assets/visorias-4.avif" alt="Cuarteto rojinegro tras el partido">
+      <img loading="lazy" decoding="async" class="vis-hero__bg hero-bg-slide" src="assets/visorias-5.avif" alt="Portero de fuerzas básicas">
+    </div>
+    <div class="vis-hero__body">
+      <span class="vis-eyebrow">Afici&oacute;n &middot; Visorias</span>
+      <h1 class="vis-hero__title">Tu camino <br class="vis-br-m">empieza aqu&iacute;</h1>
+      <p class="vis-hero__sub">Procesos oficiales de evaluaci&oacute;n para formar parte de las Fuerzas B&aacute;sicas Rojinegras.</p>
+      <a class="vis-btn vis-btn--red" href="#convocatorias" style="margin-top:6px"><span>Ver convocatorias</span><svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+    </div>
+  </header>
+
+  <!-- ═══ 02 · GRATUIDAD ════════════════════════════════════════ -->
+  <section class="vis-free" aria-labelledby="visFreeTitle" data-screen-label="02 Gratuidad">
+    <div class="vis-free__inner">
+      <h2 class="vis-free__claim" id="visFreeTitle">Todas las visorias oficiales de Atlas FC son gratuitas</h2>
+      <p class="vis-free__note">El club nunca solicita pagos, dep&oacute;sitos ni intermediarios.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 03 · CONVOCATORIAS ════════════════════════════════════ -->
+  <section class="vis-sec" id="convocatorias" data-screen-label="03 Convocatorias" aria-labelledby="visConvosTitle">
+    <div class="vis-wrap">
+      <div class="vis-in">
+        <span class="vis-eyebrow"><span class="vis-eyebrow__n">03</span> Convocatorias</span>
+        <h2 class="vis-title" id="visConvosTitle">Procesos vigentes</h2>
+        <p class="vis-sub">Encuentra tu categor&iacute;a, prepara todo y ven a demostrar tu talento.</p>
+      </div>
+      <div id="visConvos"></div>
+      <p class="vis-form__msg" id="visRegMsg" style="margin-top:14px"></p>
+    </div>
+  </section>
+
+  <div class="glow-band glow-band--ruled">
+  <!-- ═══ 04 · CÓMO FUNCIONA ════════════════════════════════════ -->
+  <section class="vis-sec" data-screen-label="04 Cómo funciona" aria-labelledby="visStepsTitle">
+    <div class="vis-wrap">
+      <div class="vis-in">
+        <span class="vis-eyebrow"><span class="vis-eyebrow__n">04</span> El proceso</span>
+        <h2 class="vis-title" id="visStepsTitle">C&oacute;mo funciona</h2>
+      </div>
+      <div class="vis-steps" id="visSteps"></div>
+    </div>
+  </section>
+
+  <!-- ═══ 04b · BANDA DE FOTOS ══════════════════════════════════ -->
+  <section class="vis-band" aria-label="Visorias Atlas" data-screen-label="04b Fotos">
+    <button type="button" class="vis-band__cell" data-lb aria-label="Ver foto: Juveniles rojinegros festejando en una visoria"><img loading="lazy" decoding="async" class="vis-band__img" src="assets/visorias-2.avif" alt="Juveniles rojinegros festejando en una visoria"><span class="vis-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+    <button type="button" class="vis-band__cell" data-lb aria-label="Ver foto: Celebración de gol en fuerzas básicas"><img loading="lazy" decoding="async" class="vis-band__img" src="assets/visorias-3.avif" alt="Celebración de gol en fuerzas básicas"><span class="vis-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+    <button type="button" class="vis-band__cell" data-lb aria-label="Ver foto: Cuarteto rojinegro tras el partido"><img loading="lazy" decoding="async" class="vis-band__img" src="assets/visorias-4.avif" alt="Cuarteto rojinegro tras el partido"><span class="vis-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+    <button type="button" class="vis-band__cell" data-lb aria-label="Ver foto: Portero de fuerzas básicas"><img loading="lazy" decoding="async" class="vis-band__img" src="assets/visorias-5.avif" alt="Portero de fuerzas básicas"><span class="vis-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+  </section>
+
+  <!-- ═══ 05 · REQUISITOS ═══════════════════════════════════════ -->
+  <section class="vis-sec vis-sec--req" data-screen-label="05 Requisitos" aria-labelledby="visReqTitle">
+    <div class="vis-wrap">
+      <div class="vis-in">
+        <span class="vis-eyebrow"><span class="vis-eyebrow__n">05</span> Requisitos</span>
+        <h2 class="vis-title" id="visReqTitle">Qu&eacute; necesitas llevar</h2>
+      </div>
+      <div class="vis-req vis-in">
+        <div class="vis-req__col">
+          <span class="vis-req__label">Equipo</span>
+          <div id="visGear"></div>
+        </div>
+        <div class="vis-req__col">
+          <span class="vis-req__label">Documentos</span>
+          <div id="visDocs"></div>
+          <a class="vis-btn vis-btn--red vis-btn--dl" href="https://cdn.prod.website-files.com/69fcf3ea92d2cdb9abbec2bb/6a960c0b7939e4b7f02af244_Responsiva_menores_Atlas_FC.pdf" target="_blank" rel="noopener" download><span>Descargar formato responsiva</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /glow-band -->
+
+  <!-- ═══ 06 · SEGURIDAD ════════════════════════════════════════ -->
+  <section class="vis-sec vis-sec--ruled vis-sec--ruled-inset" data-screen-label="06 Seguridad" aria-labelledby="visSafeTitle">
+    <div class="vis-wrap">
+      <div class="vis-in">
+        <span class="vis-eyebrow"><span class="vis-eyebrow__n">06</span> Seguridad</span>
+        <h2 class="vis-title" id="visSafeTitle">Cuidado con el fraude</h2>
+      </div>
+
+      <div class="vis-alert vis-in">
+        <p>Los jugadores detectados ser&aacute;n contactados <strong>&uacute;nicamente por personal autorizado</strong> del club. Nunca se solicita pago para continuar el proceso. No atiendas convocatorias de terceros no autorizados.</p>
+      </div>
+
+      <div class="vis-denuncia" id="visDenuncia">
+        <button type="button" class="vis-denuncia__btn" aria-expanded="false">
+          &iquest;Te pidieron dinero o sospechas de una visoria falsa?
+          <svg class="vis-denuncia__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="vis-denuncia__body">
+          <form class="vis-form" id="visDenunciaForm">
+            <div class="vis-form__row">
+              <label class="vis-field"><span class="vis-field__l">Nombre</span><input class="vis-input" type="text" required></label>
+              <label class="vis-field"><span class="vis-field__l">Correo</span><input class="vis-input" type="email" required></label>
+              <label class="vis-field"><span class="vis-field__l">Ciudad</span><input class="vis-input" type="text"></label>
+            </div>
+            <label class="vis-field"><span class="vis-field__l">Qu&eacute; pas&oacute;</span><textarea class="vis-textarea" required placeholder="Cu&eacute;ntanos qui&eacute;n te contact&oacute;, por d&oacute;nde y qu&eacute; te pidieron."></textarea></label>
+            <button type="submit" class="vis-btn vis-btn--red"><span>Enviar reporte</span><svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></button>
+            <p class="vis-form__msg" id="visDenunciaMsg"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 07 · FAQ ══════════════════════════════════════════════ -->
+  <section class="vis-sec vis-sec--faq" data-screen-label="07 FAQ" aria-labelledby="visFaqTitle">
+    <div class="vis-wrap">
+      <div class="vis-in">
+        <span class="vis-eyebrow"><span class="vis-eyebrow__n">07</span> Preguntas</span>
+        <h2 class="vis-title" id="visFaqTitle">Dudas frecuentes</h2>
+      </div>
+      <div class="vis-faq" id="visFaq"></div>
+    </div>
+  </section>
+
+  <div class="glow-band glow-band--ruled vis-glow-news">
+  <!-- ═══ 08 · CIERRE ═══════════════════════════════════════════ -->
+  <section class="vis-sec" data-screen-label="08 El camino" aria-labelledby="visCaminoTitle">
+    <div class="vis-wrap">
+      <div class="vis-in">
+        <span class="vis-eyebrow"><span class="vis-eyebrow__n">08</span> El camino</span>
+        <h2 class="vis-title" id="visCaminoTitle">D&oacute;nde te deja una visoria</h2>
+      </div>
+      <div class="vis-camino vis-in">
+        <div class="vis-cnode vis-cnode--now">
+          <span class="vis-cnode__media"><img loading="lazy" decoding="async" src="assets/visorias-5.avif" alt="Portero rojinegro en una visoria"></span>
+          <span class="vis-cnode__n">01 &middot; Est&aacute;s aqu&iacute;</span>
+          <h3 class="vis-cnode__t">Visoria</h3>
+          <p class="vis-cnode__c">Una sesi&oacute;n de evaluaci&oacute;n frente a los visores del club.</p>
+        </div>
+        <div class="vis-cnode">
+          <span class="vis-cnode__media"><img loading="lazy" decoding="async" src="assets/visorias-3.avif" alt="Fuerzas básicas rojinegras en partido"></span>
+          <span class="vis-cnode__n">02</span>
+          <h3 class="vis-cnode__t">Fuerzas b&aacute;sicas</h3>
+          <p class="vis-cnode__c">Formaci&oacute;n diaria en Academia AGA, junto al primer equipo.</p>
+        </div>
+        <div class="vis-cnode">
+          <span class="vis-cnode__media"><img loading="lazy" decoding="async" src="assets/camino-primer-equipo.avif" alt="Jugadores del primer equipo rojinegro"></span>
+          <span class="vis-cnode__n">03</span>
+          <h3 class="vis-cnode__t">Primer equipo</h3>
+          <p class="vis-cnode__c">Debutar como rojinegro en el Estadio Jalisco.</p>
+        </div>
+      </div>
+      <div class="vis-cta vis-in">
+        <a class="vis-cta__card" href="Basicas.html"><span class="vis-cta__label">M&aacute;s acerca de Fuerzas B&aacute;sicas</span><svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+  <div class="vis-lb" id="visLb" aria-hidden="true" role="dialog" aria-label="Galería de fotos">
+    <button class="vis-lb__btn vis-lb__close" type="button" data-lb-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="vis-lb__btn vis-lb__prev" type="button" data-lb-prev aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <figure class="vis-lb__fig"><img class="vis-lb__img" alt=""></figure>
+    <button class="vis-lb__btn vis-lb__next" type="button" data-lb-next aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</template>
+
+  <section class="blog-news" id="newsletter" data-screen-label="08b Newsletter" data-nav-theme="dark" aria-labelledby="vis-news-title">
+    <div class="container">
+      <hr class="blog-news__rule" aria-hidden="true">
+      <div class="blog-news__inner">
+        <div class="blog-news__text">
+          <span class="blog-news__eyebrow">&Uacute;nete a la Fiel</span>
+          <h2 class="blog-news__title" id="vis-news-title">Recibe las noticias antes que nadie</h2>
+          <p class="blog-news__sub">Cr&oacute;nicas, entrevistas y novedades del universo rojinegro directo en tu correo.</p>
+        </div>
+        <a class="blog-news__btn" href="Unete.html">
+          <span>Unirme a la Fiel</span>
+          <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" data-screen-label="09 Footer" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__shield">
+          <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+          <span class="footer__anniv" aria-label="110 años del Atlas FC"><img class="footer__anniv-logo" src="assets/logo-110.svg" alt="110 años del Atlas FC"></span>
+        </div>
+
+        <div class="footer__socials">
+        <div class="footer-sox">
+          <div class="footer-sox__label">Atlas FC</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Atlas FC"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Atlas FC"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Instagram Atlas FC"><img src="assets/social-icons/instagram.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="TikTok Atlas FC"><img src="assets/social-icons/tiktok.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="YouTube Atlas FC"><img src="assets/social-icons/youtube.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Discord Atlas FC"><img src="assets/social-icons/discord.svg" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="footer-sox">
+          <div class="footer-sox__label">Profe Atlas</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Profe Atlas"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Profe Atlas"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="WhatsApp Profe Atlas"><img src="assets/social-icons/whatsapp.svg" alt=""></a></li>
+          </ul>
+        </div>
+        </div>
+
+        <a class="footer__caliente" href="https://www.caliente.mx" aria-label="Caliente.mx">
+          <img src="assets/caliente-logo.svg" alt="Caliente.mx">
+        </a>
+
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <nav class="footer__nav" aria-label="Enlaces del sitio">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Equipos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Home.html">Varonil</a></li>
+            <li><a href="Femenil.html">Femenil</a></li>
+            <li><a href="Basicas.html">Fuerzas B&aacute;sicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formaci&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Academia.html">Academias Atlas</a></li>
+            <li><a href="Internacional.html">Atlas Internacional</a></li>
+            <li><a href="CUJ.html">Centro Universitario</a></li>
+            <li><a href="Visorias.html">Visor&iacute;as</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Club</h3>
+          <ul class="footer-col__list">
+            <li><a href="Historia.html">Historia</a></li>
+            <li><a href="Palmares.html">Palmar&eacute;s</a></li>
+            <li><a href="Valores.html">Valores</a></li>
+            <li><a href="Patrocinadores.html">Patrocinadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Afici&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#programas">Atlas Kids</a></li>
+            <li><a href="Aficion.html">Manual del aficionado</a></li>
+            <li><a href="Blog.html">Noticias</a></li>
+            <li><a href="Unete.html">&Uacute;nete a la Fiel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Boletos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#estadio">Encuentra tu zona</a></li>
+            <li><a href="Aficion.html#asesores">Asesores</a></li>
+            <li><a href="Aficion.html#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Tienda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Jersey</a></li>
+            <li><a href="#">Cat&aacute;logo</a></li>
+            <li><a href="#">Novedades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Ayuda</h3>
+          <ul class="footer-col__list">
+            <li><a href="Privacidad.html">Pol&iacute;ticas de privacidad</a></li>
+            <li><a href="Terminos.html">T&eacute;rminos y condiciones</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span class="footer__copy">&copy; 2026 Atlas FC. Todos los derechos reservados.</span>
+          <div class="footer__powered">
+            <span class="footer__powered-label">Powered by <strong>Nuclea Studio</strong></span>
+            <span class="footer__version">Versi&oacute;n 4.0</span>
+          </div>
+        </div>
+        <img class="footer__prodi" src="assets/prodi-logo.avif" alt="PRODI Sports &amp; Entertainment Group">
+      </div>
+
+    </div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script src="chrome.js"></script>
+<script src="legal.js"></script>
+  <script>
+
+    /* ───── Menú móvil · botón "+" por entrada → dropdown con las
+       opciones secundarias. El título sigue navegando directo. ───── */
+    (function () {
+      var menu = document.getElementById('site-menu');
+      if (!menu) return;
+      var items = Array.prototype.slice.call(menu.querySelectorAll('.menu__item'));
+      items.forEach(function (item) {
+        var more = item.querySelector('.menu__more');
+        var name = item.dataset.menuItem;
+        if (!more) return;
+        var panel = menu.querySelector('[data-menu-panel="' + name + '"] .menu__sub-list');
+        if (!panel) { more.style.display = 'none'; return; }
+        more.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var drop = item.querySelector('.menu__drop');
+          if (!drop) {
+            drop = document.createElement('div');
+            drop.className = 'menu__drop';
+            drop.appendChild(panel.cloneNode(true));
+            item.appendChild(drop);
+          }
+          var open = item.classList.contains('is-expanded');
+          items.forEach(function (o) {
+            if (o === item) return;
+            o.classList.remove('is-expanded');
+            var b = o.querySelector('.menu__more');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          item.classList.toggle('is-expanded', !open);
+          more.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      /* Móvil · la banda de fotos rota como carrusel automático */
+      var band = Array.prototype.slice.call(document.querySelectorAll('.vis-band__cell'));
+      if (band.length > 1) {
+        band[0].classList.add('is-active');
+        var bi = 0, bandTimer = null;
+        var show = function (n) {
+          band[bi].classList.remove('is-active');
+          bi = (n + band.length) % band.length;
+          band[bi].classList.add('is-active');
+        };
+        var start = function () { bandTimer = setInterval(function () { show(bi + 1); }, 4000); };
+        var restart = function () { clearInterval(bandTimer); start(); };
+        start();
+        /* Cambio manual con el dedo */
+        var host = document.querySelector('.vis-band');
+        if (host) {
+          var x0 = null;
+          host.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+          host.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0;
+            x0 = null;
+            if (Math.abs(dx) < 40) return;
+            show(dx < 0 ? bi + 1 : bi - 1);
+            restart();
+          }, { passive: true });
+        }
+      }
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-bg-slide'));
+      if (slides.length < 2) return;
+      var i = 0;
+      setInterval(function () {
+        slides[i].classList.remove('is-active');
+        i = (i + 1) % slides.length;
+        slides[i].classList.add('is-active');
+      }, 6000);
+    })();
+  </script>
+<script>
+(function () {
+  var els = document.querySelectorAll('#newsletter');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-inview'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-inview'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script src="reveal.js"></script>
+<script src="menu2.js"></script>
+</body>
+</html>

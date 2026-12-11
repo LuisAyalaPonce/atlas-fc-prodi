@@ -1,0 +1,22 @@
+# Exports pesados y duplicados (viven solo en la carpeta original)
+*standalone*.html
+/export/
+/export-code/
+/export-noticias/
+/exports/
+/handoff_webflow/
+/screenshots/
+/scraps/
+/checkpoints/
+
+# Fuentes de imagen sin optimizar: siempre subir la versión .avif
+*.png
+*.jpg
+*.jpeg
+*.psd
+
+# Sistema
+.DS_Store
+Thumbs.db
+.thumbnail
+node_modules/

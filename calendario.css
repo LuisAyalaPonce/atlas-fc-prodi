@@ -1,0 +1,442 @@
+/* ═══════════════════════════════════════════════════════════════
+   CALENDARIO DEL TORNEO
+   · Banda compacta entre Agenda y Cintilla de resultados (altura tipo
+     newsletter). Abre un modal pop-up con las jornadas en tarjetas
+     estilo ticket (como el Mapa del Estadio).
+   · data-cal-vigente="false" oculta la info pero conserva el apartado.
+   Usada por Home.html (varonil) y Aficion.html.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Banda / apartado ─────────────────────────────────────────── */
+.cal-band { position: relative; z-index: 1; }
+@media (min-width: 1024px) { .cal-band { margin: clamp(32px, 4vw, 64px) 0; } }
+/* Varonil (Home): menos separación con las cards de Agenda Deportiva de arriba */
+@media (min-width: 1024px) {
+  body[data-screen-label="01 Home"] .cal-band { margin-top: clamp(12px, 1.6vw, 24px); }
+  body[data-screen-label="01 Home"] .cal-band__inner { padding-top: calc(clamp(42px, 4.8vw, 68px) - 20px); }
+}
+/* Varonil (Home) · móvil: el degradado arranca pegado al divisor (sin cintilla) */
+@media (max-width: 767px) {
+  body[data-screen-label="01 Home"] .cal-band { margin-bottom: 0; }
+}
+/* Varonil (Home) · el fondo de Noticias arranca pegado al divisor del calendario */
+@media (min-width: 1024px) {
+  body[data-screen-label="01 Home"] .cal-band { margin-bottom: 0; }
+}
+.cal-band__rule { border: 0; height: 1px; margin: 0; background: var(--atlas-border); }
+/* Divisor de cierre: full-bleed (fuera del container) y con aire extra.
+   Sustituye a la cintilla de resultados como separación de sección. */
+.cal-band__rule--edge { margin-top: clamp(26px, 3.2vw, 46px); }
+.cal-band__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(42px, 4.8vw, 68px) 0 clamp(16px, 2vw, 26px);
+  flex-wrap: wrap;
+}
+.cal-band__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  text-transform: uppercase;
+  color: var(--atlas-fg-2);
+  margin-bottom: 16px;
+}
+.cal-band__eyebrow::before { content: none; display: none; }
+.cal-band__title {
+  font-family: var(--font-display); word-spacing: var(--ws-title-lg);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-title-lg);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+  margin: 0;
+}
+.cal-band__sub {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--color-lead);
+  margin: 14px 0 0;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+.cal-band__title em { font-style: normal; color: var(--atlas-white); }
+/* El título también abre el modal cuando hay calendario vigente */
+.cal-band:not([data-cal-vigente="false"]) .cal-band__title {
+  cursor: pointer;
+  transition: color var(--dur-state) var(--ease-snap);
+}
+.cal-band:not([data-cal-vigente="false"]) .cal-band__title:hover { color: var(--atlas-red); }
+.cal-band__title:focus-visible { outline: 2px solid var(--atlas-red); outline-offset: 4px; }
+.cal-band__btn {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 52px;
+  /* Ancho reservado para la flecha: el botón no crece en hover */
+  padding: 0 40px;
+  border: 0;
+  border-radius: var(--r-btn);
+  cursor: pointer;
+  background: var(--atlas-red);
+  color: var(--atlas-white);
+  font-family: var(--font-mono);
+  font-weight: var(--fw-btn);
+  font-size: var(--fs-btn);
+  letter-spacing: var(--tr-btn);
+  text-transform: uppercase;
+  transition: background var(--dur-state) var(--ease-snap), transform var(--dur-state) var(--ease-snap);
+}
+.cal-band__btn:hover { background: var(--atlas-red-deep); transform: translateY(-1px); }
+/* Texto centrado; en hover se recorre y entra la flecha blanca */
+.cal-band__btn-label {
+  display: inline-block;
+  transition: transform var(--dur-panel) var(--ease-snap);
+}
+.cal-band__btn:hover .cal-band__btn-label,
+.cal-band__btn:focus-visible .cal-band__btn-label { transform: translateX(-9px); }
+.cal-band__btn svg {
+  position: absolute;
+  right: 22px;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;   /* centrado vertical sin depender del transform */
+  width: 13px;
+  height: 6px;
+  opacity: 0;
+  color: var(--atlas-white);
+  transform: translateX(-8px);
+  transition: opacity var(--dur-panel) var(--ease-snap),
+              transform var(--dur-panel) var(--ease-snap);
+}
+.cal-band__btn:hover svg,
+.cal-band__btn:focus-visible svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cal-band__btn-label, .cal-band__btn svg { transition: none; }
+}
+.cal-band__pending {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 24px;
+  border: 1px dashed var(--atlas-border-strong);
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  text-transform: uppercase;
+  color: var(--atlas-fg-3);
+}
+/* Vigencia: por defecto muestra el botón; "false" muestra el estado pendiente */
+.cal-band[data-cal-vigente="false"] .cal-band__btn { display: none; }
+.cal-band:not([data-cal-vigente="false"]) .cal-band__pending { display: none; }
+
+@media (max-width: 767px) {
+  .cal-band__inner { align-items: stretch; }
+  .cal-band__eyebrow { margin-bottom: 12px; }
+  .cal-band__btn,
+  .cal-band__pending { width: 100%; justify-content: center; }
+}
+
+/* ── Modal pop-up ─────────────────────────────────────────────── */
+.cal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--atlas-black);
+  display: none;
+  flex-direction: column;
+}
+.cal-modal.is-open { display: flex; }
+.cal-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid var(--atlas-border);
+  flex-shrink: 0;
+}
+.cal-modal__title {
+  font-family: var(--font-display); word-spacing: var(--ws-title);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+}
+.cal-modal__title small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  color: var(--atlas-fg-3);
+  margin-top: 5px;
+}
+.cal-modal__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--atlas-border-strong);
+  background: transparent;
+  color: var(--atlas-white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-state) var(--ease-snap), border-color var(--dur-state) var(--ease-snap);
+}
+.cal-modal__close svg { width: 20px; height: 20px; }
+.cal-modal__close:hover { background: var(--atlas-red); border-color: var(--atlas-red); }
+.cal-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(20px, 3vw, 44px) clamp(16px, 4vw, 48px) clamp(28px, 4vw, 56px);
+}
+
+/* ── Grid de tarjetas ─────────────────────────────────────────── */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 20px);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+@media (max-width: 920px) { .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cal-grid { grid-template-columns: 1fr; } }
+
+.cal-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 98px;
+  background: var(--atlas-black-raised);
+  /* Excepción al radio de card: la retícula del calendario va a escuadra */
+  border-radius: 0;
+  border: 1px solid var(--atlas-border);
+  overflow: hidden;
+}
+.cal-card__crest {
+  flex: 0 0 auto;
+  width: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--atlas-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+.cal-card__crest span {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  color: var(--atlas-white);
+}
+.cal-card__crest img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
+}
+.cal-card__main {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.cal-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cal-card__team {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  text-transform: uppercase;
+  color: var(--atlas-fg-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-card__jor {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  color: var(--atlas-fg-3);
+}
+.cal-card__when {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cal-card__date {
+  font-family: var(--font-sub);
+  font-weight: var(--fw-sub);
+  /* la fecha es el dato principal de la tarjeta: escala propia, no la de tags */
+  font-size: var(--fs-card-title);
+  line-height: var(--lh-card-title);
+  letter-spacing: var(--tr-card-title);
+  color: var(--atlas-white);
+}
+.cal-card__time {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-mono-lg);
+  color: var(--atlas-fg-2);
+}
+.cal-card__time--tbd {
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-data);
+  text-transform: uppercase;
+  color: var(--atlas-fg-3);
+}
+.cal-card__venue {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  text-transform: uppercase;
+  color: var(--atlas-fg-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-card__side {
+  flex: 0 0 auto;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cal-card__side span {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-tags);
+  color: var(--atlas-white);
+}
+.cal-card--local .cal-card__side { background: var(--atlas-red); }
+.cal-card--visita .cal-card__side { background: var(--atlas-surface-card); border-left: 1px solid var(--atlas-border); }
+
+/* ── Leyenda ──────────────────────────────────────────────────── */
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  flex-wrap: wrap;
+  max-width: 1320px;
+  margin: clamp(22px, 2.6vw, 34px) auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--atlas-border);
+}
+.cal-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sub);
+  font-weight: var(--fw-sub);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-title);
+  text-transform: uppercase;
+  color: var(--atlas-fg-1);
+}
+.cal-chip {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  color: var(--atlas-white);
+}
+.cal-chip--l { background: var(--atlas-red); }
+.cal-chip--v { background: var(--atlas-black); border: 1px solid var(--atlas-border-strong); }
+.cal-legend__note {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  text-transform: uppercase;
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  color: var(--atlas-fg-3);
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .cal-legend__note { margin-left: 0; flex-basis: 100%; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   BOTONES DE RELLENO SÓLIDO · el contenido no cambia en hover
+   El a:hover global del sistema tiñe el texto de rojo; sobre un
+   botón rojo eso hace desaparecer la etiqueta y la flecha.
+   Regla: texto e icono SIEMPRE blancos en reposo, hover y foco.
+   ═══════════════════════════════════════════════════════════════ */
+.cal-band__btn,
+.cal-band__btn:hover,
+.cal-band__btn:focus-visible,
+.cal-band__btn:active { color: var(--atlas-white); }
+.cal-band__btn svg,
+.cal-band__btn:hover svg,
+.cal-band__btn:focus-visible svg { color: var(--atlas-white); }
+.cal-band__btn svg path,
+.cal-band__btn:hover svg path,
+.cal-band__btn:focus-visible svg path { fill: currentColor; }
+
+/* ── Entrada del pop-up de calendario ─────────────────────────── */
+@keyframes calModalIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes calBarIn { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes calCardIn { 0% { opacity: 0; transform: translateY(28px) scale(0.94) rotateX(14deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes calCrestIn { from { opacity: 0; transform: scale(0.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes calLegendIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cal-modal.is-open { animation: calModalIn 260ms var(--ease-snap) both; }
+.cal-modal.is-open .cal-modal__bar { animation: calBarIn 420ms var(--ease-snap) 60ms both; }
+.cal-modal.is-open .cal-grid { perspective: 1200px; }
+.cal-modal.is-open .cal-card { animation: calCardIn 620ms var(--ease-snap) both; transform-origin: 50% 100%; }
+.cal-modal.is-open .cal-card__crest { animation: calCrestIn 520ms var(--ease-snap) both; animation-delay: inherit; }
+.cal-modal.is-open .cal-legend { animation: calLegendIn 420ms var(--ease-snap) 700ms both; }
+@media (min-width: 768px) {
+.cal-modal.is-open .cal-card:nth-child(1){animation-delay:var(--dur-micro)}.cal-modal.is-open .cal-card:nth-child(2){animation-delay:165ms}.cal-modal.is-open .cal-card:nth-child(3){animation-delay:210ms}.cal-modal.is-open .cal-card:nth-child(4){animation-delay:255ms}.cal-modal.is-open .cal-card:nth-child(5){animation-delay:300ms}.cal-modal.is-open .cal-card:nth-child(6){animation-delay:345ms}.cal-modal.is-open .cal-card:nth-child(7){animation-delay:390ms}.cal-modal.is-open .cal-card:nth-child(8){animation-delay:435ms}.cal-modal.is-open .cal-card:nth-child(9){animation-delay:480ms}.cal-modal.is-open .cal-card:nth-child(10){animation-delay:525ms}.cal-modal.is-open .cal-card:nth-child(11){animation-delay:570ms}.cal-modal.is-open .cal-card:nth-child(12){animation-delay:615ms}.cal-modal.is-open .cal-card:nth-child(13){animation-delay:660ms}.cal-modal.is-open .cal-card:nth-child(14){animation-delay:705ms}.cal-modal.is-open .cal-card:nth-child(15){animation-delay:750ms}.cal-modal.is-open .cal-card:nth-child(16){animation-delay:795ms}.cal-modal.is-open .cal-card:nth-child(17){animation-delay:840ms}.cal-modal.is-open .cal-card:nth-child(18){animation-delay:885ms}.cal-modal.is-open .cal-card:nth-child(19){animation-delay:930ms}.cal-modal.is-open .cal-card:nth-child(20){animation-delay:975ms}
+}
+@media (max-width: 767px) {
+  .cal-modal.is-open .cal-card { animation-duration: 420ms; animation-delay: 80ms; }
+  .cal-modal.is-open .cal-legend { animation-delay: var(--dur-state); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cal-modal.is-open, .cal-modal.is-open .cal-modal__bar, .cal-modal.is-open .cal-card, .cal-modal.is-open .cal-card__crest, .cal-modal.is-open .cal-legend { animation: none; }
+}
+
+/* ═══ Futura PT + Owners Text · tracking/interlineado Display y pesos Body ═══ */
+.cal-band__title{letter-spacing:var(--trf-h1);line-height:var(--lhf-h1);word-spacing:var(--wsf)}
+.cal-modal__title{font-weight:var(--fw-display-h3);letter-spacing:var(--trf-h3);line-height:var(--lhf-h3);word-spacing:var(--wsf)}
+/* Body · pesos */
+.cal-band__sub{font-weight:var(--fw-regular)}

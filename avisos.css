@@ -1,0 +1,122 @@
+/* Atlas FC · Avisos — micro sección + pop-up. Orden: tokens → home → calendario → avisos */
+
+/* ── Micro sección (misma lógica que la banda de Calendario) ── */
+.aviso-band { position: relative; z-index: 1; }
+.aviso-band__rule { border: 0; height: 1px; margin: 0; background: var(--atlas-border); }
+.aviso-band__inner { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: clamp(20px, 3vw, 48px); padding: clamp(28px, 3.2vw, 44px) 0 clamp(24px, 2.8vw, 40px); }
+.aviso-band__text { min-width: 0; flex: 1 1 420px; }
+.aviso-band__eyebrow { display: block; font-family: var(--font-mono); font-weight: var(--fw-regular); font-size: var(--fs-tags); letter-spacing: var(--tr-tags); text-transform: uppercase; color: var(--atlas-fg-2); margin-bottom: 12px; }
+.aviso-band__title { font-family: var(--font-display); word-spacing: var(--ws-title); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: var(--lh-title); letter-spacing: var(--tr-title); text-transform: uppercase; color: var(--atlas-white); margin: 0; text-wrap: balance; }
+.aviso-band__title[data-aviso-open] { cursor: pointer; transition: color var(--dur-state) var(--ease-snap); }
+.aviso-band__title[data-aviso-open]:hover { color: var(--atlas-red); }
+.aviso-band__title:focus-visible { outline: 2px solid var(--atlas-red); outline-offset: 4px; }
+.aviso-band__sub { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-lead); margin: 10px 0 0; }
+.aviso-band + .cal-band { margin-top: 0; }
+
+/* ── Pop-up ── */
+.aviso-pop {
+  position: fixed; inset: 0; z-index: var(--z-drawer);
+  display: grid; place-items: center; padding: clamp(16px, 3vw, 40px);
+  background: var(--atlas-veil-hard); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--dur-panel) var(--ease-snap), visibility 0s linear var(--dur-panel);
+  overscroll-behavior: contain;
+}
+.aviso-pop.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--dur-panel) var(--ease-snap); }
+.aviso-pop__card {
+  --aviso-ratio: 1290 / 780;   /* misma proporción que los banners de Boletos */
+  --aviso-img-h: min(372px, calc(100dvh - 300px));
+  position: relative; width: calc(var(--aviso-img-h) * 1290 / 780); max-width: 100%; min-width: min(300px, 100%);
+  border-radius: var(--r-lg); border: 1px solid var(--atlas-border); overflow: hidden;
+  background: var(--atlas-black-soft);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+  transform: translateY(24px) scale(0.97);
+  transition: transform 620ms var(--ease-soft);
+}
+.aviso-pop.is-open .aviso-pop__card { transform: none; }
+.aviso-pop__media { aspect-ratio: var(--aviso-ratio); overflow: hidden; background: var(--atlas-black); }
+.aviso-pop__media img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1200ms var(--ease-soft); }
+.aviso-pop.is-open .aviso-pop__media img { transform: none; }
+.aviso-pop__body { display: grid; gap: 8px; justify-items: center; text-align: center; padding: clamp(18px, 2vw, 24px); }
+.aviso-pop__title { font-family: var(--font-sub); font-weight: var(--fw-sub); font-size: var(--fs-sub-lg); line-height: var(--lh-sub); letter-spacing: var(--tr-title); text-transform: uppercase; color: var(--atlas-white); margin: 0; text-wrap: balance; }
+.aviso-pop__sub { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--atlas-fg-2); margin: 0; }
+.aviso-pop__btn { margin-top: 8px; }
+.aviso-pop__body > * { opacity: 0; transform: translateY(10px); transition: opacity 480ms var(--ease-snap), transform 480ms var(--ease-snap); }
+.aviso-pop.is-open .aviso-pop__body > * { opacity: 1; transform: none; }
+.aviso-pop.is-open .aviso-pop__title { transition-delay: 160ms; }
+.aviso-pop.is-open .aviso-pop__sub { transition-delay: 230ms; }
+.aviso-pop.is-open .aviso-pop__btn { transition-delay: 300ms; }
+.aviso-pop__close {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--atlas-border);
+  background: var(--atlas-surface-glass-soft); backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+  color: var(--atlas-white);
+  transition: background var(--dur-state) var(--ease-snap), border-color var(--dur-state) var(--ease-snap), transform var(--dur-state) var(--ease-snap);
+}
+.aviso-pop__close svg { width: 20px; height: 20px; }
+.aviso-pop__close:hover { background: var(--atlas-red); border-color: var(--atlas-red); transform: rotate(90deg); }
+.aviso-pop__close:focus-visible { outline: 2px solid var(--atlas-red); outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  .aviso-band__inner { align-items: stretch; }
+  .aviso-band .cal-band__btn { width: 100%; justify-content: center; }
+  .aviso-pop__card { --aviso-img-h: min(240px, calc(100dvh - 300px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aviso-pop, .aviso-pop__card, .aviso-pop__media img, .aviso-pop__body > * { transition: none; }
+}
+
+/* Botones de aviso · sin subrayado; en el pop-up la flecha va junto al texto (como Boletos) */
+.aviso-band .cal-band__btn, .aviso-pop__btn, .aviso-band .cal-band__btn:hover, .aviso-pop__btn:hover { text-decoration: none; }
+.aviso-pop__btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.aviso-pop__btn svg { position: static; opacity: 1; transform: none; width: 15px; height: auto; flex: none; }
+.aviso-pop__btn:hover .cal-band__btn-label, .aviso-pop__btn:focus-visible .cal-band__btn-label { transform: none; }
+.aviso-pop__btn:hover svg, .aviso-pop__btn:focus-visible svg { transform: translateX(3px); }
+.aviso-pop .aviso-pop__btn svg { position: static; opacity: 1; transform: none; }
+.aviso-pop .aviso-pop__btn:hover svg, .aviso-pop .aviso-pop__btn:focus-visible svg { opacity: 1; transform: translateX(3px); }
+
+/* Pop-up · zoom de la imagen al pasar el cursor */
+@media (hover: hover) {
+  .aviso-pop.is-open .aviso-pop__card:hover .aviso-pop__media img { transform: scale(1.05); transition: transform 900ms var(--ease-soft); }
+}
+/* Apartado fijo · título al tamaño de "Liga MX · Apertura 2026" */
+.aviso-band__title { font-size: var(--fs-h1); line-height: var(--lh-display); letter-spacing: var(--tr-title-lg); word-spacing: var(--ws-title-lg); }
+
+/* Pop-up · cuerpo negro total con velo de blur que se desvanece hacia arriba */
+.aviso-pop__card { background: var(--atlas-black); }
+.aviso-pop__body { position: relative; background: var(--atlas-black); }
+.aviso-pop__body::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(28px, 3vw, 44px); pointer-events: none;
+  background: linear-gradient(to top, var(--atlas-black) 0%, rgba(0,0,0,0) 100%);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, var(--atlas-black) 0%, transparent 100%); mask-image: linear-gradient(to top, var(--atlas-black) 0%, transparent 100%);
+}
+.aviso-pop__body > * { position: relative; }
+
+/* Pop-up · misma estructura que la card del Blog: tag rojo, título, fecha, botón */
+.aviso-pop__kicker { font-family: var(--font-mono); font-weight: var(--fw-bold); font-size: var(--fs-tags); letter-spacing: var(--tr-tags); text-transform: uppercase; color: var(--atlas-red); }
+.aviso-pop__sub { font-family: var(--font-mono); font-size: var(--fs-tags); letter-spacing: var(--tr-tags); text-transform: uppercase; color: var(--atlas-fg-2); }
+.aviso-pop.is-open .aviso-pop__kicker { transition-delay: 120ms; }
+.aviso-pop.is-open .aviso-pop__title { transition-delay: 190ms; }
+.aviso-pop.is-open .aviso-pop__sub { transition-delay: 250ms; }
+.aviso-pop.is-open .aviso-pop__btn { transition-delay: 320ms; }
+
+/* Pop-up · el card nunca rebasa la pantalla */
+.aviso-pop { grid-template-columns: minmax(0, 1fr); }
+.aviso-pop__card { justify-self: center; box-sizing: border-box; }
+@media (max-width: 767px) {
+  .aviso-pop { padding: 20px; }
+  .aviso-pop__card { width: 100%; max-width: 440px; min-width: 0; }
+  .aviso-pop__title { font-size: var(--fs-sub-md); }
+  .aviso-pop__body { padding: 18px 18px 20px; }
+  .aviso-pop__btn { width: 100%; }
+  .aviso-pop__close { top: 10px; right: 10px; }
+}
+
+/* ═══ Futura PT + Owners Text · tracking/interlineado Display y pesos Body ═══ */
+
+/* Body · pesos */
+.aviso-band__sub{font-weight:var(--fw-regular)}
+.aviso-pop__sub{font-weight:var(--fw-regular)}
+.aviso-band__title{letter-spacing:var(--trf-h1);line-height:var(--lhf-h1);word-spacing:var(--wsf)}

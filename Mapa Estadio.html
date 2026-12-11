@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>Mapa del Estadio Jalisco</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="aficion.css">
+<style>body{background:var(--atlas-black);margin:0}a{color:var(--atlas-white)}a:hover{color:var(--atlas-red)}.zona-modal{display:flex}</style>
+<template id="__bundler_thumbnail" data-bg-color="#000000"><svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="800" fill="#000"/><ellipse cx="600" cy="400" rx="260" ry="200" fill="none" stroke="#E90E12" stroke-width="40"/></svg></template>
+</head><body data-screen-label="Mapa del Estadio">
+<div class="zona-modal is-open" id="zona-modal-mapa" aria-hidden="false">
+    <div class="zona-modal__bar">
+      <span class="zona-modal__title">Mapa del Estadio Jalisco</span>
+      <button onclick="history.length>1?history.back():location.href='Aficion.html'" class="zona-modal__close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="zona-modal__body">
+      <div class="zona-modal__map">
+        <img src="assets/mapa-estadio-dark-v2.avif" alt="Mapa del Estadio Jalisco con zonas, accesos y servicios">
+      </div>
+      <aside class="zona-legend">
+        <div class="zona-legend__group">
+          <h4 class="zona-legend__title">Zonas</h4>
+          <ul class="zona-legend__list">
+            <li class="zlg" data-zone="vip-totalplay"><span class="zlg__dot" style="background:#2A6FDB"></span>VIP Total Play</li>
+            <li class="zlg" data-zone="san-matias"><span class="zlg__dot" style="background:#B89B71"></span>San Matías Premier</li>
+            <li class="zlg" data-zone="poniente-central"><span class="zlg__dot" style="background:#E8822A"></span>Poniente Central</li>
+            <li class="zlg" data-zone="lateral-poniente"><span class="zlg__dot" style="background:#54B23A"></span>Lateral Poniente</li>
+            <li class="zlg" data-zone="lateral-oriente"><span class="zlg__dot" style="background:#E2231A"></span>Lateral Oriente</li>
+            <li class="zlg" data-zone="cabecera-sur-familiar"><span class="zlg__dot" style="background:#6E4FC4"></span>A Cabecera Sur Familiar</li>
+            <li class="zlg" data-zone="corner"><span class="zlg__dot" style="background:#29A3DA"></span>Corner</li>
+            <li class="zlg" data-zone="cabecera-norte"><span class="zlg__dot" style="background:#B14FC0"></span>A Cabecera Norte</li>
+            <li class="zlg" data-zone="b-poniente"><span class="zlg__dot" style="background:#1E7C82"></span>B Poniente General</li>
+            <li class="zlg" data-zone="b-oriente"><span class="zlg__dot" style="background:#1E7A45"></span>B Oriente General</li>
+            <li class="zlg" data-zone="c-norte"><span class="zlg__dot" style="background:#8A3FB0"></span>C Norte General</li>
+            <li class="zlg" data-zone="ga-norte"><span class="zlg__dot" style="background:var(--atlas-black-raised);border:1px solid var(--atlas-surface-3)"></span>GA Norte</li>
+            <li class="zlg" data-zone="c-sur"><span class="zlg__dot" style="background:#E0506B"></span>C Sur General</li>
+          </ul>
+        </div>
+        <div class="zona-legend__group">
+          <h4 class="zona-legend__title">Servicios y accesos</h4>
+          <ul class="zona-legend__icons">
+            <li class="zsv-item"><span class="zsv" style="background:#E2231A"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13v5h-2v-2H7v2H5v-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="15" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1" fill="currentColor"/></svg></span>Estacionamiento Estadio Jalisco</li>
+            <li class="zsv-item"><span class="zsv" style="background:#2A6FDB"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 11h14" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="18" r="1.4" fill="currentColor"/><circle cx="16" cy="18" r="1.4" fill="currentColor"/></svg></span>Macrobús</li>
+            <li class="zsv-item"><span class="zsv zsv--triangle" style="color:#C0379B"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16l-8 12z"/></svg></span>Tiendas Oficiales · Atlas FC Shop</li>
+          </ul>
+          <div class="zona-legend__cuj">
+            <span class="zona-legend__badges"><span class="zcuj-badge">S 03</span><span class="zcuj-badge">S 25</span></span>
+            <span class="zona-legend__cuj-text">Malla de ingreso exclusiva para tarjetahabientes de CUJ.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body></html>

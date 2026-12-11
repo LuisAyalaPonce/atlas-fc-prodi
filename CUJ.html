@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Clubes Unidos de Jalisco &middot; Estadio Jalisco</title>
+<meta name="description" content="Contacto de Clubes Unidos de Jalisco A.C., la asociación que administra el Estadio Jalisco: dirección, teléfonos, correo y horarios de oficinas.">
+<meta property="og:title" content="Clubes Unidos de Jalisco &middot; Estadio Jalisco">
+<meta property="og:description" content="La casa administrativa del Coloso de la Calzada Independencia.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css?v=cta1">
+  <link rel="stylesheet" href="menu2.css">
+<link rel="stylesheet" href="academia.css?v=cta1">
+<link rel="stylesheet" href="basicas.css?v=cta2">
+<link rel="stylesheet" href="academia2.css">
+<link rel="stylesheet" href="cuj.css?v=5">
+</head>
+<body class="atlas-dark">
+
+  <nav class="nav" data-comment-anchor="site-nav" aria-label="Navegación principal">
+    <!-- LEFT -->
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+
+    <!-- CENTER · BRAND -->
+    <a class="nav__brand" href="Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+
+    <!-- RIGHT -->
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- MOBILE ACTIONS · Tienda + Boletos (solo móvil) — centro;
+         se ocultan al hacer scroll hacia abajo y reaparecen al subir -->
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MENU DESPLEGABLE — fullscreen overlay
+       Toggle via .nav__hamburger; cierre con X, ESC o clic en backdrop
+       Mismo patrón que atlasfc.com.mx: 5 labels huge stack + panel contextual
+       Patrocinadores aparece en el panel IDLE (Destacados) con accent rojo
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="menu" id="site-menu" aria-hidden="true" inert>
+
+    <!-- TOP BAR -->
+    <header class="menu__topbar">
+      <a class="menu__shield" href="Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- BODY: primary labels + contextual panel -->
+    <div class="menu__body">
+
+      <!-- LEFT · Primary labels -->
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="Academia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT · Contextual panel -->
+      <div class="menu__panels">
+
+        <!-- IDLE · Destacados — visible cuando no hay hover o cuando se hover Tienda -->
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-corta-2627.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- VARONIL -->
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- FEMENIL -->
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- AFICIÓN -->
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- INTERNACIONAL -->
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- ACADEMIA -->
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="Academia.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Palmares.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- TIENDA -->
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+
+  </aside>
+
+<div class="aca aca--dark" data-comment-anchor="cuj" itemscope itemtype="https://schema.org/Organization">
+<meta itemprop="name" content="Clubes Unidos de Jalisco A.C.">
+
+  <!-- ═══ 01 · HERO ═════════════════════════════════════════════ -->
+  <header class="aca-hero bas-hero cuj-hero" data-screen-label="01 Hero">
+    <div class="aca-hero__media">
+      <img class="aca-hero__bg is-active" src="assets/afi-hero-fiel-2026-c.avif" alt="Estadio Jalisco encendido con bengalas rojas durante el partido">
+      <div class="cuj-hero__tint" aria-hidden="true"></div>
+    </div>
+    <div class="aca-hero__body">
+      <span class="aca-eyebrow">Estadio Jalisco</span>
+      <h1 class="aca-hero__title">Clubes Unidos<br><span class="bas-hero__accent">de Jalisco</span></h1>
+      <p class="aca-hero__sub">La casa administrativa del Coloso de la Calzada Independencia.</p>
+    </div>
+  </header>
+
+  <!-- ═══ 02 · QUÉ ES CUJ ═══════════════════════════════════════ -->
+  <section class="aca-sec cuj-man" data-screen-label="02 Qué es CUJ" aria-labelledby="cujIntroTitle">
+    <div class="aca-wrap cuj-man__grid">
+      <figure class="cuj-man__media aca-in">
+        <img class="cuj-man__img" src="assets/cuj-estadio-noche.avif" alt="Estadio Jalisco de noche, iluminado en rojo y con las luces de los celulares de la afici&oacute;n">
+      </figure>
+      <div class="cuj-man__text aca-in">
+        <span class="cuj-man__eyebrow">Clubes Unidos de Jalisco</span>
+        <h2 class="cuj-man__title" id="cujIntroTitle">La casa del <em>Monumental</em></h2>
+        <div class="cuj-man__body">
+          <p class="cuj-man__copy">Clubes Unidos de Jalisco A.C. es la asociaci&oacute;n civil que administra y opera el Estadio Jalisco. Se constituy&oacute; el 26 de octubre de 1956 por iniciativa de Atlas, Guadalajara y Oro para dar a sus aficiones un estadio propio.</p>
+          <p class="cuj-man__copy">Sus oficinas atienden a los titulares de palcos, plateas y butacas, gestionan tr&aacute;mites y aclaraciones de los aficionados y coordinan la operaci&oacute;n y el mantenimiento del inmueble en cada partido y evento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02b · LÍNEA DE TIEMPO · carrusel de Academia 2.0 ═══ -->
+  <section class="aca-sec aca-sec--night aca2-dia cuj-tl" id="historia" data-screen-label="02b Historia" data-nav-theme="dark" aria-labelledby="cujTlTitle">
+    <div class="aca-wrap aca2-dia__head">
+      <h2 class="aca2-dia__title" id="cujTlTitle">Historia del <em>Monumental</em></h2>
+      <p class="aca2-dia__sub">De la idea de 1954 a la ampliaci&oacute;n para M&eacute;xico 70: as&iacute; se construy&oacute; el Estadio Jalisco.</p>
+    </div>
+    <div class="aca2-dia__rail">
+      <ul class="aca2-dia__track" id="cujTlTrack" tabindex="0" aria-label="L&iacute;nea de tiempo del Estadio Jalisco">
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1954-parque-oro.avif" alt="Parque Mart&iacute;nez Sandoval, 1954" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1954</span><h3 class="aca2-dia__name">Comienza el sue&ntilde;o</h3><p class="aca2-dia__desc">Los cl&aacute;sicos Atlas vs. Guadalajara desbordaban el Parque Mart&iacute;nez Sandoval. Alberto Alvo, dirigente del Atlas, propuso un estadio de mayor capacidad.</p></div></li>
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1956-maqueta.avif" alt="Presentaci&oacute;n de la maqueta del estadio, 1956" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1956</span><h3 class="aca2-dia__name">Nace Clubes Unidos de Jalisco</h3><p class="aca2-dia__desc">Tras dos proyectos rechazados, la maqueta del Ing. Mario Igart&uacute;a convenci&oacute;. Atlas, Guadalajara y Oro constituyeron CUJ el 26 de octubre.</p></div></li>
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1958-obra.avif" alt="Vista a&eacute;rea de la obra en la Colonia Independencia" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1957</span><h3 class="aca2-dia__name">Terreno e inicio de obras</h3><p class="aca2-dia__desc">47,200 m&sup2; en la Colonia Independencia. La construcci&oacute;n arranc&oacute; en agosto de 1958 con una inversi&oacute;n de m&aacute;s de 18 millones de pesos.</p></div></li>
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1959-culminacion.avif" alt="Obreros terminando las gradas, 1959" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1959</span><h3 class="aca2-dia__name">Culminaci&oacute;n de la obra</h3><p class="aca2-dia__desc">Terminada en 18 meses, tres antes de lo pactado. 3,000 aficionados suscribieron Certificados de Fundador para financiarla.</p></div></li>
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1960-bendicion.avif" alt="Bendici&oacute;n del estadio, 24 de enero de 1960" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1960</span><h3 class="aca2-dia__name">Solemne bendici&oacute;n</h3><p class="aca2-dia__desc">El 24 de enero, el Cardenal Jos&eacute; Garibi Rivera bendijo el estadio ante 20,000 personas.</p></div></li>
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1960-inauguracion.avif" alt="Estadio lleno en el partido inaugural, 1960" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1960</span><h3 class="aca2-dia__name">Partido inaugural</h3><p class="aca2-dia__desc">El 31 de enero, 35,000 aficionados vieron Atlas vs. San Lorenzo de Almagro. Norberto Boggio anot&oacute; el primer gol.</p></div></li>
+        <li class="aca2-dia__card"><div class="aca2-dia__media"><img class="aca2-dia__img" src="assets/historia-ej/1968-ampliacion.avif" alt="Construcci&oacute;n de la planta alta, 1968" loading="lazy"></div><div class="aca2-dia__meta"><span class="aca2-dia__time">1968</span><h3 class="aca2-dia__name">Ampliaci&oacute;n</h3><p class="aca2-dia__desc">Rumbo a M&eacute;xico 70 se sumaron 520 palcos, la planta alta y la techumbre. El aforo super&oacute; las 70 mil personas.</p></div></li>
+      </ul>
+    </div>
+    <div class="aca-wrap aca2-dia__foot">
+      <div class="aca2-dia__bar" aria-hidden="true"><span class="aca2-dia__bar-fill" id="cujTlBar"></span></div>
+      <div class="aca2-dia__btns">
+        <button class="aca2-dia__nav" type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="aca2-dia__nav" type="button" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 03 · CONTACTO · layout de Metodología (Básicas) ═══ -->
+  <section class="aca-sec bas-met cuj-con" data-screen-label="03 Contacto" aria-labelledby="cujContactTitle">
+    <div class="aca-wrap">
+      <div class="aca-in bas-met__head">
+        <span class="aca-eyebrow"><span class="aca-eyebrow__n">03</span> Contacto</span>
+        <h2 class="aca-title" id="cujContactTitle">C&oacute;mo localizarlos</h2>
+        <p class="bas-met__sub">Las oficinas de Clubes Unidos de Jalisco est&aacute;n dentro del Estadio Jalisco.</p>
+      </div>
+      <div class="bas-met__grid">
+      <article class="bas-met__card aca-in" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+        <div class="bas-met__tags"><span class="bas-tag">Oficinas CUJ</span><span class="bas-tag bas-tag--red">Estadio Jalisco</span></div>
+        <h3 class="bas-met__cat"><span itemprop="streetAddress">Siete Colinas 1772</span>, Col. Independencia.</h3>
+        <div class="bas-met__rows">
+          <div class="bas-met__row"><span class="bas-met__k">Ciudad</span><span class="bas-met__v"><span itemprop="addressLocality">Guadalajara, Jalisco</span>, <span itemprop="addressCountry">M&eacute;xico</span></span></div>
+          <div class="bas-met__row"><span class="bas-met__k">C.P.</span><span class="bas-met__v" itemprop="postalCode">44290</span></div>
+        </div>
+        <div class="bas-met__actions"><a class="bas-link" href="https://www.google.com/maps/search/?api=1&amp;query=Siete%20Colinas%201772%2C%20Independencia%2C%2044290%20Guadalajara%2C%20Jalisco%2C%20M%C3%A9xico" target="_blank" rel="noopener">C&oacute;mo llegar<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a></div>
+      </article>
+      <div class="cuj-con__side">
+        <article class="bas-met__card aca-in">
+          <div class="bas-met__tags"><span class="bas-tag">Tel&eacute;fonos y correo</span></div>
+          <div class="bas-met__rows">
+            <div class="bas-met__row"><span class="bas-met__k">Tel&eacute;fonos</span><span class="bas-met__v cuj-con__tels"><a href="tel:+523336370563" itemprop="telephone"><svg class="cuj-con__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.6a2 2 0 01-.5 2.1L8.1 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.6 2.6.7A2 2 0 0122 16.9z"/></svg>(33) 3637 0563</a><a href="tel:+523327865572" itemprop="telephone"><svg class="cuj-con__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.6a2 2 0 01-.5 2.1L8.1 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.6 2.6.7A2 2 0 0122 16.9z"/></svg>(33) 2786 5572</a><a href="tel:+523332473871" itemprop="telephone"><svg class="cuj-con__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.6a2 2 0 01-.5 2.1L8.1 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.6 2.6.7A2 2 0 0122 16.9z"/></svg>(33) 3247 3871</a></span></div>
+            <div class="bas-met__row"><span class="bas-met__k">Correo</span><span class="bas-met__v"><a class="cuj-con__mail" href="mailto:contacto@estadiojalisco.mx" itemprop="email"><svg class="cuj-con__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>contacto@estadiojalisco.mx</a></span></div>
+          </div>
+        </article>
+        <article class="bas-met__card aca-in">
+          <div class="bas-met__tags"><span class="bas-tag">Horario de oficinas</span></div>
+          <div class="bas-met__rows">
+            <div class="bas-met__row"><span class="bas-met__k">Lun &ndash; Vie</span><span class="bas-met__v">9:00 &ndash; 18:00</span></div>
+            <div class="bas-met__row"><span class="bas-met__k">S&aacute;bado</span><span class="bas-met__v">9:00 &ndash; 14:00</span></div>
+            <div class="bas-met__row"><span class="bas-met__k">D&iacute;a de partido</span><span class="bas-met__v">9:00 &ndash; 14:00 <span class="cuj-con__note">Por confirmar</span></span></div>
+          </div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 04 · CIERRE ÚTIL ══════════════════════════════════════ -->
+  <section class="aca-sec bas-cierre cuj-cierre" data-screen-label="04 Cierre" data-nav-theme="dark" aria-labelledby="cujHelpTitle">
+    <div class="aca-wrap">
+      <h2 class="aca-title bas-cierre__title aca-in" id="cujHelpTitle">&iquest;Vas al <em>Monumental?</em></h2>
+      <p class="bas-cierre__copy aca-in">Compra tus boletos, resuelve tus dudas y consulta el reglamento del estadio antes de tu visita.</p>
+      <div class="aca-cta bas-cierre__cta cuj-cierre__cta aca-in">
+        <a class="aca-cta__card" href="Aficion.html"><span class="aca-cta__label"><span class="cta-tail">Boletos<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">Venta y disponibilidad por partido</span></a>
+        <a class="aca-cta__card" href="Aficion.html#preguntas"><span class="aca-cta__label">Preguntas <span class="cta-tail">frecuentes<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">Accesos, horarios y servicios</span></a>
+        <a class="aca-cta__card" href="Aficion.html#recursos"><span class="aca-cta__label">Manual del <span class="cta-tail">aficionado<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">Reglamento y recomendaciones</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+  <footer class="footer" data-screen-label="09 Footer" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__shield">
+          <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+          <span class="footer__anniv" aria-label="110 años del Atlas FC"><img class="footer__anniv-logo" src="assets/logo-110.svg" alt="110 años del Atlas FC"></span>
+        </div>
+
+        <div class="footer__socials">
+        <div class="footer-sox">
+          <div class="footer-sox__label">Atlas FC</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Atlas FC"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Atlas FC"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Instagram Atlas FC"><img src="assets/social-icons/instagram.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="TikTok Atlas FC"><img src="assets/social-icons/tiktok.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="YouTube Atlas FC"><img src="assets/social-icons/youtube.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Discord Atlas FC"><img src="assets/social-icons/discord.svg" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="footer-sox">
+          <div class="footer-sox__label">Profe Atlas</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Profe Atlas"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Profe Atlas"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="WhatsApp Profe Atlas"><img src="assets/social-icons/whatsapp.svg" alt=""></a></li>
+          </ul>
+        </div>
+        </div>
+
+        <a class="footer__caliente" href="https://www.caliente.mx" aria-label="Caliente.mx">
+          <img src="assets/caliente-logo.svg" alt="Caliente.mx">
+        </a>
+
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <nav class="footer__nav" aria-label="Enlaces del sitio">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Equipos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Home.html">Varonil</a></li>
+            <li><a href="Femenil.html">Femenil</a></li>
+            <li><a href="Basicas.html">Fuerzas B&aacute;sicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formaci&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Academia.html">Academias Atlas</a></li>
+            <li><a href="Internacional.html">Atlas Internacional</a></li>
+            <li><a href="CUJ.html">Centro Universitario</a></li>
+            <li><a href="Visorias.html">Visor&iacute;as</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Club</h3>
+          <ul class="footer-col__list">
+            <li><a href="Historia.html">Historia</a></li>
+            <li><a href="Palmares.html">Palmar&eacute;s</a></li>
+            <li><a href="Valores.html">Valores</a></li>
+            <li><a href="Patrocinadores.html">Patrocinadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Afici&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#programas">Atlas Kids</a></li>
+            <li><a href="Aficion.html">Manual del aficionado</a></li>
+            <li><a href="Blog.html">Noticias</a></li>
+            <li><a href="Unete.html">&Uacute;nete a la Fiel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Boletos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#estadio">Encuentra tu zona</a></li>
+            <li><a href="Aficion.html#asesores">Asesores</a></li>
+            <li><a href="Aficion.html#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Tienda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Jersey</a></li>
+            <li><a href="#">Cat&aacute;logo</a></li>
+            <li><a href="#">Novedades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Ayuda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Pol&iacute;ticas de privacidad</a></li>
+            <li><a href="#">T&eacute;rminos y condiciones</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span class="footer__copy">&copy; 2026 Atlas FC. Todos los derechos reservados.</span>
+          <div class="footer__powered">
+            <span class="footer__powered-label">Powered by <strong>Nuclea Studio</strong></span>
+            <span class="footer__version">Versi&oacute;n 4.0</span>
+          </div>
+        </div>
+        <img class="footer__prodi" src="assets/prodi-logo.avif" alt="PRODI Sports &amp; Entertainment Group">
+      </div>
+
+    </div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script src="chrome.js"></script>
+<script src="cuj-data.js"></script>
+<script>
+(function () {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  Array.prototype.forEach.call(document.querySelectorAll('.aca-in'), function (el) { io.observe(el); });
+})();
+</script>
+  <script>
+
+    /* ───── Menú móvil · botón "+" por entrada → dropdown con las
+       opciones secundarias. El título sigue navegando directo. ───── */
+    (function () {
+      var menu = document.getElementById('site-menu');
+      if (!menu) return;
+      var items = Array.prototype.slice.call(menu.querySelectorAll('.menu__item'));
+      items.forEach(function (item) {
+        var more = item.querySelector('.menu__more');
+        var name = item.dataset.menuItem;
+        if (!more) return;
+        var panel = menu.querySelector('[data-menu-panel="' + name + '"] .menu__sub-list');
+        if (!panel) { more.style.display = 'none'; return; }
+        more.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var drop = item.querySelector('.menu__drop');
+          if (!drop) {
+            drop = document.createElement('div');
+            drop.className = 'menu__drop';
+            drop.appendChild(panel.cloneNode(true));
+            item.appendChild(drop);
+          }
+          var open = item.classList.contains('is-expanded');
+          items.forEach(function (o) {
+            if (o === item) return;
+            o.classList.remove('is-expanded');
+            var b = o.querySelector('.menu__more');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          item.classList.toggle('is-expanded', !open);
+          more.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+    })();
+  </script>
+<script>
+(function(){var t=document.getElementById('cujTlTrack');if(!t)return;var bar=document.getElementById('cujTlBar');var btns=t.closest('section').querySelectorAll('.aca2-dia__nav');
+function step(){var c=t.querySelector('.aca2-dia__card');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||0):t.clientWidth*.8}
+function upd(){var max=t.scrollWidth-t.clientWidth;var p=max>0?t.scrollLeft/max:0;bar.style.transform='scaleX('+Math.max(.08,p)+')';btns[0].disabled=t.scrollLeft<4;btns[1].disabled=t.scrollLeft>max-4}
+btns.forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:step()*+b.dataset.dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+<script src="reveal.js"></script>
+<script src="menu2.js"></script>
+</body>
+</html>

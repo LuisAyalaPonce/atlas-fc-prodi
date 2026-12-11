@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Atlas FC · Femenil</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="menu2.css">
+  <link rel="stylesheet" href="calendario.css">
+  <link rel="stylesheet" href="blog.css">
+  <style id="fem-results-style">
+    .fem-results { display: flex; flex-direction: column; }
+    .fem-result { display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--atlas-border-soft, rgba(0,0,0,.1)); }
+    .fem-result:last-child { border-bottom: 0; }
+    .fem-result__jornada { font-family: var(--font-mono); font-weight: var(--fw-bold); font-size: var(--fs-micro); letter-spacing: var(--tr-micro); text-transform: uppercase; color: var(--atlas-fg-3); }
+    .fem-result__teams { font-family: var(--font-sub); font-weight: var(--fw-sub); font-size: var(--fs-sub-md); letter-spacing: var(--tr-title); text-transform: uppercase; color: var(--atlas-fg-1); }
+    .fem-result__teams b { color: var(--atlas-red); font-weight: var(--fw-bold); }
+    .fem-result__score { font-family: var(--font-mono); font-weight: var(--fw-bold); font-size: var(--fs-mono-lg); color: var(--atlas-fg-1); }
+    .fem-result__badge { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-sub); font-weight: var(--fw-sub); font-size: var(--fs-sub-sm); color: var(--atlas-white); }
+    .fem-result__badge--w { background: var(--atlas-success); }
+    .fem-result__badge--d { background: var(--atlas-fg-3); }
+    .fem-result__badge--l { background: var(--atlas-red); }
+    /* Card "Últimos resultados": título en un solo renglón + "Clausura 2026" debajo, sin gap */
+    .stat-card--results .stat-card__head { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-bottom: 0; }
+    .stat-card--results .stat-card__title { white-space: nowrap; line-height: var(--lh-title-sm); }
+    /* Distribuir los resultados para llenar el alto (igual que la Tabla General) */
+    @media (min-width: 1024px) {
+      /* Excepción: la fila de cabecera absorbe el alto sobrante de la card */
+      .stat-card--results .stat-card__head { flex: 1 1 auto; justify-content: center; padding-block: 18px; }
+      .stat-card--results .fem-results { flex: 0 0 auto; }
+      .stat-card--results .fem-result { padding-block: 16px; min-height: 56px; }
+    }
+    /* Móvil: más altura/aire en la tabla de resultados a partir del primer divider */
+    @media (max-width: 1023px) {
+      .stat-card--results .stat-card__head { justify-content: flex-start; padding-bottom: 18px; }
+      .stat-card--results .fem-results { padding-top: 8px; }
+      .stat-card--results .fem-result { padding-block: 22px; }
+    }
+    /* Hero · zoom lento automático (igual que Afición) */
+    @keyframes femHeroZoom { from { transform: scale(1.02); } to { transform: scale(1.22); } }
+    .hero .hero__media { animation: femHeroZoom 14s ease-in-out infinite alternate; will-change: transform; transform-origin: 50% 28%; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero .hero__media { animation: none; }
+    }
+
+    /* Entrada del copy del hero, línea por línea (mismo ritmo que Varonil) */
+    /* Desktop: la frase completa en un solo renglón */
+    .hero__title { flex-direction: row; flex-wrap: nowrap; align-items: baseline; justify-content: center; gap: 0.32em; }
+    .hero__title .hero__line { display: block; flex: 0 0 auto; animation: heroPhraseIn 720ms var(--ease-snap) both; }
+    .hero__title .hero__line:nth-child(1) { animation-delay: 120ms; }
+    .hero__title .hero__line:nth-child(2) { animation-delay: 300ms; }
+    .hero__title .hero__line:nth-child(3) { animation-delay: 480ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__title .hero__line { animation: none; }
+    }
+
+    /* CTA · leve capa negra sobre la foto para priorizar la lectura */
+    .cta-rojinegro__stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.34);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cta-rojinegro__inner { position: relative; z-index: 2; }
+
+    /* Móvil: bajar la foto del hero para no cortar los rostros + degradado más alto y sutil */
+    /* Móvil y tablet: dos renglones — "Académicas" arriba, el resto abajo */
+    @media (max-width: 1023px) {
+      .hero__title { flex-wrap: wrap; row-gap: 0.06em; }
+      .hero__title .hero__line:nth-child(1) { flex: 0 0 100%; }
+    }
+
+    @media (max-width: 767px) {
+      .hero__media { object-position: center 30% !important; }
+      .hero__veil {
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0,0) 0%,
+          rgba(0, 0, 0,0.06) 34%,
+          rgba(0, 0, 0,0.20) 58%,
+          rgba(0, 0, 0,0.42) 76%,
+          rgba(0, 0, 0,0.70) 90%,
+          rgba(0, 0, 0,0.88) 100%
+        );
+      }
+    }
+    /* Patrocinadores femenil: desktop una sola fila de 6 + ajustes de tamaño por logo.
+       En tablet/móvil hereda la estructura base (.sponsors__grid): 4 columnas + cruces. */
+    @media (min-width: 1024px) {
+      .sponsors__grid--fem { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .sponsors__grid--fem > li:nth-child(1) img { max-height: 38px; }  /* Akron −10% */
+      .sponsors__grid--fem > li:nth-child(3) img { max-height: 48px; }  /* Omnibus +15% */
+      .sponsors__grid--fem > li:nth-child(4) img { max-height: 36px; }  /* Perdura −15% */
+      .sponsors__grid--fem > li:nth-child(5) img { max-height: 72px; }  /* Red Cola +50% +15% */
+      .sponsors__grid--fem > li:nth-child(6) img { max-height: 46px; }  /* Seguros Atlas +10% */
+    }
+    /* Móvil: logos −10% excepto Red Cola y Seguros Atlas (+15%) */
+    @media (max-width: 767px) {
+      .sponsors__grid--fem > li:nth-child(1) img,
+      .sponsors__grid--fem > li:nth-child(2) img,
+      .sponsors__grid--fem > li:nth-child(3) img,
+      .sponsors__grid--fem > li:nth-child(4) img { max-height: 22px; }
+      .sponsors__grid--fem > li:nth-child(5) img,
+      .sponsors__grid--fem > li:nth-child(6) img { max-height: 29px; }
+    }
+    /* Móvil: Red Cola +20% adicional */
+    @media (max-width: 767px) {
+      .sponsors__grid--fem > li:nth-child(5) img { max-height: 35px; }
+    }
+    /* Tag Femenil junto a LIGA MX / Jornada en las cards de boletos */
+    .deal-card__badge--fem,
+    .view-cards > .deal-card .deal-card__badge--fem,
+    .view-cards > .deal-card--compact .deal-card__badge--fem { color: var(--atlas-red); border-color: rgba(233, 14, 18, 0.45); }
+    /* Degradado del hero un poco más extenso para mejorar la lectura del título */
+    .hero__veil {
+      height: 52%;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0,0) 0%,
+        rgba(0, 0, 0,0.32) 42%,
+        rgba(0, 0, 0,0.7) 76%,
+        var(--atlas-black) 100%
+      );
+    }
+  </style>
+  <script src="image-slot.js"></script>
+</head>
+<body data-screen-label="01 Femenil">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAV
+       ═══════════════════════════════════════════════════════════ -->
+  <nav class="nav" data-comment-anchor="home-nav" aria-label="Navegación principal">
+    <!-- LEFT -->
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+
+    <!-- CENTER · BRAND -->
+    <a class="nav__brand" href="Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+
+    <!-- RIGHT -->
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- MOBILE ACTIONS · Tienda + Boletos (solo móvil) — centro;
+         se ocultan al hacer scroll hacia abajo y reaparecen al subir -->
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MENU DESPLEGABLE — fullscreen overlay
+       Toggle via .nav__hamburger; cierre con X, ESC o clic en backdrop
+       Mismo patrón que atlasfc.com.mx: 5 labels huge stack + panel contextual
+       Patrocinadores aparece en el panel IDLE (Destacados) con accent rojo
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="menu" id="site-menu" aria-hidden="true" inert>
+
+    <!-- TOP BAR -->
+    <header class="menu__topbar">
+      <a class="menu__shield" href="Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- BODY: primary labels + contextual panel -->
+    <div class="menu__body">
+
+      <!-- LEFT · Primary labels -->
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="Academia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT · Contextual panel -->
+      <div class="menu__panels">
+
+        <!-- IDLE · Destacados — visible cuando no hay hover o cuando se hover Tienda -->
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-dama-2627-model.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- VARONIL -->
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- FEMENIL -->
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- AFICIÓN -->
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- INTERNACIONAL -->
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- ACADEMIA -->
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="Academia.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Palmares.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- TIENDA -->
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO — solo título
+       ═══════════════════════════════════════════════════════════ -->
+  <header class="hero" data-comment-anchor="home-hero" data-screen-label="Hero" data-nav-theme="dark">
+    <img class="hero__media" src="assets/femenil-hero-2026.avif" alt="Jugadoras del Atlas Femenil celebrando con bengalas en el Estadio Jalisco" style="object-position:center 8%;" decoding="async">
+    <div class="hero__veil"></div>
+
+    <div class="hero__copy">
+      <div class="hero__copy-inner">
+        <h1 class="hero__title">
+          <span class="hero__line">Académicas</span>
+          <span class="hero__line">Orgullo Rojinegro</span>
+          <span class="hero__line">Femenil</span>
+        </h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       AGENDA · sección 01 — Boletos / Packs / Abonos
+       ═══════════════════════════════════════════════════════════ -->
+  <section id="agenda" class="proximos" data-comment-anchor="proximos" data-screen-label="02 Agenda" data-nav-theme="dark">
+    <div class="container">
+
+      <hr class="section-divider" aria-hidden="true">
+
+      <!-- Cabecera (texto + tabs) -->
+      <div class="proximos__head">
+        <div class="proximos__head-text">
+          <div class="eyebrow proximos__eyebrow">Agenda Deportiva</div>
+
+          <div class="view-text is-active" data-tab-text="boletos">
+            <h2 class="proximos__title">Próximos partidos</h2>
+            <p class="proximos__sub">Asegura tu lugar en la siguiente jornada rojinegra. Vive cada gol desde el Estadio Jalisco.</p>
+          </div>
+
+
+          <div class="view-text" data-tab-text="abonos">
+            <h2 class="proximos__title">Adquiere tu pase rojinegro</h2>
+            <p class="proximos__sub">Toda la temporada del lado correcto. Tu butaca fija en cada partido de local y los beneficios exclusivos del abonado rojinegro.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Tipo de boleto">
+          <button class="tab is-active" role="tab" data-tab="boletos" aria-selected="true">Boletos</button>
+          <button class="tab" role="tab" data-tab="abonos" aria-selected="false">Abonos</button>
+        </div>
+      </div>
+
+      <!-- ─────────────────── BOLETOS ─────────────────── -->
+      <div class="deal-rail">
+        <button class="deal-nav deal-nav--prev" type="button" aria-label="Anterior" data-deal-prev>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      <div class="view-cards is-active" data-tab-card="boletos">
+        <article class="deal-card" aria-labelledby="card-boletos-title">
+          <div class="deal-card__detail">
+            <div class="deal-card__badges">
+              <span class="deal-card__badge deal-card__badge--liga">LIGA MX</span>
+              <span class="deal-card__badge deal-card__badge--fem">Femenil</span>
+              <span class="deal-card__badge deal-card__badge--phase">Jornada 3</span>
+            </div>
+
+            <div class="deal-card__body">
+              <div class="deal-card__pretitle">Sábado 01 de agosto</div>
+            <h3 class="deal-card__title" id="card-boletos-title">Atlas <span style="color:var(--atlas-red);">vs</span> Monterrey</h3>
+              <div class="deal-card__hero-time">
+                <div class="deal-card__hero-time-value">19:00</div>
+                <a class="deal-card__hero-venue" href="https://www.google.com/maps/search/?api=1&query=Estadio%20Jalisco" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg><span>Estadio Jalisco</span></a>
+            </div>
+            </div>
+
+            <a class="deal-card__cta" href="#">
+              Adquiere tus boletos
+              <svg class="deal-card__cta-arrow" width="14" height="7" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+
+          <div class="deal-card__art">
+            <img class="deal-card__art-img" src="assets/femenil-hero-2026.avif" alt="Jornada 3 · Atlas Femenil vs Monterrey · sábado 1 de agosto, Estadio Jalisco">
+          </div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-card__detail">
+            <div class="deal-card__badges">
+              <span class="deal-card__badge deal-card__badge--liga">LIGA MX</span>
+              <span class="deal-card__badge deal-card__badge--fem">Femenil</span>
+              <span class="deal-card__badge deal-card__badge--phase">Jornada 4</span>
+            </div>
+
+            <div class="deal-card__body">
+              <div class="deal-card__pretitle">15 Agosto</div>
+              <h3 class="deal-card__title">Atlas <span style="color:var(--atlas-red);">vs</span> Tigres</h3>
+              <div class="deal-card__hero-time">
+                <div class="deal-card__hero-time-value">9:00 pm</div>
+                <a class="deal-card__hero-venue" href="https://www.google.com/maps/search/?api=1&query=Estadio%20Jalisco" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg><span>Estadio Jalisco</span></a>
+              </div>
+            </div>
+
+            <a class="deal-card__cta" href="#">
+              Venta general
+              <svg class="deal-card__cta-arrow" width="14" height="7" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+
+          <div class="deal-card__art">
+            <image-slot id="boletos-j4-tigres" class="deal-card__art-img" shape="rect" fit="cover" placeholder="Banner Jornada 4 · Atlas vs Tigres" src="assets/banner-j4.avif"></image-slot>
+          </div>
+        </article>
+
+        <!-- Card fantasma · ocupa el hueco cuando la jornada aún no tiene
+             tercer partido en venta. Estado declarado, no carga. -->
+        <article class="deal-card deal-card--ghost" role="note">
+          <div class="deal-ghost__inner">
+            <svg class="deal-ghost__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <p class="deal-ghost__title">Aún no hay más partidos en venta</p>
+            <p class="deal-ghost__text">La Liga MX confirma día y hora de la siguiente jornada al cierre de la fecha anterior.</p>
+            <a class="deal-ghost__link" href="Aficion.html#calendario">Ver calendario completo<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+          </div>
+        </article>
+      </div>
+        <button class="deal-nav deal-nav--next" type="button" aria-label="Siguiente" data-deal-next>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- ─────────────────── ABONOS ─────────────────── -->
+      <div class="deal-rail">
+        <button class="deal-nav deal-nav--prev" type="button" aria-label="Anterior" data-deal-prev>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      <div class="view-cards" data-tab-card="abonos">
+        <article class="deal-card" aria-labelledby="card-abonos-title">
+          <div class="deal-card__detail">
+            <div class="deal-card__badges">
+              <span class="deal-card__badge deal-card__badge--liga">LIGA MX</span>
+            </div>
+
+            <div class="deal-card__body">
+              <div class="deal-card__pretitle">Temporada Apertura 2026</div>
+              <h3 class="deal-card__title" id="card-abonos-title">Abono Semestral</h3>
+              <p class="deal-card__desc">Kit de abonado con acceso a los 9 partidos del AP26, superpremios, preventa y descuentos para liguilla. Desde $227 por partido.</p>
+            </div>
+
+            <a class="deal-card__cta" href="#">
+              Comprar ahora
+              <svg class="deal-card__cta-arrow" width="14" height="7" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+
+          <div class="deal-card__art">
+            <img class="deal-card__art-img" src="assets/abono-semestral-ap26.avif" alt="Abono Semestral AP26">
+          </div>
+        </article>
+        <article class="deal-card">
+          <div class="deal-card__detail">
+            <div class="deal-card__badges">
+              <span class="deal-card__badge deal-card__badge--liga">LIGA MX</span>
+            </div>
+
+            <div class="deal-card__body">
+              <div class="deal-card__pretitle">Temporada Apertura 2026</div>
+              <h3 class="deal-card__title">Abono Flex 20</h3>
+              <p class="deal-card__desc">20 boletos para usar cómo y cuándo quieras. Máximo 2 boletos por partido. No aplica para liguilla. Vigencia de 1 año a partir de la fecha de compra.</p>
+            </div>
+
+            <a class="deal-card__cta" href="#">
+              Comprar ahora
+              <svg class="deal-card__cta-arrow" width="14" height="7" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+
+          <div class="deal-card__art">
+            <img class="deal-card__art-img" src="assets/abono-flex-20.avif" alt="Abono Semestral Flex 20">
+          </div>
+        </article>
+        <article class="deal-card">
+          <div class="deal-card__detail">
+            <div class="deal-card__badges">
+              <span class="deal-card__badge deal-card__badge--liga">LIGA MX</span>
+            </div>
+
+            <div class="deal-card__body">
+              <div class="deal-card__pretitle">Temporada Apertura 2026</div>
+              <h3 class="deal-card__title">Abono Max</h3>
+              <p class="deal-card__desc">Varonil, femenil, liguilla, jersey del 110 aniversario, kit de abonado y evento con jugadores en Academia AGA. Desde $473 por partido.</p>
+            </div>
+
+            <a class="deal-card__cta" href="#">
+              Comprar ahora
+              <svg class="deal-card__cta-arrow" width="14" height="7" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+
+          <div class="deal-card__art">
+            <img class="deal-card__art-img" src="assets/abono-anual-max.avif" alt="Abono Anual 26-27">
+          </div>
+        </article>
+        <article class="deal-card">
+          <div class="deal-card__detail">
+            <div class="deal-card__badges">
+              <span class="deal-card__badge deal-card__badge--liga">LIGA MX</span>
+            </div>
+
+            <div class="deal-card__body">
+              <div class="deal-card__pretitle">Temporada Apertura 2026</div>
+              <h3 class="deal-card__title">Abono Anual sin Jersey</h3>
+              <p class="deal-card__desc">La temporada completa de varonil y femenil, liguilla, kit de abonado y evento con jugadores en Academia AGA. Sin jersey del 110 aniversario.</p>
+            </div>
+
+            <a class="deal-card__cta" href="#">
+              Comprar ahora
+              <svg class="deal-card__cta-arrow" width="14" height="7" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+
+          <div class="deal-card__art">
+            <img class="deal-card__art-img" src="assets/abono-anual-sin-jersey.avif" alt="Abono Anual sin Jersey">
+          </div>
+        </article>
+      </div>
+        <button class="deal-nav deal-nav--next" type="button" aria-label="Siguiente" data-deal-next>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="glow-band glow-band--ruled">
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 03 · MÉTRICAS Y ESTADÍSTICAS
+       ═══════════════════════════════════════════════════════════ -->
+  <section id="stats" class="stats" data-comment-anchor="stats" data-screen-label="05 Métricas y Estadísticas" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="stats__head">
+        <div class="eyebrow">Métricas y Estadísticas</div>
+        <h2 class="stats__title">El torneo en <em>números</em></h2>
+        <p class="stats__sub">Tabla general, últimos resultados y datos clave del Atlas Femenil durante el Clausura 2026.</p>
+        <div class="stats-nav" aria-hidden="false">
+          <button class="stats-nav__btn" type="button" aria-label="Anterior" data-stats-prev>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="stats-nav__btn" type="button" aria-label="Siguiente" data-stats-next>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+
+        <!-- Columna izquierda: Tabla general + Datos clave -->
+        <div class="stats-col">
+
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <h3 class="stat-card__title">Tabla General</h3>
+              <div class="stat-card__meta">
+                Clausura 2026
+                <span class="stat-card__league-badge"><img src="assets/liga-mx-logo.avif" alt="Liga MX"></span>
+              </div>
+            </div>
+            <div class="table-general-wrap">
+              <table class="table-general">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Equipo</th>
+                  <th>PJ</th>
+                  <th>G</th>
+                  <th>E</th>
+                  <th>P</th>
+                  <th>GF</th>
+                  <th>GC</th>
+                  <th>DG</th>
+                  <th>PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td>1</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-tol.avif" alt=""></span>Toluca</span></td>
+                <td>15</td>
+                <td>11</td>
+                <td>3</td>
+                <td>1</td>
+                <td>34</td>
+                <td>14</td>
+                <td>+20</td>
+                <td>36</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-ame.avif" alt=""></span>América</span></td>
+                <td>15</td>
+                <td>10</td>
+                <td>3</td>
+                <td>2</td>
+                <td>32</td>
+                <td>16</td>
+                <td>+16</td>
+                <td>33</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-caz.avif" alt=""></span>Cruz Azul</span></td>
+                <td>15</td>
+                <td>9</td>
+                <td>4</td>
+                <td>2</td>
+                <td>28</td>
+                <td>18</td>
+                <td>+10</td>
+                <td>31</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-tig.avif" alt=""></span>Tigres UANL</span></td>
+                <td>15</td>
+                <td>9</td>
+                <td>3</td>
+                <td>3</td>
+                <td>25</td>
+                <td>14</td>
+                <td>+11</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-ray.avif" alt=""></span>Monterrey</span></td>
+                <td>15</td>
+                <td>8</td>
+                <td>4</td>
+                <td>3</td>
+                <td>26</td>
+                <td>18</td>
+                <td>+8</td>
+                <td>28</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-pac.avif" alt=""></span>Pachuca</span></td>
+                <td>15</td>
+                <td>8</td>
+                <td>3</td>
+                <td>4</td>
+                <td>22</td>
+                <td>16</td>
+                <td>+6</td>
+                <td>27</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-pum.avif" alt=""></span>Pumas UNAM</span></td>
+                <td>15</td>
+                <td>7</td>
+                <td>4</td>
+                <td>4</td>
+                <td>21</td>
+                <td>18</td>
+                <td>+3</td>
+                <td>25</td>
+              </tr>
+              <tr class="is-atlas">
+                <td>8</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/atlas-escudo.avif" alt=""></span>Atlas FC</span></td>
+                <td>15</td>
+                <td>7</td>
+                <td>3</td>
+                <td>5</td>
+                <td>20</td>
+                <td>19</td>
+                <td>+1</td>
+                <td>24</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-nec.avif" alt=""></span>Necaxa</span></td>
+                <td>15</td>
+                <td>6</td>
+                <td>5</td>
+                <td>4</td>
+                <td>19</td>
+                <td>17</td>
+                <td>+2</td>
+                <td>23</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-leo.avif" alt=""></span>León</span></td>
+                <td>15</td>
+                <td>6</td>
+                <td>4</td>
+                <td>5</td>
+                <td>18</td>
+                <td>18</td>
+                <td>0</td>
+                <td>22</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-chv.avif" alt=""></span>Chivas</span></td>
+                <td>15</td>
+                <td>6</td>
+                <td>3</td>
+                <td>6</td>
+                <td>18</td>
+                <td>20</td>
+                <td>-2</td>
+                <td>21</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-san.avif" alt=""></span>Santos Laguna</span></td>
+                <td>15</td>
+                <td>5</td>
+                <td>5</td>
+                <td>5</td>
+                <td>17</td>
+                <td>19</td>
+                <td>-2</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-maz.avif" alt=""></span>Mazatlán</span></td>
+                <td>15</td>
+                <td>5</td>
+                <td>4</td>
+                <td>6</td>
+                <td>16</td>
+                <td>20</td>
+                <td>-4</td>
+                <td>19</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-xol.avif" alt=""></span>Tijuana</span></td>
+                <td>15</td>
+                <td>4</td>
+                <td>6</td>
+                <td>5</td>
+                <td>14</td>
+                <td>18</td>
+                <td>-4</td>
+                <td>18</td>
+              </tr>
+              <tr>
+                <td>15</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-qro.avif" alt=""></span>Querétaro</span></td>
+                <td>15</td>
+                <td>4</td>
+                <td>4</td>
+                <td>7</td>
+                <td>13</td>
+                <td>21</td>
+                <td>-8</td>
+                <td>16</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-pue.avif" alt=""></span>Puebla</span></td>
+                <td>15</td>
+                <td>3</td>
+                <td>5</td>
+                <td>7</td>
+                <td>12</td>
+                <td>22</td>
+                <td>-10</td>
+                <td>14</td>
+              </tr>
+              <tr>
+                <td>17</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-jua.avif" alt=""></span>FC Juárez</span></td>
+                <td>15</td>
+                <td>3</td>
+                <td>3</td>
+                <td>9</td>
+                <td>11</td>
+                <td>25</td>
+                <td>-14</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>18</td>
+                <td><span class="team-cell"><span class="team-cell__crest"><img src="assets/crest-slp.avif" alt=""></span>A. San Luis</span></td>
+                <td>15</td>
+                <td>2</td>
+                <td>4</td>
+                <td>9</td>
+                <td>10</td>
+                <td>28</td>
+                <td>-18</td>
+                <td>10</td>
+              </tr>
+              </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <h3 class="stat-card__title">Datos Clave</h3>
+              <div class="stat-card__meta">Temporada Actual</div>
+            </div>
+            <div class="key-stats">
+              <div class="key-stat">
+                <div class="key-stat__label">Expectativa de goles</div>
+                <div class="key-stat__value">
+                  <span class="key-stat__value-num">1.84</span>
+                  <span class="key-stat__value-unit">xG/partido</span>
+                </div>
+                <span class="key-stat__note key-stat__note--up">Por encima del promedio</span>
+              </div>
+              <div class="key-stat">
+                <div class="key-stat__label">Goles a favor</div>
+                <div class="key-stat__value">
+                  <span class="key-stat__value-num">24</span>
+                  <span class="key-stat__value-unit">en 12 partidos</span>
+                </div>
+                <span class="key-stat__note key-stat__note--up">2da mejor ofensiva del torneo</span>
+              </div>
+              <div class="key-stat">
+                <div class="key-stat__label">Goles por partido</div>
+                <div class="key-stat__value">
+                  <span class="key-stat__value-num">2.00</span>
+                  <span class="key-stat__value-unit">promedio</span>
+                </div>
+                <span class="key-stat__note key-stat__note--up">+0.4 vs torneo anterior</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Columna derecha: Goleadores -->
+        <article class="stat-card stat-card--results">
+          <div class="stat-card__head">
+            <h3 class="stat-card__title">Últimos resultados</h3>
+            <div class="stat-card__meta">Clausura 2026 · Liga MX Femenil</div>
+          </div>
+          <div class="fem-results">
+              <div class="fem-result">
+                <span class="fem-result__jornada">J8</span>
+                <span class="fem-result__teams">Atlas <b>vs</b> Mazatlán</span>
+                <span class="fem-result__score">3 — 0</span>
+                <span class="fem-result__badge fem-result__badge--w">G</span>
+              </div>
+              <div class="fem-result">
+                <span class="fem-result__jornada">J7</span>
+                <span class="fem-result__teams">Tijuana <b>vs</b> Atlas</span>
+                <span class="fem-result__score">1 — 1</span>
+                <span class="fem-result__badge fem-result__badge--d">E</span>
+              </div>
+              <div class="fem-result">
+                <span class="fem-result__jornada">J6</span>
+                <span class="fem-result__teams">Atlas <b>vs</b> Juárez</span>
+                <span class="fem-result__score">2 — 1</span>
+                <span class="fem-result__badge fem-result__badge--w">G</span>
+              </div>
+              <div class="fem-result">
+                <span class="fem-result__jornada">J5</span>
+                <span class="fem-result__teams">América <b>vs</b> Atlas</span>
+                <span class="fem-result__score">2 — 1</span>
+                <span class="fem-result__badge fem-result__badge--l">P</span>
+              </div>
+              <div class="fem-result">
+                <span class="fem-result__jornada">J4</span>
+                <span class="fem-result__teams">Atlas <b>vs</b> Querétaro</span>
+                <span class="fem-result__score">1 — 0</span>
+                <span class="fem-result__badge fem-result__badge--w">G</span>
+              </div>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       AD BANNER · Caliente · full-bleed entre blog y estadísticas
+       ═══════════════════════════════════════════════════════════ -->
+  <a class="ad-banner" href="#" data-screen-label="Ad Caliente" data-nav-theme="dark" aria-label="Caliente · Patrocinador oficial · Recibe $1,000 sin depósito">
+    <span class="ad-banner__inner">
+      <img class="ad-banner__img" src="assets/ad-caliente-1200x200.gif" alt="Caliente.mx Patrocinador Oficial · Recibe de regalo $1,000 sin depósito · Apuesta aquí">
+    </span>
+  </a>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 02 · BLOG ROJINEGRO · ÚLTIMAS NOTICIAS
+       Fondo negro — nav en tints claros
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="news" data-comment-anchor="news" data-screen-label="04 Últimas Noticias" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="news__head">
+        <div class="news__head-text">
+          <div class="eyebrow">Blog Rojinegro</div>
+          <h2 class="news__title">Últimas noticias</h2>
+          <p class="news__sub">Crónicas, entrevistas, análisis y novedades del primer equipo, fuerzas básicas y todo el universo Atlas.</p>
+        </div>
+        <a class="news__all" href="Blog.html">
+          Ver todas las notas
+          <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <div class="news-grid">
+
+        <article class="news-card news-card--featured">
+          <a class="news-card__media" href="Articulo.html" aria-label="Leer artículo">
+            <img class="news-card__img" src="assets/fem-news-chata.avif" alt="Andrea &quot;La Chata&quot; Hernández con el jersey rojinegro">
+            <span class="news-card__tag">Atlas FC Femenil</span>
+          </a>
+          <div class="news-card__body">
+            <div class="news-card__meta">13 de agosto de 2026</div>
+            <h3 class="news-card__title">&iexcl;La Chata es Rojinegra!</h3>
+            <p class="news-card__desc">Andrea "La Chata" Hern&aacute;ndez llega a La Academia para sumar toda su experiencia.</p>
+            <a class="news-card__cta" href="Articulo.html">Leer artículo <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <a class="news-card__media" href="Articulo.html" aria-label="Leer artículo">
+            <img class="news-card__img" src="assets/fem-news-sub19.avif" alt="Jugadoras de la Sub-19 femenil celebrando un gol en Academia AGA">
+            <span class="news-card__tag">Atlas FC Femenil</span>
+          </a>
+          <div class="news-card__body">
+            <div class="news-card__meta">10 de agosto de 2026</div>
+            <h3 class="news-card__title">(Sub-19) &iexcl;1, 2, 3, 4, 5, 6 goles en casa a las potosinas!</h3>
+            <p class="news-card__desc">Goleamos 6-0 al Atl&eacute;tico de San Luis en Academia AGA.</p>
+            <a class="news-card__cta" href="Articulo.html">Leer artículo <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <a class="news-card__media" href="Articulo.html" aria-label="Leer artículo">
+            <img class="news-card__img" src="assets/fem-news-pachuca.avif" alt="Atlas Femenil celebrando el gol de Tita Villalobos en el Estadio Jalisco">
+            <span class="news-card__tag">Atlas FC Femenil</span>
+          </a>
+          <div class="news-card__body">
+            <div class="news-card__meta">10 de agosto de 2026</div>
+            <h3 class="news-card__title">Con gol hist&oacute;rico logramos sumar en casa</h3>
+            <p class="news-card__desc">Sumamos punto ante Pachuca con gol hist&oacute;rico de Tita Villalobos en el Monumental.</p>
+            <a class="news-card__cta" href="Articulo.html">Leer artículo <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  </div><!-- /glow-band -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 04 · PLANTEL ROJINEGRO
+       Carrusel de jugadores · cards con video on hover
+       Fondo dark — nav adapta a tints blancos
+       ═══════════════════════════════════════════════════════════ -->
+  <section id="plantel" class="squad" data-comment-anchor="squad" data-screen-label="04 Plantel Rojinegro" data-nav-theme="dark">
+    <div class="container">
+      <div class="squad__head squad__head--row">
+        <div>
+        <div class="eyebrow">Plantel Rojinegro</div>
+        <a class="squad__more" href="Plantel Femenil.html"><span>Ver plantel completo</span><svg width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+      </div>
+      <div class="squad__static">
+<article class="squad-card">
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/fem/miranda-palacios.m4v#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Miranda Palacios</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>15</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Estadounidense</dd></div>
+                </dl>
+              </div>
+            </article>
+<article class="squad-card">
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/fem/cynthia-ramirez.m4v#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Cynthia Ramírez</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>14</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicana</dd></div>
+                </dl>
+              </div>
+            </article>
+<article class="squad-card">
+              <span class="squad-card__pos">Delantera</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/fem/sydney-stephens.m4v#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Sydney Stephens</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>26</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Estadounidense</dd></div>
+                </dl>
+              </div>
+            </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 05 · PATROCINADORES OFICIALES
+       Master Partner destacado + grid 5×2 con resto de partners
+       Fondo dark — nav adapta a tints blancos
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="sponsors" data-comment-anchor="sponsors" data-screen-label="07 Patrocinadores" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="sponsors__head">
+        <div class="eyebrow eyebrow--center">Patrocinadores Oficiales</div>
+        <h2 class="sponsors__title">Quienes nos <em>acompa&ntilde;an</em></h2>
+      </div>
+
+      <div class="sponsors__master">
+        <a class="sponsors__master-box" href="#" aria-label="Caliente.mx · Master Partner">
+          <img class="sponsors__master-logo" src="assets/sponsors/caliente.svg" alt="Caliente.mx">
+        </a>
+      </div>
+
+      <div class="sponsors__divider"></div>
+
+      <ul class="sponsors__grid sponsors__grid--fem">
+        <li><a class="sponsor-cell sponsor-cell--medium" href="#" aria-label="Akron"><img src="assets/sponsors/akron.svg" alt="Akron"></a></li>
+        <li><a class="sponsor-cell sponsor-cell--medium" href="#" aria-label="Bailmex"><img src="assets/sponsors/bailmex.svg" alt="Bailmex"></a></li>
+        <li><a class="sponsor-cell sponsor-cell--medium" href="#" aria-label="Omnibus de México Plus"><img src="assets/sponsors/odm.svg" alt="Omnibus de México Plus"></a></li>
+        <li><a class="sponsor-cell sponsor-cell--medium" href="#" aria-label="Perdura"><img src="assets/sponsors/perdura.svg" alt="Perdura"></a></li>
+        <li><a class="sponsor-cell sponsor-cell--medium" href="#" aria-label="Red Cola"><img src="assets/sponsors/red-cola.avif" alt="Red Cola"></a></li>
+        <li><a class="sponsor-cell sponsor-cell--medium" href="#" aria-label="Seguros Atlas"><img src="assets/sponsors/seguros-atlas.svg" alt="Seguros Atlas"></a></li>
+        <li><a class="sponsor-cell sponsor-cell--wide" href="#" aria-label="Inter.mx"><img src="assets/sponsors/intermx.avif" alt="Inter.mx"></a></li>
+      </ul>
+
+      <div class="sponsors__foot">
+        <a class="sponsors__all" href="Patrocinadores.html">
+          Ver todos los patrocinadores
+          <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 06 · CTA ROJINEGRO + ADS RAIL
+       Hero-style CTA con afición (imagen fade a atlas-black por la izq)
+       + rail de 5 ads patrocinados de misma altura
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="cta-rojinegro" data-comment-anchor="cta-rojinegro" data-screen-label="06 CTA Rojinegro" data-nav-theme="dark">
+
+    <div class="cta-rojinegro__stage">
+      <img class="cta-rojinegro__media" src="assets/femenil-cta-2026.avif" alt="Jugadoras del Atlas Femenil celebrando entre bengalas en el Estadio Jalisco" decoding="async">
+
+      <div class="container cta-rojinegro__inner">
+        <h2 class="cta-rojinegro__title">
+          <span class="cta-rojinegro__title-part">MIL veces</span>
+          <img class="cta-rojinegro__title-shield" src="assets/atlas-escudo.avif" alt="" aria-hidden="true" decoding="async">
+          <span class="cta-rojinegro__title-part">Arriba el Atlas</span>
+        </h2>
+      </div>
+    </div>
+
+    <ul class="cta-rojinegro__ads container">
+      <li><a class="cta-ad" href="#" aria-label="Perdura"><img src="assets/ads/perdura-nuevo.avif" alt="Perdura · Pega pisos, junteadores y estucos · Un producto para cada necesidad"></a></li>
+      <li><a class="cta-ad" href="#" aria-label="Viva Aerobus"><img src="assets/ads/viva.avif" alt="Viva Aerobus"></a></li>
+      <li><a class="cta-ad" href="#" aria-label="Caliente.mx"><img src="assets/ads/caliente.avif" alt="Caliente.mx · Recibe $1,000 sin depósito"></a></li>
+      <li><a class="cta-ad" href="#" aria-label="Charly Atlas"><img src="assets/ads/charly.avif" alt="Charly · Jersey oficial Atlas FC"></a></li>
+    </ul>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 07 · TIENDA OFICIAL (embed preview)
+       Fondo negro · grid 3 productos
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="shop" data-comment-anchor="shop" data-screen-label="07 Tienda Oficial" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="shop__head">
+        <div class="eyebrow eyebrow--center">Tienda Oficial</div>
+        <h2 class="shop__title">Lleva los <em>colores</em></h2>
+        <p class="shop__sub">Jerseys oficiales 25/26, equipación de entrenamiento y mercancía del 110 aniversario rojinegro. Envíos a toda la República.</p>
+      </div>
+
+      <ul class="shop__grid">
+
+        <!-- ► Producto 1 — Local manga corta dama -->
+        <li class="shop-card">
+          <a class="shop-card__media" href="#" aria-label="Jersey Local Manga Corta Dama Atlas FC 26/27">
+            <div class="shop-card__badges">
+              <span class="shop-badge shop-badge--new"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg> Nuevo</span>
+            </div>
+            <img class="shop-card__img" src="assets/shop/jersey-local-dama-2627-flat.avif" alt="Jersey Local Manga Corta Dama Atlas FC 26/27">
+            <img class="shop-card__img shop-card__img--mockup" src="assets/shop/mockup-local-dama-2627-model.avif" alt="" aria-hidden="true">
+          </a>
+          <button type="button" class="shop-card__fav" aria-label="Añadir a favoritos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="shop-card__body">
+            <div class="shop-card__info">
+              <h3 class="shop-card__name"><a href="#">Jersey Local Manga Corta Dama Atlas FC 26/27</a></h3>
+              <div class="shop-card__price"><span class="shop-card__price-now">$1,499 MXN</span></div>
+            </div>
+            <div class="shop-card__expand">
+              <ul class="shop-sizes" aria-label="Tallas disponibles">
+                <li><button type="button">XXS</button></li>
+                <li><button type="button">XS</button></li>
+                <li><button type="button">S</button></li>
+                <li><button type="button">M</button></li>
+                <li><button type="button">L</button></li>
+                <li><button type="button">XL</button></li>
+                <li><button type="button">XXL</button></li>
+                <li><button type="button">XXXL</button></li>
+                <li class="shop-sizes__filler" aria-hidden="true"></li>
+              </ul>
+              <button type="button" class="shop-cart-btn">
+                A&ntilde;adir al carrito
+                <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <!-- ► Producto 2 — Visita manga corta dama -->
+        <li class="shop-card">
+          <a class="shop-card__media" href="#" aria-label="Jersey Visita Manga Corta Dama Atlas FC 26/27">
+            <img class="shop-card__img" src="assets/shop/jersey-visita-dama-2627-flat.avif" alt="Jersey Visita Manga Corta Dama Atlas FC 26/27">
+            <img class="shop-card__img shop-card__img--mockup" src="assets/shop/mockup-visita-dama-2627-model.avif" alt="" aria-hidden="true">
+          </a>
+          <button type="button" class="shop-card__fav" aria-label="Añadir a favoritos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="shop-card__body">
+            <div class="shop-card__info">
+              <h3 class="shop-card__name"><a href="#">Jersey Visita Manga Corta Dama Atlas FC 26/27</a></h3>
+              <div class="shop-card__price"><span class="shop-card__price-now">$1,499 MXN</span></div>
+            </div>
+            <div class="shop-card__expand">
+              <ul class="shop-sizes" aria-label="Tallas disponibles">
+                <li><button type="button">XXS</button></li>
+                <li><button type="button">XS</button></li>
+                <li><button type="button">S</button></li>
+                <li><button type="button">M</button></li>
+                <li><button type="button">L</button></li>
+                <li><button type="button">XL</button></li>
+                <li><button type="button">XXL</button></li>
+                <li><button type="button">XXXL</button></li>
+                <li class="shop-sizes__filler" aria-hidden="true"></li>
+              </ul>
+              <button type="button" class="shop-cart-btn">
+                A&ntilde;adir al carrito
+                <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+
+        <!-- ► Producto 3 — Visita portero manga corta dama -->
+        <li class="shop-card">
+          <a class="shop-card__media" href="#" aria-label="Jersey Visita Portero Manga Corta Dama Atlas FC 26/27">
+            <div class="shop-card__badges">
+              <span class="shop-badge shop-badge--new"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg> Nuevo</span>
+            </div>
+            <img class="shop-card__img" src="assets/shop/jersey-visita-portero-dama-2627.avif" alt="Jersey Visita Portero Manga Corta Dama Atlas FC 26/27">
+            <img class="shop-card__img shop-card__img--mockup" src="assets/shop/mockup-visita-portero-dama-2627.avif" alt="" aria-hidden="true">
+          </a>
+          <button type="button" class="shop-card__fav" aria-label="Añadir a favoritos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="shop-card__body">
+            <div class="shop-card__info">
+              <h3 class="shop-card__name"><a href="#">Jersey Visita Portero Manga Corta Dama Atlas FC 26/27</a></h3>
+              <div class="shop-card__price"><span class="shop-card__price-now">$1,499 MXN</span></div>
+            </div>
+            <div class="shop-card__expand">
+              <ul class="shop-sizes" aria-label="Tallas disponibles">
+                <li><button type="button">S</button></li>
+                <li><button type="button">M</button></li>
+                <li><button type="button">L</button></li>
+                <li><button type="button">XL</button></li>
+                <li class="shop-sizes__filler" aria-hidden="true"></li>
+              </ul>
+              <button type="button" class="shop-cart-btn">
+                A&ntilde;adir al carrito
+                <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+
+      <div class="shop__foot">
+        <a class="shop__all" href="#">
+          Visitar Tienda Oficial
+          <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 08 · REDES SOCIALES (IG feed)
+       Fondo dark con patrón de cruces fade · 4 posts · IG tag
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="social" data-comment-anchor="social" data-screen-label="08 Redes Sociales" data-nav-theme="dark">
+    <div class="social__bg" aria-hidden="true"></div>
+    <div class="container">
+
+      <div class="social__head">
+        <div class="eyebrow">Redes Sociales</div>
+        <h2 class="social__title">El club, en tu feed</h2>
+        <p class="social__copy">
+          Lo m&aacute;s reciente del Atlas Femenil en Instagram. Highlights, entrenamientos, momentos del vestidor y el d&iacute;a a d&iacute;a de Las Acad&eacute;micas.
+        </p>
+        <div class="social__meta">
+          <span class="social__handle">@atlasfcfemenil</span>
+          <span class="social__meta-sep" aria-hidden="true">&middot;</span>
+          <span class="social__followers">320K seguidores</span>
+        </div>
+      </div>
+
+      <ul class="social__grid">
+
+        <li>
+          <a class="social-post" href="https://www.instagram.com/atlasfcfemenil" aria-label="Post de Instagram: El abrazo que vale un torneo · nuestras Académicas en el vestidor">
+            <img class="social-post__img" src="assets/social/fem-post-1.avif" alt="Jugadoras del Atlas Femenil abrazándose en el vestidor">
+            <span class="social-post__tag">IG</span>
+            <span class="social-post__veil" aria-hidden="true"></span>
+            <p class="social-post__caption">El abrazo que vale un torneo. ¡Esto es ser Académica!</p>
+          </a>
+        </li>
+
+        <li>
+          <a class="social-post" href="https://www.instagram.com/atlasfcfemenil" aria-label="Post de Instagram: Las Académicas con todo rumbo a la siguiente jornada">
+            <img class="social-post__img" src="assets/social/fem-post-2.avif" alt="Plantel del Atlas Femenil en el entrenamiento">
+            <span class="social-post__tag">IG</span>
+            <span class="social-post__veil" aria-hidden="true"></span>
+            <p class="social-post__caption">Las Acad&eacute;micas con todo rumbo a la siguiente jornada.</p>
+          </a>
+        </li>
+
+        <li>
+          <a class="social-post" href="https://www.instagram.com/atlasfcfemenil" aria-label="Post de Instagram: Conoce a las jóvenes promesas del Atlas Femenil">
+            <img class="social-post__img" src="assets/social/fem-post-3.avif" alt="Jóvenes jugadoras de las fuerzas básicas femeniles del Atlas">
+            <span class="social-post__tag">IG</span>
+            <span class="social-post__veil" aria-hidden="true"></span>
+            <p class="social-post__caption">Conoce a las j&oacute;venes promesas del Atlas Femenil.</p>
+          </a>
+        </li>
+
+        <li>
+          <a class="social-post" href="https://www.instagram.com/atlasfcfemenil" aria-label="Post de Instagram: Nuestras Académicas en el Estadio Jalisco">
+            <img class="social-post__img" src="assets/social/fem-post-4.avif" alt="Plantel del Atlas Femenil posando en el Estadio Jalisco">
+            <span class="social-post__tag">IG</span>
+            <span class="social-post__veil" aria-hidden="true"></span>
+            <p class="social-post__caption">Nuestras Acad&eacute;micas en el Estadio Jalisco.</p>
+          </a>
+        </li>
+
+      </ul>
+
+      <div class="social__foot">
+        <a class="social__all" href="https://www.instagram.com/atlasfcfemenil">
+          Seguir en @atlasfcfemenil
+          <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NEWSLETTER · mismo apartado que el cierre del Blog (solo botón)
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="blog-news" id="newsletter" data-comment-anchor="newsletter" data-screen-label="08b Newsletter" data-nav-theme="dark" aria-labelledby="home-news-title">
+    <div class="container">
+      <hr class="blog-news__rule" aria-hidden="true">
+      <div class="blog-news__inner">
+        <div class="blog-news__text">
+          <span class="blog-news__eyebrow">&Uacute;nete a la Fiel</span>
+          <h2 class="blog-news__title" id="home-news-title">Recibe las noticias antes que nadie</h2>
+          <p class="blog-news__sub">Cr&oacute;nicas, entrevistas y novedades del universo rojinegro directo en tu correo.</p>
+        </div>
+        <a class="blog-news__btn" href="Unete.html">
+          <span>Unirme a la Fiel</span>
+          <svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER · Cierre con gradient rojo apagado → negro
+       Escudo · 2 columnas de redes (Atlas FC / Profe Atlas) ·
+       enlaces legales · powered by · versión
+       ═══════════════════════════════════════════════════════════ -->
+  <footer class="footer" data-screen-label="09 Footer" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__shield">
+          <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+          <span class="footer__anniv" aria-label="110 años del Atlas FC"><img class="footer__anniv-logo" src="assets/logo-110.svg" alt="110 años del Atlas FC"></span>
+        </div>
+
+        <div class="footer__socials">
+        <div class="footer-sox">
+          <div class="footer-sox__label">Atlas Femenil</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Atlas Femenil"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Atlas Femenil"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Instagram Atlas Femenil"><img src="assets/social-icons/instagram.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="TikTok Atlas Femenil"><img src="assets/social-icons/tiktok.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="YouTube Atlas Femenil"><img src="assets/social-icons/youtube.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Discord Atlas Femenil"><img src="assets/social-icons/discord.svg" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="footer-sox">
+          <div class="footer-sox__label">Profe Atlas</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Profe Atlas"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Profe Atlas"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="WhatsApp Profe Atlas"><img src="assets/social-icons/whatsapp.svg" alt=""></a></li>
+          </ul>
+        </div>
+        </div>
+
+        <a class="footer__caliente" href="https://www.caliente.mx" aria-label="Caliente.mx">
+          <img src="assets/caliente-logo.svg" alt="Caliente.mx">
+        </a>
+
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <nav class="footer__nav" aria-label="Enlaces del sitio">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Equipos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Home.html">Varonil</a></li>
+            <li><a href="Femenil.html">Femenil</a></li>
+            <li><a href="Basicas.html">Fuerzas B&aacute;sicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formaci&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Academia.html">Academias Atlas</a></li>
+            <li><a href="Internacional.html">Atlas Internacional</a></li>
+            <li><a href="CUJ.html">Centro Universitario</a></li>
+            <li><a href="Visorias.html">Visor&iacute;as</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Club</h3>
+          <ul class="footer-col__list">
+            <li><a href="Historia.html">Historia</a></li>
+            <li><a href="Palmares.html">Palmar&eacute;s</a></li>
+            <li><a href="Valores.html">Valores</a></li>
+            <li><a href="Patrocinadores.html">Patrocinadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Afici&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#programas">Atlas Kids</a></li>
+            <li><a href="Aficion.html">Manual del aficionado</a></li>
+            <li><a href="Blog.html">Noticias</a></li>
+            <li><a href="Unete.html">&Uacute;nete a la Fiel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Boletos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#estadio">Encuentra tu zona</a></li>
+            <li><a href="Aficion.html#asesores">Asesores</a></li>
+            <li><a href="Aficion.html#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Tienda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Jersey</a></li>
+            <li><a href="#">Cat&aacute;logo</a></li>
+            <li><a href="#">Novedades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Ayuda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Pol&iacute;ticas de privacidad</a></li>
+            <li><a href="#">T&eacute;rminos y condiciones</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span class="footer__copy">&copy; 2026 Atlas FC. Todos los derechos reservados.</span>
+          <div class="footer__powered">
+            <span class="footer__powered-label">Powered by <strong>Nuclea Studio</strong></span>
+            <span class="footer__version">Versi&oacute;n 4.0</span>
+          </div>
+        </div>
+        <img class="footer__prodi" src="assets/prodi-logo.avif" alt="PRODI Sports &amp; Entertainment Group">
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO VIDEO SOURCE PICKER — desktop / mobile
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var v = document.querySelector('.hero__media');
+      if (!v) return;
+      var mq = window.matchMedia('(max-width: 767px)');
+      function load() {
+        var target = mq.matches ? v.dataset.mobile : v.dataset.desktop;
+        if (!target) return;
+        // si ya está el source correcto, no recargar
+        if (v.currentSrc && v.currentSrc.indexOf(target.split('/').pop()) >= 0) return;
+        v.src = target;
+        v.load();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      load();
+      if (mq.addEventListener) mq.addEventListener('change', load);
+      else if (mq.addListener) mq.addListener(load);
+    })();
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAV THEME OBSERVER — cambia tints según sección visible
+       Cada sección puede llevar data-nav-theme="dark" | "dark"
+       ═══════════════════════════════════════════════════════════ -->
+  
+
+  <!-- ═══════════════════════════════════════════════════════════
+       BLOG · bloquea la altura de la fila en desktop para que el
+       hover (revelar descripción) NUNCA empuje las secciones de abajo
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var grid = document.querySelector('.news-grid');
+      if (!grid) return;
+      var mq = window.matchMedia('(min-width: 1024px)');
+      function relock() {
+        grid.style.height = '';
+        grid.style.alignItems = '';
+        if (!mq.matches) return;
+        // Altura natural en reposo (ninguna card en hover) → se fija.
+        var h = Math.round(grid.getBoundingClientRect().height);
+        grid.style.alignItems = 'stretch';
+        grid.style.height = h + 'px';
+      }
+      var t;
+      window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(relock, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(relock);
+      window.addEventListener('load', relock);
+      relock();
+    })();
+  </script>
+
+  <script>
+    /* Logo Caliente: blanco sobre el hero, rojo al pasarlo */
+    (function () {
+      var nav = document.querySelector('.nav');
+      var hero = document.querySelector('.hero');
+      if (!nav || !hero || !('IntersectionObserver' in window)) return;
+      nav.classList.add('nav--on-hero');
+      new IntersectionObserver(function (entries) {
+        nav.classList.toggle('nav--on-hero', entries[0].isIntersecting);
+      }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 }).observe(hero);
+    })();
+  </script>
+  <script>
+    /* ───── Menú móvil · botón "+" por entrada → dropdown con las
+       opciones secundarias. El título sigue navegando directo. ───── */
+    (function () {
+      var menu = document.getElementById('site-menu');
+      if (!menu) return;
+      var items = Array.prototype.slice.call(menu.querySelectorAll('.menu__item'));
+      items.forEach(function (item) {
+        var more = item.querySelector('.menu__more');
+        var name = item.dataset.menuItem;
+        if (!more) return;
+        var panel = menu.querySelector('[data-menu-panel="' + name + '"] .menu__sub-list');
+        if (!panel) { more.style.display = 'none'; return; }
+        more.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var drop = item.querySelector('.menu__drop');
+          if (!drop) {
+            drop = document.createElement('div');
+            drop.className = 'menu__drop';
+            drop.appendChild(panel.cloneNode(true));
+            item.appendChild(drop);
+          }
+          var open = item.classList.contains('is-expanded');
+          items.forEach(function (o) {
+            if (o === item) return;
+            o.classList.remove('is-expanded');
+            var b = o.querySelector('.menu__more');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          item.classList.toggle('is-expanded', !open);
+          more.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+    })();
+  </script>
+<script src="deal-rail.js"></script>
+<script src="reveal.js"></script>
+<script>
+(function () {
+  var s = document.querySelector('.squad');
+  if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('is-inview'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { s.classList.add('is-inview'); io.disconnect(); } });
+  }, { threshold: 0.2 });
+  io.observe(s);
+})();
+</script>
+<script>
+(function () {
+  var s = document.querySelector('.sponsors');
+  if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('is-inview'); return; }
+  var io = new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { s.classList.add('is-inview'); io.disconnect(); }
+  }, { threshold: 0.25 });
+  io.observe(s);
+})();
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.cta-rojinegro, #newsletter, .hvis');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (s) { s.classList.add('is-inview'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-inview'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  els.forEach(function (s) { io.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  var s = document.querySelector('.proximos');
+  if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('is-inview'); return; }
+  var t0 = Date.now();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (Date.now() - t0 < 600) { s.classList.add('is-intro'); setTimeout(function () { s.classList.remove('is-intro'); }, 2400); }
+      s.classList.add('is-inview'); io.disconnect();
+    });
+  }, { threshold: 0.15 });
+  io.observe(s);
+})();
+</script>
+<script src="menu2.js"></script>
+</body>
+</html>

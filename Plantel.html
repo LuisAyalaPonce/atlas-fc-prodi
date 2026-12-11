@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Atlas FC · Plantel Rojinegro</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="menu2.css">
+  <link rel="stylesheet" href="sponsors.css">
+  <link rel="stylesheet" href="plantel.css">
+  <script src="image-slot.js"></script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;var d=document.documentElement;d.classList.add('reveal-pending');setTimeout(function(){d.classList.remove('reveal-pending')},2500)})();</script>
+</head>
+<body data-screen-label="Plantel Rojinegro">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAV
+       ═══════════════════════════════════════════════════════════ -->
+  <nav class="nav" data-comment-anchor="home-nav" aria-label="Navegación principal">
+    <!-- LEFT -->
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+
+    <!-- CENTER · BRAND -->
+    <a class="nav__brand" href="Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+
+    <!-- RIGHT -->
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- MOBILE ACTIONS · Tienda + Boletos (solo móvil) — centro;
+         se ocultan al hacer scroll hacia abajo y reaparecen al subir -->
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MENU DESPLEGABLE — fullscreen overlay
+       Toggle via .nav__hamburger; cierre con X, ESC o clic en backdrop
+       Mismo patrón que atlasfc.com.mx: 5 labels huge stack + panel contextual
+       Patrocinadores aparece en el panel IDLE (Destacados) con accent rojo
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="menu" id="site-menu" aria-hidden="true" inert>
+
+    <!-- TOP BAR -->
+    <header class="menu__topbar">
+      <a class="menu__shield" href="Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- BODY: primary labels + contextual panel -->
+    <div class="menu__body">
+
+      <!-- LEFT · Primary labels -->
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="Academia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT · Contextual panel -->
+      <div class="menu__panels">
+
+        <!-- IDLE · Destacados — visible cuando no hay hover o cuando se hover Tienda -->
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-corta-2627.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- VARONIL -->
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- FEMENIL -->
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- AFICIÓN -->
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- INTERNACIONAL -->
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- ACADEMIA -->
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="Academia.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Palmares.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- TIENDA -->
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+
+  </aside>
+
+  <main class="plantel-page" data-nav-theme="dark" data-screen-label="Plantel Rojinegro">
+
+    <!-- HERO -->
+    <section class="sp-hero" aria-label="Plantel Rojinegro">
+      <div class="sp-hero__media">
+        <img class="sp-hero__img" src="assets/sp-hero-26.avif" alt="">
+      </div>
+      <div class="container sp-hero__inner">
+        <span class="sp-hero__eyebrow">Primer equipo</span>
+        <h1 class="sp-hero__title">Plantel <em>Rojinegro</em></h1>
+        <p class="sp-hero__sub">Los jugadores que defienden el escudo y la camiseta de La Furia.</p>
+      </div>
+    </section>
+  <!-- ═══════════════════════════════════════════════════════════
+       SECCIÓN 04 · PLANTEL ROJINEGRO
+       Carrusel de jugadores · cards con video on hover
+       Fondo dark — nav adapta a tints blancos
+       ═══════════════════════════════════════════════════════════ -->
+  <section id="plantel" class="squad" data-comment-anchor="squad" data-screen-label="04 Plantel Rojinegro" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="squad__carousel">
+
+        <button class="squad__nav squad__nav--prev" type="button" aria-label="Jugador anterior" data-squad-prev>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="squad__viewport" data-squad-viewport>
+          <div class="squad__track" data-squad-track>
+
+            <!-- ► Card 1 — Adonis Frías -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/adonis-frias.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Adonis Frías</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>19</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 2 — Adrián Mora -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/adrian-mora.avif" alt="Adrián Mora" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/adrian-mora.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Adrián Mora</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>04</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 3 — Aldo Rocha -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/aldo-rocha.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Aldo Rocha</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>26</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 4 — Alfonso González -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/alfonso-gonzalez.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Alfonso González</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>58</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 5 — Antonio Sánchez -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Portero</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/antonio-sanchez.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Antonio Sánchez</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>22</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 6 — Camilo Vargas -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Portero</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/camilo-vargas.avif" alt="Camilo Vargas" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/camilo-vargas.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Camilo Vargas</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>12</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Colombiano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 7 — Duk -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Delantero</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/duk.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Duk</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>11</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Caboverdiano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 8 — Edgar Zaldívar -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/edgar-zaldivar.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Edgar Zaldívar</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>06</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 9 — Elías Montiel -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/elias-montiel.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Elías Montiel</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>18</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 10 — Florián Monzón -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Delantero</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/florian-monzon.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Florián Monzón</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>09</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Argentino</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 11 — Gaddi Aguirre -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/gaddi-aguirre.avif" alt="Gaddi Aguirre" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/gaddi-aguirre.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Gaddi Aguirre</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>13</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 12 — Jesús Serrato -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Delantero</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/jesus-serrato.avif" alt="Jesús Serrato" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/jesus-serrato.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Jesús Serrato</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>192</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 13 — Jorge Rodríguez -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/jorge-rodriguez.avif" alt="Jorge Rodríguez" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/jorge-rodriguez.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Jorge Rodríguez</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>05</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 14 — Jorge Sánchez -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/jorge-sanchez.avif" alt="Jorge Sánchez" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/jorge-sanchez.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Jorge Sánchez</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>03</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 15 — Jorge San Martín -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/jorge-san-martin.avif" alt="Jorge San Martín" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/jorge-san-martin.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Jorge San Martín</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>218</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 16 — José Martín -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Delantero</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/jose-luis-martin.avif" alt="José Martín" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/jose-luis-martin.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">José Martín</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>203</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 17 — Juan José Purata -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/juan-jose-purata.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Juan José Purata</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>44</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 18 — Luis Esteves -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/luis-esteves.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Luis Esteves</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>10</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Portugués</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 19 — Luis Gamboa -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/luis-gamboa.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Luis Gamboa</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>251</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 20 — Manuel Capasso -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/manuel-capasso.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Manuel Capasso</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>28</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Argentino</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 21 — Milton Valenzuela -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/milton-valenzuela.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Milton Valenzuela</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>16</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Argentino</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 22 — Paulo Ramírez -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/paulo-ramirez.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Paulo Ramírez</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>15</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 23 — Rivaldo Lozano -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Defensa</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/rivaldo-lozano.avif" alt="Rivaldo Lozano" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/rivaldo-lozano.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Rivaldo Lozano</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>17</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 24 — Ryan Mmaee -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Delantero</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/ryan-mmaee.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Ryan Mmaee</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>08</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Marroquí</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 25 — Sergio Hernández -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <img class="squad-card__photo" src="assets/squad/sergio-hernandez.avif" alt="Sergio Hernández" loading="lazy">
+                <video class="squad-card__video" src="assets/squad/video/sergio-hernandez.m4v" muted loop playsinline preload="none"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Sergio Hernández</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>23</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <!-- ► Card 26 — Víctor Ríos -->
+            <article class="squad-card" data-squad-card>
+              <span class="squad-card__pos">Mediocampista</span>
+              <div class="squad-card__media">
+                <video class="squad-card__video squad-card__video--solo" src="assets/squad/video/victor-rios.m4v#t=0.1" muted loop playsinline preload="metadata"></video>
+                <div class="squad-card__veil"></div>
+              </div>
+              <div class="squad-card__foot">
+                <h3 class="squad-card__name">Víctor Ríos</h3>
+                <div class="squad-card__divider"></div>
+                <dl class="squad-card__meta">
+                  <div><dt>Dorsal</dt><dd>27</dd></div>
+                  <div><dt>Nacionalidad</dt><dd>Mexicano</dd></div>
+                </dl>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <button class="squad__nav squad__nav--next" type="button" aria-label="Siguiente jugador" data-squad-next>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+      </div>
+
+
+    </div>
+  </section>
+  </main>
+<footer class="footer" data-screen-label="09 Footer" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__shield">
+          <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+          <span class="footer__anniv" aria-label="110 años del Atlas FC"><img class="footer__anniv-logo" src="assets/logo-110.svg" alt="110 años del Atlas FC"></span>
+        </div>
+
+        <div class="footer__socials">
+        <div class="footer-sox">
+          <div class="footer-sox__label">Atlas FC</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Atlas FC"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Atlas FC"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Instagram Atlas FC"><img src="assets/social-icons/instagram.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="TikTok Atlas FC"><img src="assets/social-icons/tiktok.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="YouTube Atlas FC"><img src="assets/social-icons/youtube.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Discord Atlas FC"><img src="assets/social-icons/discord.svg" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="footer-sox">
+          <div class="footer-sox__label">Profe Atlas</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Profe Atlas"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Profe Atlas"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="WhatsApp Profe Atlas"><img src="assets/social-icons/whatsapp.svg" alt=""></a></li>
+          </ul>
+        </div>
+        </div>
+
+        <a class="footer__caliente" href="https://www.caliente.mx" aria-label="Caliente.mx">
+          <img src="assets/caliente-logo.svg" alt="Caliente.mx">
+        </a>
+
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <nav class="footer__nav" aria-label="Enlaces del sitio">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Equipos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Home.html">Varonil</a></li>
+            <li><a href="Femenil.html">Femenil</a></li>
+            <li><a href="Basicas.html">Fuerzas B&aacute;sicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formaci&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Academia.html">Academias Atlas</a></li>
+            <li><a href="Internacional.html">Atlas Internacional</a></li>
+            <li><a href="CUJ.html">Centro Universitario</a></li>
+            <li><a href="Visorias.html">Visor&iacute;as</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Club</h3>
+          <ul class="footer-col__list">
+            <li><a href="Historia.html">Historia</a></li>
+            <li><a href="Palmares.html">Palmar&eacute;s</a></li>
+            <li><a href="Valores.html">Valores</a></li>
+            <li><a href="Patrocinadores.html">Patrocinadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Afici&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#programas">Atlas Kids</a></li>
+            <li><a href="Aficion.html">Manual del aficionado</a></li>
+            <li><a href="Blog.html">Noticias</a></li>
+            <li><a href="Unete.html">&Uacute;nete a la Fiel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Boletos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#estadio">Encuentra tu zona</a></li>
+            <li><a href="Aficion.html#asesores">Asesores</a></li>
+            <li><a href="Aficion.html#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Tienda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Jersey</a></li>
+            <li><a href="#">Cat&aacute;logo</a></li>
+            <li><a href="#">Novedades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Ayuda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Pol&iacute;ticas de privacidad</a></li>
+            <li><a href="#">T&eacute;rminos y condiciones</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span class="footer__copy">&copy; 2026 Atlas FC. Todos los derechos reservados.</span>
+          <div class="footer__powered">
+            <span class="footer__powered-label">Powered by <strong>Nuclea Studio</strong></span>
+            <span class="footer__version">Versi&oacute;n 4.0</span>
+          </div>
+        </div>
+        <img class="footer__prodi" src="assets/prodi-logo.avif" alt="PRODI Sports &amp; Entertainment Group">
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO VIDEO SOURCE PICKER — desktop / mobile
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var v = document.querySelector('.hero__media');
+      if (!v) return;
+      var mq = window.matchMedia('(max-width: 767px)');
+      function load() {
+        var target = mq.matches ? v.dataset.mobile : v.dataset.desktop;
+        if (!target) return;
+        // si ya está el source correcto, no recargar
+        if (v.currentSrc && v.currentSrc.indexOf(target.split('/').pop()) >= 0) return;
+        v.src = target;
+        v.load();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
+      load();
+      if (mq.addEventListener) mq.addEventListener('change', load);
+      else if (mq.addListener) mq.addListener(load);
+    })();
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       NAV THEME OBSERVER — cambia tints según sección visible
+       Cada sección puede llevar data-nav-theme="light" | "dark"
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var nav = document.querySelector('.nav');
+      if (!nav) return;
+      var sections = document.querySelectorAll('[data-nav-theme]');
+      if (!sections.length) return;
+
+      function apply(theme) {
+        nav.classList.toggle('nav--on-light', theme === 'light');
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) apply(entry.target.dataset.navTheme);
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+      sections.forEach(function (s) { observer.observe(s); });
+
+      /* ── Scroll direction: oculta botones móviles al bajar, los muestra al subir ── */
+      var lastY = window.pageYOffset || 0;
+      var ticking = false;
+      function onScroll() {
+        var y = window.pageYOffset || 0;
+        var delta = y - lastY;
+        if (y < 80) {
+          nav.classList.remove('nav--actions-hidden');       // cerca del tope: visibles
+        } else if (delta > 6) {
+          nav.classList.add('nav--actions-hidden');          // bajando → ocultar
+        } else if (delta < -6) {
+          nav.classList.remove('nav--actions-hidden');       // subiendo → mostrar
+        }
+        lastY = y;
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive: true });
+    })();
+
+    /* ───── Tabs · Boletos / Packs / Abonos ───── */
+    (function () {
+      var tabs  = document.querySelectorAll('.tabs [data-tab]');
+      var texts = document.querySelectorAll('[data-tab-text]');
+      var cards = document.querySelectorAll('[data-tab-card]');
+      if (!tabs.length) return;
+
+      function setActive(target) {
+        tabs.forEach(function (t) {
+          var on = t.dataset.tab === target;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        texts.forEach(function (t) { t.classList.toggle('is-active', t.dataset.tabText === target); });
+        cards.forEach(function (c) { c.classList.toggle('is-active', c.dataset.tabCard === target); });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { setActive(t.dataset.tab); });
+      });
+    })();
+
+    /* ───── Squad · Carrusel + Hover-to-play ───── */
+    (function () {
+      var track    = document.querySelector('[data-squad-track]');
+      var viewport = document.querySelector('[data-squad-viewport]');
+      var prev     = document.querySelector('[data-squad-prev]');
+      var next     = document.querySelector('[data-squad-next]');
+      var current  = document.querySelector('[data-squad-current]');
+      if (!track || !viewport) return;
+
+      var cards = Array.prototype.slice.call(track.querySelectorAll('[data-squad-card]'));
+      var index = 0;
+
+      function isMobile() { return window.matchMedia('(max-width: 767px)').matches; }
+      function isAutoPlay() { return window.matchMedia('(max-width: 1023px)').matches; }
+
+      function visibleCount() {
+        var w = window.innerWidth;
+        if (w < 768)  return 1;
+        if (w < 1024) return 2;
+        return 3;
+      }
+
+      function maxIndex() { return Math.max(0, cards.length - visibleCount()); }
+
+      function update() {
+        if (isMobile()) {
+          // Mobile: scroll horizontal nativo · sin transform · sin botones
+          track.style.transform = '';
+          var card0 = cards[0];
+          if (card0 && current) {
+            var styles0 = window.getComputedStyle(track);
+            var gap0 = parseFloat(styles0.columnGap || styles0.gap || 0) || 0;
+            var step0 = card0.getBoundingClientRect().width + gap0;
+            var idx = Math.round(track.scrollLeft / step0);
+            current.textContent = String(Math.min(Math.max(idx + 1, 1), cards.length));
+          }
+          return;
+        }
+        if (index > maxIndex()) index = maxIndex();
+        var card = cards[0];
+        if (!card) return;
+        var styles = window.getComputedStyle(track);
+        var gap = parseFloat(styles.columnGap || styles.gap || 0) || 0;
+        var step = card.getBoundingClientRect().width + gap;
+        track.style.transform = 'translateX(' + (-index * step) + 'px)';
+        if (prev) prev.disabled = index <= 0;
+        if (next) next.disabled = index >= maxIndex();
+        if (current) current.textContent = String(Math.min(index + 1, cards.length));
+      }
+
+      if (prev) prev.addEventListener('click', function () { if (isMobile()) return; index = Math.max(0, index - 1); update(); updateMobilePlayback(); });
+      if (next) next.addEventListener('click', function () { if (isMobile()) return; index = Math.min(maxIndex(), index + 1); update(); updateMobilePlayback(); });
+
+      // Mobile: actualizar contador al hacer scroll horizontal
+      track.addEventListener('scroll', function () {
+        if (!isMobile()) return;
+        clearTimeout(track._sst);
+        track._sst = setTimeout(update, 80);
+      });
+
+      window.addEventListener('resize', update);
+      // re-medir cuando las fonts terminen de cargar (Anton cambia el ancho de la card)
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+      update();
+
+      // ── Hover-to-play (desktop) · Center-to-play (mobile) ──────
+      var videoMap = new WeakMap();
+      cards.forEach(function (card) {
+        var video = card.querySelector('.squad-card__video');
+        if (!video) return;
+
+        function play() {
+          if (!video.src && !video.currentSrc) return;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        function stop() {
+          video.pause();
+          try { video.currentTime = 0; } catch (e) {}
+        }
+        videoMap.set(card, { play: play, stop: stop });
+
+        card.addEventListener('mouseenter', function () { if (!isAutoPlay()) play(); });
+        card.addEventListener('mouseleave', function () { if (!isAutoPlay()) stop(); });
+        card.addEventListener('focusin',  function () { if (!isAutoPlay()) play(); });
+        card.addEventListener('focusout', function () { if (!isAutoPlay()) stop(); });
+      });
+
+      // Auto-play (mobile + tablet): reproducir las cards visibles automáticamente
+      var activeCards = new Set();
+      function setActive(targets) {
+        // Detener las que ya no están en targets
+        activeCards.forEach(function (c) {
+          if (!targets.has(c)) {
+            var h = videoMap.get(c);
+            if (h) h.stop();
+            activeCards.delete(c);
+          }
+        });
+        // Iniciar las nuevas
+        targets.forEach(function (c) {
+          if (!activeCards.has(c)) {
+            var h = videoMap.get(c);
+            if (h) h.play();
+            activeCards.add(c);
+          }
+        });
+      }
+      function updateMobilePlayback() {
+        if (!isAutoPlay()) {
+          setActive(new Set());
+          return;
+        }
+        var targets = new Set();
+        if (isMobile()) {
+          // Mobile: card más cercana al centro del viewport
+          var vpRect = viewport.getBoundingClientRect();
+          var centerX = vpRect.left + vpRect.width / 2;
+          var best = null;
+          var bestDist = Infinity;
+          cards.forEach(function (card) {
+            var r = card.getBoundingClientRect();
+            var cx = r.left + r.width / 2;
+            var d = Math.abs(cx - centerX);
+            if (d < bestDist) { bestDist = d; best = card; }
+          });
+          if (best) targets.add(best);
+        } else {
+          // Tablet: las 2 cards visibles (cards[index] y cards[index+1])
+          var n = visibleCount();
+          for (var i = 0; i < n; i++) {
+            if (cards[index + i]) targets.add(cards[index + i]);
+          }
+        }
+        setActive(targets);
+      }
+
+      track.addEventListener('scroll', function () {
+        if (!isAutoPlay()) return;
+        clearTimeout(track._mvt);
+        track._mvt = setTimeout(updateMobilePlayback, 60);
+      });
+      window.addEventListener('resize', updateMobilePlayback);
+      // primer play tras render (espera a que fuentes y layout estén estables)
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateMobilePlayback);
+      setTimeout(updateMobilePlayback, 200);
+    })();
+
+    /* ───── Stats · Slider mobile (Tabla · Datos Clave · Goleadores) ───── */
+    (function () {
+      var grid = document.querySelector('.stats-grid');
+      var prev = document.querySelector('[data-stats-prev]');
+      var next = document.querySelector('[data-stats-next]');
+      if (!grid || !prev || !next) return;
+
+      function cards() {
+        var arr = Array.prototype.slice.call(grid.querySelectorAll('.stat-card'));
+        // Ordenar por posición visual (CSS order property puede reordenar vs DOM)
+        arr.sort(function (a, b) { return a.offsetLeft - b.offsetLeft; });
+        return arr;
+      }
+      function currentIndex() {
+        var c = cards();
+        if (!c.length) return 0;
+        var i = Math.round(grid.scrollLeft / c[0].offsetWidth);
+        return Math.max(0, Math.min(c.length - 1, i));
+      }
+      function update() {
+        var i = currentIndex();
+        var c = cards();
+        var total = c.length;
+        prev.disabled = (i === 0);
+        next.disabled = (i === total - 1);
+        prev.setAttribute('data-active', i > 0 ? 'true' : 'false');
+        next.setAttribute('data-active', i < total - 1 ? 'true' : 'false');
+        // Ajustar el alto del grid al card activo (mobile slider) — footnote se acerca a Datos Clave
+        if (c[i] && window.matchMedia('(max-width: 767px)').matches) {
+          grid.style.setProperty('--stats-h', c[i].offsetHeight + 'px');
+        } else {
+          grid.style.removeProperty('--stats-h');
+        }
+      }
+      function go(dir) {
+        var c = cards();
+        if (!c.length) return;
+        var i = Math.max(0, Math.min(c.length - 1, currentIndex() + dir));
+        grid.scrollTo({ left: c[i].offsetLeft - grid.offsetLeft, behavior: 'smooth' });
+      }
+      prev.addEventListener('click', function () { go(-1); });
+      next.addEventListener('click', function () { go(1); });
+      grid.addEventListener('scroll', function () {
+        clearTimeout(grid._sst);
+        grid._sst = setTimeout(update, 80);
+      });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    /* ───── Shop · Tap-to-open en móvil (replica el hover) ───── */
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.shop-card'));
+      if (!cards.length) return;
+
+      function isMobile() { return window.matchMedia('(max-width: 767px)').matches; }
+
+      function closeAll(except) {
+        cards.forEach(function (c) { if (c !== except) c.classList.remove('is-open'); });
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (!isMobile()) return;
+          if (!card.classList.contains('is-open')) {
+            // Primer tap: abre y previene la navegación del link de la media
+            closeAll(card);
+            card.classList.add('is-open');
+            var anchor = e.target.closest('a');
+            if (anchor && !anchor.closest('.shop-card__expand')) {
+              e.preventDefault();
+            }
+          }
+          // Card ya abierto: links/botones internos actúan normalmente
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!isMobile()) return;
+        if (e.target.closest('.shop-card')) return;
+        closeAll(null);
+      });
+
+      // Al pasar a desktop, limpia el estado mobile para que :hover mande
+      window.addEventListener('resize', function () {
+        if (!isMobile()) closeAll(null);
+      });
+    })();
+
+    /* ───── Menu desplegable · open/close + panel swap ───── */
+    (function () {
+      var menu     = document.getElementById('site-menu');
+      var openBtn  = document.querySelector('.nav__hamburger');
+      if (!menu || !openBtn) return;
+      var closeBtn = menu.querySelector('[data-menu-close]');
+      var items    = Array.prototype.slice.call(menu.querySelectorAll('.menu__item'));
+      var panels   = Array.prototype.slice.call(menu.querySelectorAll('[data-menu-panel]'));
+      var primary  = menu.querySelector('.menu__primary');
+
+      function isTouchish() { return window.matchMedia('(max-width: 1023px)').matches; }
+
+      // Bloqueo de scroll de fondo (robusto en móvil/iOS via position:fixed)
+      var _scrollY = 0;
+      function lockScroll() {
+        _scrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.top = (-_scrollY) + 'px';
+        document.body.classList.add('menu-scroll-lock');
+      }
+      function unlockScroll() {
+        document.body.classList.remove('menu-scroll-lock');
+        document.body.style.top = '';
+        window.scrollTo(0, _scrollY);
+      }
+
+      function showPanel(name) {
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.dataset.menuPanel === name);
+        });
+      }
+      function setActiveItem(name) {
+        items.forEach(function (i) {
+          i.classList.toggle('is-active', i.dataset.menuItem === name);
+        });
+      }
+      function resetToIdle() {
+        items.forEach(function (i) { i.classList.remove('is-active'); });
+        showPanel('idle');
+      }
+
+      function openMenu() {
+        menu.classList.add('is-open');
+        menu.setAttribute('aria-hidden', 'false');
+        menu.removeAttribute('inert');
+        document.body.classList.add('menu-open');
+        lockScroll();
+        resetToIdle();
+      }
+      function closeMenu() {
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        menu.setAttribute('inert', '');
+        document.body.classList.remove('menu-open');
+        unlockScroll();
+        resetToIdle();
+      }
+
+      openBtn.addEventListener('click', openMenu);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
+      });
+
+      // Items
+      items.forEach(function (item) {
+        var name = item.dataset.menuItem;
+        var trigger = item.querySelector('button, a');
+        if (!trigger || !name) return;
+
+        // Desktop: hover muestra panel sub.
+        item.addEventListener('mouseenter', function () {
+          if (isTouchish()) return;
+          setActiveItem(name);
+          showPanel(name);
+        });
+
+        // Mobile/tablet: tap en botones toggle panel sub
+        if (trigger.tagName === 'BUTTON') {
+          trigger.addEventListener('click', function () {
+            var href = item.getAttribute('data-mobile-href');
+            if (href) { window.location.href = href; return; }
+            if (!isTouchish()) return;
+            if (item.classList.contains('is-active')) {
+              resetToIdle();
+            } else {
+              setActiveItem(name);
+              showPanel(name);
+            }
+          });
+        }
+      });
+
+      // Desktop: salir del área completa (labels + panel) regresa a IDLE.
+      // Se escucha en .menu__body (no solo en .menu__primary) para que mover
+      // el cursor del título hacia las opciones del panel NO cierre el sub-menú.
+      var bodyZone = menu.querySelector('.menu__body');
+      if (bodyZone) {
+        bodyZone.addEventListener('mouseleave', function () {
+          if (isTouchish()) return;
+          resetToIdle();
+        });
+      }
+    })();
+  </script>
+
+
+  <!-- ═══════════ BLOG · filtros, buscador y rotador ═══════════ -->
+  <script>
+(function () {
+  var s = document.querySelector('.squad');
+  if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('is-inview'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { s.classList.add('is-inview'); io.disconnect(); } });
+  }, { threshold: 0.2 });
+  io.observe(s);
+})();
+</script>
+<script src="reveal.js"></script>
+<script src="menu2.js"></script>
+<script src="inview.js"></script>
+<script>document.querySelector(".squad").classList.add("is-inview")</script>
+</body>
+</html>

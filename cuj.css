@@ -1,0 +1,336 @@
+/* ═══════════════════════════════════════════════════════════════
+   ATLAS FC · CUJ — Clubes Unidos de Jalisco
+   Orden de hojas: tokens.css → home.css → academia.css → cuj.css
+   Hereda el modo claro editorial de Academia AGA (.aca-*).
+   Página corta de utilidad: hero compacto, texto, 3 cards, cierre.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 02 · Qué es CUJ · layout del Manifiesto (Academia 2.0), invertido ── */
+.cuj-man{min-height:100svh;display:grid;align-content:center;padding-block:clamp(96px,8vw,128px) clamp(56px,5vw,80px);background:var(--atlas-black)}
+.cuj-man__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.cuj-man__media{grid-column:1 / span 5;position:relative;margin:0;aspect-ratio:4 / 5;max-height:calc(100svh - 200px);width:100%;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--atlas-border)}
+.cuj-man__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.cuj-man__text{grid-column:7 / -1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-6)}
+.cuj-man__eyebrow{font-family:var(--font-mono);font-size:var(--fs-tags);line-height:var(--lh-tags);letter-spacing:var(--tr-tags);text-transform:uppercase;color:var(--atlas-fg-2)}
+.cuj-man__title{margin:0;font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-display);line-height:var(--lhf-display);letter-spacing:var(--trf-display);word-spacing:var(--wsf);text-transform:uppercase;color:var(--atlas-white)}
+.cuj-man__title em{font-style:normal;color:var(--atlas-red)}
+.cuj-man__body{margin-top:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-4)}
+.cuj-man__copy{margin:0;max-width:56ch;font-family:var(--font-body);font-weight:var(--fw-regular);font-size:var(--fs-body-lg);line-height:var(--lh-body);color:var(--atlas-fg-2);text-wrap:pretty}
+.cuj-man__link{display:inline-flex;align-items:center;gap:var(--sp-3);font-family:var(--font-mono);font-weight:var(--fw-btn);font-size:var(--fs-btn);letter-spacing:var(--tr-btn);text-transform:uppercase;color:var(--atlas-white);text-decoration:none;transition:gap var(--dur-state) var(--ease-snap),color var(--dur-state) var(--ease-snap)}
+.cuj-man__link svg{width:14px;height:7px;fill:var(--atlas-red)}
+.cuj-man__link:hover{gap:var(--sp-4);color:var(--atlas-red)}
+.cuj-reel{background:var(--atlas-black)}
+.cuj-reel__stage{position:absolute;inset:0}
+.cuj-reel__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:0;transform:scale(1.04);transition:opacity calc(var(--dur-panel) * 3) var(--ease-soft),transform calc(var(--dur-panel) * 18) linear}
+.cuj-reel__img.is-on{opacity:1;transform:scale(1)}
+.cuj-reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--atlas-black) 0%,color-mix(in srgb,var(--atlas-black) 40%,transparent) 30%,transparent 55%)}
+.cuj-reel__cap{position:absolute;z-index:1;left:var(--sp-6);right:var(--sp-6);bottom:calc(var(--sp-6) + var(--sp-8));display:flex;flex-direction:column;gap:var(--sp-2)}
+.cuj-reel__year{font-family:var(--font-mono);font-weight:var(--fw-bold);font-size:var(--fs-mono-lg);line-height:var(--lh-tags);letter-spacing:var(--tr-tags);color:var(--atlas-red)}
+.cuj-reel__txt{font-family:var(--font-body);font-weight:var(--fw-medium);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--atlas-fg-1);text-wrap:pretty}
+.cuj-reel__bars{position:absolute;z-index:1;left:var(--sp-6);right:var(--sp-6);bottom:var(--sp-4);display:flex;gap:var(--sp-1)}
+.cuj-reel__bar{flex:1;padding:var(--sp-3) 0;border:0;background:none;cursor:pointer}
+.cuj-reel__bar::before{content:"";display:block;height:var(--progress-h);background:var(--atlas-fg-4);transition:background var(--dur-state) var(--ease-snap)}
+.cuj-reel__bar:hover::before{background:var(--atlas-fg-2)}
+.cuj-reel__bar[aria-selected="true"]::before{background:var(--atlas-white)}
+@media (prefers-reduced-motion:reduce){.cuj-reel__img{transition:none;transform:none}}
+@media (max-width:767px){
+.cuj-man{min-height:0;padding-block:72px}
+.cuj-man__grid{grid-template-columns:minmax(0,1fr);row-gap:40px}
+.cuj-man__media,.cuj-man__text{grid-column:auto}
+.cuj-man__media{max-height:none}
+}
+
+/* ── 01 · Hero · mismo banner que Fuerzas Básicas (.bas-hero) ── */
+.cuj-hero .aca-hero__title { max-width: 20ch; }
+.cuj-hero .aca-hero__body { margin-top: calc(-1 * clamp(72px, 9vw, 140px)); }
+@media (max-width: 767px) { .cuj-hero .aca-hero__body { margin-top: -56px; } }
+.cuj-hero .aca-hero__bg { object-position: center 62%; transform-origin: center 62%; }
+.cuj-hero__tint { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(135deg, color-mix(in srgb, var(--atlas-red) 38%, var(--atlas-black)) 0%, transparent 70%), linear-gradient(to top, var(--atlas-black) 0%, transparent 55%); mix-blend-mode: multiply; }
+.cuj-hero__tint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(225deg, color-mix(in srgb, var(--atlas-red) 30%, transparent) 0%, transparent 60%); mix-blend-mode: screen; }
+
+/* ── 02 · Qué es CUJ ────────────────────────────────────────── */
+.cuj-intro__inner { width: min(640px, 100%); display: grid; gap: 16px; }
+.cuj-intro__copy {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-lead-lg);
+  line-height: var(--lh-lead);
+  color: var(--atlas-black);
+  margin: 0;
+  text-wrap: pretty;
+}
+.cuj-intro__copy a { color: var(--atlas-red); text-decoration: none; border-bottom: 1px solid rgba(233,14,18,0.35); }
+.cuj-intro__copy a:hover { color: var(--atlas-black); border-color: var(--atlas-black); }
+
+/* ── 03 · Cards de contacto ─────────────────────────────────── */
+.cuj-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); margin-top: clamp(24px, 3.2vw, 40px); }
+.cuj-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: clamp(22px, 2.6vw, 32px);
+  background: var(--atlas-white);
+  border: 1px solid var(--atlas-line-light);
+  border-radius: var(--r-lg);
+}
+.cuj-card__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  color: var(--atlas-red);
+}
+.cuj-card__label svg { width: 15px; height: 15px; flex: none; }
+.cuj-addr { display: grid; gap: 2px; }
+.cuj-addr span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-num);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-data);
+  color: var(--atlas-black);
+}
+.cuj-addr span:first-child { font-weight: var(--fw-bold); }
+.cuj-addr span:last-child { color: var(--atlas-ink-3); }
+
+.cuj-tels { display: grid; gap: 8px; }
+.cuj-tel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--atlas-line-light);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-mono-num);
+  letter-spacing: var(--tr-data);
+  color: var(--atlas-black);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--dur-state) var(--ease-snap), color var(--dur-state) var(--ease-snap);
+}
+.cuj-tel:hover { border-color: var(--atlas-red); color: var(--atlas-red); }
+.cuj-tel > span { white-space: nowrap; }
+.cuj-tel svg { width: 14px; height: 14px; color: var(--atlas-ink-4); flex: none; transition: color var(--dur-state) var(--ease-snap); }
+.cuj-tel:hover svg { color: var(--atlas-red); }
+.cuj-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-num);
+  letter-spacing: var(--tr-data);
+  color: var(--atlas-black);
+  text-decoration: none;
+  border-bottom: 1px solid var(--atlas-line-light-strong);
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.cuj-mail:hover { color: var(--atlas-red); border-color: var(--atlas-red); }
+
+.cuj-hours { display: grid; }
+.cuj-hours__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--atlas-line-light);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-num);
+  letter-spacing: var(--tr-data);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.cuj-hours__row:first-child { border-top: 1px solid var(--atlas-line-light); }
+.cuj-hours__d { color: var(--atlas-ink-3); white-space: nowrap; }
+.cuj-hours__h { color: var(--atlas-black); font-weight: var(--fw-bold); white-space: nowrap; }
+.cuj-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--atlas-ink-2);
+}
+.cuj-note::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--atlas-red);
+}
+.cuj-flag {
+  justify-self: start;
+  padding: 4px 9px;
+  border: 1px solid var(--atlas-line-light);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tr-micro);
+  text-transform: uppercase;
+  color: var(--atlas-ink-4);
+}
+
+.cuj-maps {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--r-btn);
+  background: var(--atlas-black);
+  color: var(--atlas-white);
+  font-family: var(--font-mono);
+  font-weight: var(--fw-btn);
+  font-size: var(--fs-btn);
+  letter-spacing: var(--tr-btn);
+  text-transform: uppercase;
+  text-decoration: none;
+  justify-self: start;
+  transition: background var(--dur-state) var(--ease-snap);
+}
+.cuj-maps:hover { background: var(--atlas-red); }
+.cuj-maps svg { width: 14px; height: 7px; }
+
+/* ── 04 · Cierre útil ───────────────────────────────────────── */
+.cuj-help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 22px); }
+.cuj-help__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding: 18px clamp(18px, 2.2vw, 26px);
+  background: var(--atlas-white);
+  border: 1px solid var(--atlas-line-light);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  transition: border-color var(--dur-state) var(--ease-snap);
+}
+.cuj-help__card:hover { border-color: var(--atlas-black); }
+.cuj-help__label {
+  font-family: var(--font-display); word-spacing: var(--ws-title);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-title-sm);
+  letter-spacing: var(--tr-title);
+  text-transform: uppercase;
+  color: var(--atlas-black);
+}
+.cuj-help__card svg { width: 15px; height: 7px; color: var(--atlas-red); flex: none; transition: transform var(--dur-state) var(--ease-snap); }
+.cuj-help__card:hover svg { transform: translateX(5px); }
+
+/* Las cards llevan datos en mono que no deben partirse: por debajo de
+   1100px pasan a 2 columnas y el bloque de horarios se queda a lo ancho. */
+@media (max-width: 1100px) {
+  .cuj-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cuj-cards > :last-child { grid-column: 1 / -1; }
+  .cuj-help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cuj-help > :last-child { grid-column: 1 / -1; }
+}
+
+/* ── Móvil ──────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .cuj-cards,
+  .cuj-help { grid-template-columns: 100%; }
+  .cuj-cards > :last-child,
+  .cuj-help > :last-child { grid-column: auto; }
+  /* Click-to-call es EL caso de uso en móvil: botones grandes */
+  .cuj-tel { min-height: 54px; font-size: var(--fs-mono-num); padding: 12px 16px; }
+  .cuj-maps { width: 100%; }
+  .cuj-intro__copy { font-size: var(--fs-lead-lg); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODO DARK · CUJ
+   La página va oscura como el resto del sitio. Reusa .aca-* y las
+   inversiones base de .aca--dark (definidas en basicas.css); aquí
+   solo lo propio de las cards de contacto.
+   ═══════════════════════════════════════════════════════════════ */
+.aca--dark .cuj-intro__copy { color: var(--atlas-white); }
+.aca--dark .cuj-intro__copy a { color: var(--atlas-red); border-bottom-color: rgba(233,14,18,0.45); }
+.aca--dark .cuj-intro__copy a:hover { color: var(--atlas-white); border-color: var(--atlas-white); }
+.aca--dark .aca-flag { border-color: var(--atlas-border); color: var(--atlas-fg-4); }
+
+.aca--dark .cuj-card {
+  background: var(--atlas-surface-glass);
+  border-color: var(--atlas-border);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+}
+.aca--dark .cuj-addr span { color: var(--atlas-white); }
+.aca--dark .cuj-addr span:last-child { color: var(--atlas-fg-3); }
+
+.aca--dark .cuj-tel {
+  background: var(--atlas-surface-1);
+  border-color: var(--atlas-border);
+  color: var(--atlas-white);
+}
+.aca--dark .cuj-tel:hover { border-color: var(--atlas-red); color: var(--atlas-red); }
+.aca--dark .cuj-tel svg { color: var(--atlas-fg-4); }
+
+.aca--dark .cuj-mail { color: var(--atlas-white); border-bottom-color: var(--atlas-border-strong); }
+.aca--dark .cuj-mail:hover { color: var(--atlas-red); border-color: var(--atlas-red); }
+
+.aca--dark .cuj-hours__row { border-bottom-color: var(--atlas-border-soft); }
+.aca--dark .cuj-hours__row:first-child { border-top-color: var(--atlas-border-soft); }
+.aca--dark .cuj-hours__d { color: var(--atlas-fg-3); }
+.aca--dark .cuj-hours__h { color: var(--atlas-white); }
+.aca--dark .cuj-note { color: var(--atlas-fg-2); }
+.aca--dark .cuj-flag { border-color: var(--atlas-border); color: var(--atlas-fg-4); }
+
+.aca--dark .cuj-maps { background: var(--atlas-red); color: var(--atlas-white); }
+.aca--dark .cuj-maps:hover { background: var(--atlas-red-deep); }
+
+.aca--dark .cuj-help__card {
+  background: var(--atlas-surface-glass);
+  border-color: var(--atlas-border);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+}
+.aca--dark .cuj-help__card:hover { border-color: var(--atlas-border-strong); }
+.aca--dark .cuj-help__label { color: var(--atlas-white); }
+
+/* ── 02b · Historia · carrusel de Academia 2.0 con año ── */
+.cuj-tl .aca2-dia__time{grid-row:auto}
+/* ── 03 · Contacto · layout de Metodología (Básicas) ── */
+.cuj-con__mail{display:inline-flex;align-items:center;gap:var(--sp-2);color:inherit;text-decoration:none;overflow-wrap:anywhere;transition:color var(--dur-state) var(--ease-snap)}
+.cuj-con__mail:hover{color:var(--atlas-red)}
+.cuj-con__side{display:grid;gap:var(--sp-3);align-content:stretch}
+.cuj-con__side .bas-met__card{grid-template-rows:none;align-content:start}
+.cuj-con__tels{display:flex;flex-direction:column;gap:var(--sp-1)}
+.aca--dark .cuj-con__tels a{display:inline-flex;align-items:center;gap:var(--sp-2);color:inherit;text-decoration:none;transition:color var(--dur-state) var(--ease-snap)}
+.aca--dark .cuj-con__tels a:hover{color:var(--atlas-red)}
+.cuj-con__ico{flex:none;width:16px;height:16px;color:var(--atlas-fg-4);transition:color var(--dur-state) var(--ease-snap)}
+.cuj-con__tels a:hover .cuj-con__ico,.cuj-con__mail:hover .cuj-con__ico{color:var(--atlas-red)}
+.cuj-cierre__cta{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:767px){.cuj-cierre__cta{grid-template-columns:100%}}
+.cuj-con .bas-tag{background:var(--atlas-red);border-color:var(--atlas-red);color:var(--atlas-white)}
+.cuj-con .bas-tag--red{background:transparent;border-color:var(--atlas-white)}
+.cuj-con__note{margin-left:var(--sp-2);font-family:var(--font-mono);font-weight:var(--fw-bold);font-size:var(--fs-micro);letter-spacing:var(--tr-micro);text-transform:uppercase;color:var(--atlas-fg-4)}
+
+/* Línea de tiempo · fotos más chicas, más aire entre cards y entre textos y controles (desktop) */
+@media (min-width: 768px) {
+  .cuj-tl .aca2-dia__track { grid-auto-columns: clamp(260px, 28vw, 460px); column-gap: var(--sp-8); }
+  .cuj-tl .aca2-dia__foot { margin-top: var(--sp-10); }
+}
+
+/* Móvil · menos aire entre el manifiesto y la línea de tiempo */
+@media (max-width: 767px) {
+  .aca-sec.cuj-man { padding-bottom: var(--sp-6); }
+  .aca-sec.cuj-tl { padding-top: var(--sp-6); }
+}
+/* Dirección · degradado rojo muy ligero solo en esta card */
+.cuj-sec .bas-met__card[itemprop="address"], .bas-met__card[itemprop="address"] { background: linear-gradient(160deg, color-mix(in srgb, var(--atlas-red) 22%, var(--atlas-black)) 0%, var(--atlas-black) 65%); }

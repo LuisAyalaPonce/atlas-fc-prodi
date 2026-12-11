@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Fuerzas B&aacute;sicas y Academias &middot; Atlas FC</title>
+<meta name="description" content="El camino formativo del Atlas FC: 88 academias en 4 países, Fuerzas Básicas en Academia AGA y el Primer Equipo. Encuentra la academia más cercana.">
+<meta property="og:title" content="Fuerzas B&aacute;sicas y Academias &middot; Atlas FC">
+<meta property="og:description" content="Crece donde entrenan los grandes.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css?v=cta1">
+  <link rel="stylesheet" href="menu2.css">
+<link rel="stylesheet" href="academia.css?v=cta1">
+<link rel="stylesheet" href="basicas.css?v=cta5">
+<link rel="stylesheet" href="mapa/academias-mapa.css?v=9">
+<link rel="preload" href="mapa/americas-base.topo.json" as="fetch" type="application/json" crossorigin>
+</head>
+<body class="atlas-dark">
+
+  <nav class="nav" data-comment-anchor="site-nav" aria-label="Navegación principal">
+    <!-- LEFT -->
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+
+    <!-- CENTER · BRAND -->
+    <a class="nav__brand" href="Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+
+    <!-- RIGHT -->
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- MOBILE ACTIONS · Tienda + Boletos (solo móvil) — centro;
+         se ocultan al hacer scroll hacia abajo y reaparecen al subir -->
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MENU DESPLEGABLE — fullscreen overlay
+       Toggle via .nav__hamburger; cierre con X, ESC o clic en backdrop
+       Mismo patrón que atlasfc.com.mx: 5 labels huge stack + panel contextual
+       Patrocinadores aparece en el panel IDLE (Destacados) con accent rojo
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="menu" id="site-menu" aria-hidden="true" inert>
+
+    <!-- TOP BAR -->
+    <header class="menu__topbar">
+      <a class="menu__shield" href="Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- BODY: primary labels + contextual panel -->
+    <div class="menu__body">
+
+      <!-- LEFT · Primary labels -->
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="Academia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT · Contextual panel -->
+      <div class="menu__panels">
+
+        <!-- IDLE · Destacados — visible cuando no hay hover o cuando se hover Tienda -->
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-corta-2627.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- VARONIL -->
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- FEMENIL -->
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- AFICIÓN -->
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- INTERNACIONAL -->
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- ACADEMIA -->
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="Academia.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Palmares.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- TIENDA -->
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+
+  </aside>
+
+<div class="aca aca--dark" data-comment-anchor="basicas">
+
+  <!-- ═══ 01 · HERO ═════════════════════════════════════════════ -->
+  <header class="aca-hero bas-hero" data-screen-label="01 Hero">
+    <div class="aca-hero__media">
+      <img class="aca-hero__bg hero-bg-slide is-active" src="assets/aca2-hero-1.avif" alt="Juveniles rojinegros celebran con la camiseta 254">
+      <img loading="lazy" decoding="async" class="aca-hero__bg hero-bg-slide" src="assets/aca2-hero-2.avif" alt="Celebración de gol en fuerzas básicas">
+      <img loading="lazy" decoding="async" class="aca-hero__bg hero-bg-slide" src="assets/aca2-hero-3.avif" alt="Abrazo entre compañeros tras el gol">
+      <img loading="lazy" decoding="async" class="aca-hero__bg hero-bg-slide" src="assets/aca2-hero-4.avif" alt="Juveniles rojinegros caminan juntos tras el partido">
+    </div>
+    <div class="aca-hero__body">
+      <span class="aca-eyebrow">Academia &middot; Fuerzas b&aacute;sicas</span>
+      <h1 class="aca-hero__title">Crece donde entrenan<br><span class="bas-hero__accent">los grandes</span></h1>
+      <p class="aca-hero__sub">En Academia AGA, los j&oacute;venes de Fuerzas B&aacute;sicas comparten canchas, pasillos y sue&ntilde;os con el Primer Equipo. El camino a Primera Divisi&oacute;n empieza aqu&iacute;, y est&aacute; m&aacute;s cerca que nunca.</p>
+    </div>
+  </header>
+
+  <!-- ═══ 02 · EL CAMINO ROJINEGRO ══════════════════════════════ -->
+  <section class="aca-sec bas-camino" data-screen-label="02 El camino" aria-labelledby="basCaminoTitle">
+    <div class="aca-wrap">
+      <div class="aca-in">
+        <span class="aca-eyebrow"><span class="aca-eyebrow__n">02</span> El camino</span>
+        <h2 class="aca-title" id="basCaminoTitle">De la academia <em>al Jalisco</em></h2>
+      </div>
+      <div class="bas-camino__track">
+        <div class="bas-camino__line" aria-hidden="true"><svg preserveAspectRatio="none"></svg></div>
+        <div class="bas-step">
+          <span class="bas-step__dot">01</span>
+          <span class="bas-step__meta">88 sedes en 4 pa&iacute;ses</span>
+          <h3 class="bas-step__title">Academias</h3>
+          <p class="bas-step__copy">El primer contacto con la metodolog&iacute;a Atlas. Una red de escuelas oficiales donde ni&ntilde;as y ni&ntilde;os entrenan con el mismo plan de trabajo que el club aplica en su cantera.</p>
+          <a class="bas-link" href="#bam">Encuentra tu academia<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="bas-step">
+          <span class="bas-step__dot">02</span>
+          <span class="bas-step__meta">Academia AGA &middot; Zapopan</span>
+          <h3 class="bas-step__title">Fuerzas b&aacute;sicas</h3>
+          <p class="bas-step__copy">La mejor cantera de M&eacute;xico, ahora bajo el mismo techo que el primer equipo. Formaci&oacute;n deportiva, acad&eacute;mica y humana en un Centro de Alto Rendimiento propio.</p>
+          <a class="bas-link" href="Academia.html">Conoce Academia AGA<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+        </div>
+        <div class="bas-step">
+          <span class="bas-step__dot">03</span>
+          <span class="bas-step__meta">Estadio Jalisco</span>
+          <h3 class="bas-step__title">Primer equipo</h3>
+          <p class="bas-step__copy">El destino. Debutar de rojinegro en el Jalisco es la meta que sostiene cada entrenamiento de las categor&iacute;as inferiores del club.</p>
+          <a class="bas-link" href="Plantel.html">Ver al primer equipo<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="bas-crosslink aca-in">
+        <p>Una tradici&oacute;n que empez&oacute; en 1958, cuando el Atlas fund&oacute; la primera escuela organizada de f&uacute;tbol del pa&iacute;s.</p>
+        <a class="bas-link" href="Historia.html#1958">Conoce la historia<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 03 · METODOLOGÍA ══════════════════════════════════════ -->
+  <section class="aca-sec bas-met" data-screen-label="03 Metodología" aria-labelledby="basMetodoTitle">
+    <div class="aca-wrap">
+      <div class="aca-in bas-met__head">
+        <span class="aca-eyebrow"><span class="aca-eyebrow__n">03</span> Metodolog&iacute;a</span>
+        <h2 class="aca-title" id="basMetodoTitle">Una sola forma de entrenar</h2>
+        <p class="bas-met__sub">El mismo plan de trabajo en todas las sedes, con seguimiento t&eacute;cnico desde el club.</p>
+      </div>
+      <div class="bas-met__grid">
+      <article class="bas-met__card aca-in">
+        <div class="bas-met__tags"><span class="bas-tag">Plan de trabajo &uacute;nico</span><span class="bas-tag bas-tag--red">Desde 2014</span></div>
+        <h3 class="bas-met__cat">El mismo m&eacute;todo en cada cancha.</h3>
+        <div class="bas-met__rows">
+          <div class="bas-met__row"><span class="bas-met__k">Programa</span><span class="bas-met__v">Escuelas Oficiales y Academias del Atlas</span></div>
+          <div class="bas-met__row"><span class="bas-met__k">Seguimiento</span><span class="bas-met__v">T&eacute;cnico, desde el club</span></div>
+          <div class="bas-met__row"><span class="bas-met__k">V&iacute;nculo</span><span class="bas-met__v">Directo con Fuerzas B&aacute;sicas y Primer Equipo</span></div>
+        </div>
+        <div class="bas-met__actions"><a class="bas-link" href="#bam">Encuentra tu academia<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></a></div>
+      </article>
+      <div class="bas-bento aca-in" id="basStats" aria-label="La red en n&uacute;meros"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="glow-band glow-band--ruled">
+  <!-- ═══ 05 · DIRECTORIO · mapa de América (mapa/) ═══ -->
+  <section class="bam" id="bam" data-screen-label="05 Directorio" data-nav-theme="dark" aria-labelledby="bam-title">
+  <div class="bam__canvas" id="bam-map"></div>
+  <aside class="bam-panel">
+  <div class="bam-panel__head"><p class="bam-panel__kicker">Directorio</p><h2 class="bam-panel__title" id="bam-title">Encuentra tu <em>academia</em></h2><dl class="bam-stats" id="bam-stats"></dl></div>
+  <div class="bam-panel__body">
+  <div class="bam-filters" role="search">
+  <div class="bam-search"><label class="bam-sr" for="bam-q">Busca por nombre, ciudad o estado</label><svg class="bam-search__icon" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M12 12l4 4"></path></svg><input class="bam-search__input" id="bam-q" type="search" placeholder="Ej. Zapopan" autocomplete="off" enterkeyhint="search"><button class="bam-search__clear" id="bam-q-clear" type="button" aria-label="Limpiar b&uacute;squeda">&times;</button></div>
+  <div class="bam-selects"><label class="bam-sr" for="bam-pais">Pa&iacute;s</label><select class="bam-select" id="bam-pais"></select><label class="bam-sr" for="bam-estado">Estado</label><select class="bam-select" id="bam-estado"></select></div>
+  <button class="bam-near" id="bam-near" type="button" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3"></circle><path d="M9 1.5v3M9 13.5v3M1.5 9h3M13.5 9h3"></path></svg><span>Cerca de m&iacute;</span></button>
+  </div>
+  <div class="bam-results">
+  <div class="bam-chips" id="bam-chips"></div>
+  <p class="bam-count" id="bam-count"></p>
+  <p class="bam-sr" id="bam-live" aria-live="polite"></p>
+  <button class="bam-open-list" id="bam-open-list" type="button">Ver lista completa<svg viewBox="0 0 13 6" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z"></path></svg></button>
+  <ul class="bam-list" id="bam-list"></ul>
+  <p class="bam-seed">46 academias registradas. Ubicaci&oacute;n aproximada por colonia o municipio; &laquo;C&oacute;mo llegar&raquo; abre el punto exacto que registr&oacute; cada sede.</p>
+  </div>
+  </div>
+  </aside>
+  </section>
+  <div class="bam-modal" id="bam-modal" role="dialog" aria-modal="true" aria-labelledby="bam-modal-title"><div class="bam-modal__head"><h3 class="bam-modal__title" id="bam-modal-title">Academias</h3><button class="bam-modal__close" id="bam-modal-close" type="button" aria-label="Cerrar lista">&times;</button></div><div class="bam-modal__body"><p class="bam-count" id="bam-modal-count"></p><ul class="bam-list" id="bam-modal-list"></ul></div></div>
+  <div class="bam-dialog" id="bam-geo" role="dialog" aria-modal="true" aria-labelledby="bam-geo-title"><div class="bam-dialog__box"><h3 class="bam-dialog__title" id="bam-geo-title"></h3><p class="bam-dialog__text" id="bam-geo-text"></p><div class="bam-dialog__actions" id="bam-geo-actions"></div></div></div>
+  <div class="bam-toast" id="bam-toast" role="status"></div>
+
+  <template id="bas-dir-legacy">
+  <!-- ═══ 05 · DIRECTORIO · mapa completo + panel flotante ════════════ -->
+  <section class="aca-sec bas-dir bas-dir--float" id="directorio" data-screen-label="05 Directorio" aria-labelledby="basDirTitle2">
+    <div class="aca-wrap">
+      <div class="aca-in">
+        <span class="aca-eyebrow"><span class="aca-eyebrow__n">05</span> Directorio</span>
+        <h2 class="aca-title" id="basDirTitle2">Encuentra tu academia</h2>
+      </div>
+      <div class="bas-finder">
+        <div class="bas-map">
+          <div class="bas-map__stage">
+          <div class="bas-map__canvas" id="basMapCanvas2" data-w="1600" data-h="900" data-padl="0.34" data-pan="1"></div>
+          <div class="bas-map__tip" id="basTip2"></div>
+          <div class="bas-intl-float"><p class="bas-intl__head">Tambi&eacute;n en</p><div class="bas-intl" id="basIntl2"></div></div>
+        <div class="bas-search bas-panel">
+<p class="bas-panel__t">Academias</p>
+<form class="bas-form" id="basForm2" role="search" aria-label="Buscar academias" novalidate>
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basQ2">Busca por nombre, ciudad o estado</label>
+<div class="bas-bar"><div class="bas-qwrap"><svg class="bas-qwrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input class="bas-input" id="basQ2" type="search" placeholder="Ej. Zapopan" autocomplete="off" enterkeyhint="search" aria-controls="basList2"><button type="button" class="bas-qclear" id="basQClear2" aria-label="Borrar b&uacute;squeda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<button type="button" class="bas-near" id="basNear2" aria-pressed="false" aria-describedby="basGeoMsg2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Cerca de m&iacute;</span></button></div></div>
+<fieldset class="bas-filters"><legend class="bas-field__l bas-sr">Filtra por ubicaci&oacute;n</legend>
+<div class="bas-search__row">
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basCountry2">Pa&iacute;s</label><select class="bas-select" id="basCountry2" aria-controls="basList2"></select></div>
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basState2">Estado</label><select class="bas-select" id="basState2" aria-controls="basList2"></select></div>
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basCity2">Ciudad o zona</label><select class="bas-select" id="basCity2" aria-controls="basList2"></select></div>
+</div></fieldset>
+<p class="bas-geo-msg" id="basGeoMsg2" role="status"></p>
+</form>
+<div class="bas-count"><span id="basCountLabel2"></span><button type="button" class="bas-reset" id="basReset2" hidden>Limpiar filtros</button></div>
+<ul class="bas-chips" id="basChips2" aria-label="Filtros activos"></ul>
+<p class="bas-sr" id="basLive2" role="status" aria-live="polite" aria-atomic="true"></p>
+<button type="button" class="bas-sheet-open" id="basSheetOpen2" aria-controls="basSheet2" aria-expanded="false">Ver lista completa<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"></path></svg></button>
+<div class="bas-sheet" id="basSheet2" aria-labelledby="basSheetT2">
+<div class="bas-sheet__head"><p class="bas-sheet__t" id="basSheetT2">Academias</p><button type="button" class="bas-sheet__x" id="basSheetClose2" aria-label="Cerrar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="bas-list" id="basList2" role="region" aria-label="Resultados de academias" tabindex="0"></div>
+</div>
+        </div>
+          </div>
+          <p class="bas-map__note">Cada punto es una ciudad con presencia rojinegra. Click para filtrar la lista.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 05b · DIRECTORIO (copia para modificar) ════════════ -->
+  <section class="aca-sec bas-dir bas-dir--float" id="directorio-b" data-screen-label="05b Directorio copia" aria-labelledby="basDirTitle3">
+    <div class="aca-wrap">
+      <div class="aca-in">
+        <span class="aca-eyebrow"><span class="aca-eyebrow__n">05</span> Directorio</span>
+        <h2 class="aca-title" id="basDirTitle3">Encuentra tu academia</h2>
+      </div>
+      <div class="bas-finder">
+        <div class="bas-map">
+          <div class="bas-map__stage">
+          <div class="bas-map__canvas" id="basMapCanvas3" data-w="1600" data-h="900" data-padl="0.34" data-pan="1"></div>
+          <div class="bas-map__tip" id="basTip3"></div>
+          <div class="bas-intl-float"><p class="bas-intl__head">Tambi&eacute;n en</p><div class="bas-intl" id="basIntl3"></div></div>
+        <div class="bas-search bas-panel">
+<p class="bas-panel__t">Academias</p>
+<form class="bas-form" id="basForm3" role="search" aria-label="Buscar academias" novalidate>
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basQ3">Busca por nombre, ciudad o estado</label>
+<div class="bas-bar"><div class="bas-qwrap"><svg class="bas-qwrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input class="bas-input" id="basQ3" type="search" placeholder="Ej. Zapopan" autocomplete="off" enterkeyhint="search" aria-controls="basList3"><button type="button" class="bas-qclear" id="basQClear3" aria-label="Borrar b&uacute;squeda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<button type="button" class="bas-near" id="basNear3" aria-pressed="false" aria-describedby="basGeoMsg3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Cerca de m&iacute;</span></button></div></div>
+<fieldset class="bas-filters"><legend class="bas-field__l bas-sr">Filtra por ubicaci&oacute;n</legend>
+<div class="bas-search__row">
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basCountry3">Pa&iacute;s</label><select class="bas-select" id="basCountry3" aria-controls="basList3"></select></div>
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basState3">Estado</label><select class="bas-select" id="basState3" aria-controls="basList3"></select></div>
+<div class="bas-field"><label class="bas-field__l bas-sr" for="basCity3">Ciudad o zona</label><select class="bas-select" id="basCity3" aria-controls="basList3"></select></div>
+</div></fieldset>
+<p class="bas-geo-msg" id="basGeoMsg3" role="status"></p>
+</form>
+<div class="bas-count"><span id="basCountLabel3"></span><button type="button" class="bas-reset" id="basReset3" hidden>Limpiar filtros</button></div>
+<ul class="bas-chips" id="basChips3" aria-label="Filtros activos"></ul>
+<p class="bas-sr" id="basLive3" role="status" aria-live="polite" aria-atomic="true"></p>
+<button type="button" class="bas-sheet-open" id="basSheetOpen3" aria-controls="basSheet3" aria-expanded="false">Ver lista completa<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"></path></svg></button>
+<div class="bas-sheet" id="basSheet3" aria-labelledby="basSheetT3">
+<div class="bas-sheet__head"><p class="bas-sheet__t" id="basSheetT3">Academias</p><button type="button" class="bas-sheet__x" id="basSheetClose3" aria-label="Cerrar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="bas-list" id="basList3" role="region" aria-label="Resultados de academias" tabindex="0"></div>
+</div>
+        </div>
+          </div>
+          <p class="bas-map__note">Cada punto es una ciudad con presencia rojinegra. Click para filtrar la lista.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </template>
+  </div><!-- /glow-band -->
+
+  <!-- ═══ 06 · FRANQUICIAS + CIERRE ═════════════════════════════ -->
+  <section class="aca-sec bas-cierre" id="franquicias" data-screen-label="06 Franquicias y cierre" data-nav-theme="dark" aria-labelledby="basFranqTitle">
+    <div class="aca-wrap">
+      <h2 class="aca-title bas-cierre__title aca-in" id="basFranqTitle">&iquest;Quieres llevar el escudo <em>a tu ciudad?</em></h2>
+      <p class="bas-cierre__copy aca-in">El club abre nuevas academias oficiales cada temporada. Si quieres operar una sede con la metodolog&iacute;a, el material y el respaldo del Atlas, escr&iacute;benos.</p>
+      <div class="aca-cta bas-cierre__cta aca-in">
+        <a class="aca-cta__card" href="Unete.html"><span class="aca-cta__label">Abre una <span class="cta-tail">academia<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">Contacto para franquicias</span></a>
+        <a class="aca-cta__card" href="Academia.html"><span class="aca-cta__label">Academia <span class="cta-tail">AGA<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">El Centro de Alto Rendimiento</span></a>
+        <a class="aca-cta__card" href="Historia.html#1985"><span class="aca-cta__label"><span class="cta-tail">Historia<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">La mejor cantera de M&eacute;xico</span></a>
+        <a class="aca-cta__card" href="Unete.html"><span class="aca-cta__label">&Uacute;nete a la <span class="cta-tail">Fiel<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span></span><span class="aca-cta__meta">S&eacute; parte del Rojinegro</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+  <footer class="footer" data-screen-label="09 Footer" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__shield">
+          <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+          <span class="footer__anniv" aria-label="110 años del Atlas FC"><img class="footer__anniv-logo" src="assets/logo-110.svg" alt="110 años del Atlas FC"></span>
+        </div>
+
+        <div class="footer__socials">
+        <div class="footer-sox">
+          <div class="footer-sox__label">Atlas FC</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Atlas FC"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Atlas FC"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Instagram Atlas FC"><img src="assets/social-icons/instagram.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="TikTok Atlas FC"><img src="assets/social-icons/tiktok.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="YouTube Atlas FC"><img src="assets/social-icons/youtube.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Discord Atlas FC"><img src="assets/social-icons/discord.svg" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="footer-sox">
+          <div class="footer-sox__label">Profe Atlas</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Profe Atlas"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Profe Atlas"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="WhatsApp Profe Atlas"><img src="assets/social-icons/whatsapp.svg" alt=""></a></li>
+          </ul>
+        </div>
+        </div>
+
+        <a class="footer__caliente" href="https://www.caliente.mx" aria-label="Caliente.mx">
+          <img src="assets/caliente-logo.svg" alt="Caliente.mx">
+        </a>
+
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <nav class="footer__nav" aria-label="Enlaces del sitio">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Equipos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Home.html">Varonil</a></li>
+            <li><a href="Femenil.html">Femenil</a></li>
+            <li><a href="Basicas.html">Fuerzas B&aacute;sicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formaci&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Academia.html">Academias Atlas</a></li>
+            <li><a href="Internacional.html">Atlas Internacional</a></li>
+            <li><a href="CUJ.html">Centro Universitario</a></li>
+            <li><a href="Visorias.html">Visor&iacute;as</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Club</h3>
+          <ul class="footer-col__list">
+            <li><a href="Historia.html">Historia</a></li>
+            <li><a href="Palmares.html">Palmar&eacute;s</a></li>
+            <li><a href="Valores.html">Valores</a></li>
+            <li><a href="Patrocinadores.html">Patrocinadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Afici&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#programas">Atlas Kids</a></li>
+            <li><a href="Aficion.html">Manual del aficionado</a></li>
+            <li><a href="Blog.html">Noticias</a></li>
+            <li><a href="Unete.html">&Uacute;nete a la Fiel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Boletos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#estadio">Encuentra tu zona</a></li>
+            <li><a href="Aficion.html#asesores">Asesores</a></li>
+            <li><a href="Aficion.html#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Tienda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Jersey</a></li>
+            <li><a href="#">Cat&aacute;logo</a></li>
+            <li><a href="#">Novedades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Ayuda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Pol&iacute;ticas de privacidad</a></li>
+            <li><a href="#">T&eacute;rminos y condiciones</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span class="footer__copy">&copy; 2026 Atlas FC. Todos los derechos reservados.</span>
+          <div class="footer__powered">
+            <span class="footer__powered-label">Powered by <strong>Nuclea Studio</strong></span>
+            <span class="footer__version">Versi&oacute;n 4.0</span>
+          </div>
+        </div>
+        <img class="footer__prodi" src="assets/prodi-logo.avif" alt="PRODI Sports &amp; Entertainment Group">
+      </div>
+
+    </div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script src="chrome.js"></script>
+<script src="mapa/academias-data.js?v=2"></script>
+<script src="basicas.js"></script>
+<script src="mapa/mapa-america.min.js"></script>
+<script src="mapa/academias-mapa.js?v=3"></script>
+  <script>
+
+    /* ───── Menú móvil · botón "+" por entrada → dropdown con las
+       opciones secundarias. El título sigue navegando directo. ───── */
+    (function () {
+      var menu = document.getElementById('site-menu');
+      if (!menu) return;
+      var items = Array.prototype.slice.call(menu.querySelectorAll('.menu__item'));
+      items.forEach(function (item) {
+        var more = item.querySelector('.menu__more');
+        var name = item.dataset.menuItem;
+        if (!more) return;
+        var panel = menu.querySelector('[data-menu-panel="' + name + '"] .menu__sub-list');
+        if (!panel) { more.style.display = 'none'; return; }
+        more.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var drop = item.querySelector('.menu__drop');
+          if (!drop) {
+            drop = document.createElement('div');
+            drop.className = 'menu__drop';
+            drop.appendChild(panel.cloneNode(true));
+            item.appendChild(drop);
+          }
+          var open = item.classList.contains('is-expanded');
+          items.forEach(function (o) {
+            if (o === item) return;
+            o.classList.remove('is-expanded');
+            var b = o.querySelector('.menu__more');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          item.classList.toggle('is-expanded', !open);
+          more.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-bg-slide'));
+      if (slides.length < 2) return;
+      var i = 0;
+      setInterval(function () {
+        slides[i].classList.remove('is-active');
+        i = (i + 1) % slides.length;
+        slides[i].classList.add('is-active');
+      }, 6000);
+    })();
+  </script>
+<script src="reveal.js"></script>
+<script src="menu2.js"></script>
+</body>
+</html>

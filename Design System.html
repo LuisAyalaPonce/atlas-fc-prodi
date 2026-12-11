@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1440">
+  <title>Atlas FC · Design System v2</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /* Doc v2 (histórico). Conserva su paleta clara propia para seguir
+       siendo legible tras la migración del sitio a fondo oscuro. */
+    body.atlas-bone {
+      --atlas-bone: #FCF7F0;
+      --atlas-warm-white: #F7F6F3;
+      --atlas-gray-200: #E7E7E6;
+      --atlas-gray-600: #656565;
+      --atlas-gray-800: #373737;
+      --atlas-fg-1: rgba(0,0,0,0.92);
+      --atlas-fg-2: rgba(0,0,0,0.66);
+      --atlas-fg-3: rgba(0,0,0,0.52);
+    }
+    html, body { background: var(--atlas-bone); }
+    body.atlas-bone { color: var(--atlas-black); }
+
+    /* ── Page chrome ───────────────────────────────────── */
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 80px 80px 120px;
+    }
+
+    /* Sticky top tape — JetBrains tag with section index */
+    .tape {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--atlas-black);
+    }
+    .tape__brand {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-display-alt);
+      font-size: 24px;
+      letter-spacing: -0.3px;
+    }
+    .tape__brand img { width: 28px; height: 28px; object-fit: contain; }
+    .tape__meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--atlas-gray-600);
+    }
+
+    /* Section header treatment — matches Figma:
+       eyebrow "0X · TITLE" + big Anton heading w/ period */
+    .section {
+      padding-top: 96px;
+    }
+    .section__eyebrow {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--atlas-red);
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+    .section__title {
+      font-family: var(--font-display); word-spacing: var(--ws-title);
+      font-size: 96px;
+      line-height: 96px;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: var(--atlas-black);
+      margin: 0 0 8px;
+    }
+    .section__title em {
+      font-style: normal;
+      text-transform: lowercase;
+      color: var(--atlas-black);
+    }
+    .section__sub {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--atlas-gray-600);
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    /* ── COLOR specimen ───────────────────────────────── */
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+    }
+    .swatch {
+      background: var(--atlas-white);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card-bone);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .swatch__chip {
+      height: 220px;
+      position: relative;
+    }
+    .swatch__tier {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      mix-blend-mode: difference;
+    }
+    .swatch__body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--atlas-gray-200);
+    }
+    .swatch__name {
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 22px;
+      text-transform: uppercase;
+      color: var(--atlas-black);
+    }
+    .swatch__name.lowercase { text-transform: none; }
+    .swatch__hex {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 14px;
+      letter-spacing: 2px;
+      color: var(--atlas-gray-600);
+    }
+    .swatch__token {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--atlas-gray-600);
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+    /* swatch chip borders for very light tones */
+    .swatch--light .swatch__chip {
+      border: 1px solid var(--atlas-gray-200);
+      border-bottom: 0;
+    }
+
+    /* Palette group label */
+    .palette-group {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding-top: 32px;
+      margin-bottom: -8px;
+      border-top: 1px dashed var(--atlas-gray-200);
+    }
+    .palette-group:first-child { padding-top: 0; border-top: 0; }
+    .palette-group__num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--atlas-red);
+    }
+    .palette-group__name {
+      font-family: var(--font-sub);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    /* ── TYPE specimen ────────────────────────────────── */
+    .type-table {
+      border-top: 1px solid var(--atlas-black);
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 320px;
+      gap: 40px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--atlas-gray-200);
+      align-items: baseline;
+    }
+    .type-row__label {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--atlas-black);
+      padding-top: 8px;
+    }
+    .type-row__sample {
+      color: var(--atlas-black);
+      overflow: hidden;
+    }
+    .type-row__meta {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 1.5px;
+      color: var(--atlas-gray-600);
+      text-transform: uppercase;
+    }
+    .type-row__meta b {
+      display: block;
+      color: var(--atlas-black);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+    .type-row__meta .mobile {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--atlas-gray-200);
+    }
+
+    /* Sample wrappers using token vars directly */
+    .smp { display: block; color: var(--atlas-black); }
+    .smp-h1 { font-family: "Anton",sans-serif; font-weight:400; font-size:96px; line-height:100px; letter-spacing:0px; text-transform:uppercase; }
+    .smp-h2 { font-family: "Anton",sans-serif; font-weight:400; font-size:64px; line-height:70px; letter-spacing:0.1px; text-transform:uppercase; }
+    .smp-h3 { font-family: "Bebas Neue",sans-serif; font-weight:400; font-size:64px; line-height:70px; letter-spacing:0.1px; text-transform:uppercase; }
+    .smp-h4 { font-family: "Bebas Neue",sans-serif; font-weight:400; font-size:48px; line-height:52px; letter-spacing:0.5px; text-transform:uppercase; }
+    .smp-h5 { font-family: "Bebas Neue",sans-serif; font-weight:400; font-size:32px; line-height:32px; letter-spacing:0px; text-transform:uppercase; }
+    .smp-h6 { font-family: "Saira Condensed",sans-serif; font-weight:700; font-size:32px; line-height:34px; letter-spacing:0px; text-transform:uppercase; }
+    .smp-t1 { font-family: "Bebas Neue",sans-serif; font-weight:400; font-size:28px; line-height:30px; letter-spacing:0px; text-transform:uppercase; }
+    .smp-t2 { font-family: "Saira Condensed",sans-serif; font-weight:700; font-size:22px; line-height:22px; letter-spacing:0px; text-transform:uppercase; }
+    .smp-t3 { font-family: "Saira Condensed",sans-serif; font-weight:700; font-size:16px; line-height:18px; letter-spacing:0.5px; text-transform:uppercase; }
+    .smp-pre { font-family: "JetBrains Mono",monospace; font-weight:800; font-size:12px; line-height:14px; letter-spacing:2px; text-transform:uppercase; }
+    .smp-tagb { font-family: "Saira Condensed",sans-serif; font-weight:700; font-size:12px; line-height:14px; letter-spacing:1px; text-transform:uppercase; }
+    .smp-tag { font-family: "JetBrains Mono",monospace; font-weight:400; font-size:12px; line-height:14px; letter-spacing:2px; text-transform:uppercase; }
+    .smp-body { font-family: "Inter",sans-serif; font-weight:400; font-size:14px; line-height:18px; letter-spacing:0px; }
+    .smp-bodysm { font-family: "Inter",sans-serif; font-weight:400; font-size:12px; line-height:14px; letter-spacing:0px; }
+    .smp-cap { font-family: "JetBrains Mono",monospace; font-weight:400; font-size:8px; line-height:10px; letter-spacing:3px; text-transform:uppercase; }
+
+    /* ── Inline preview of brand idioms ───────────────── */
+    .idioms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .idiom-card {
+      background: var(--atlas-bone);
+      border: 1px solid var(--atlas-gray-200);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .idiom-card--dark {
+      background: var(--atlas-black);
+      color: var(--atlas-white);
+      border: 0;
+    }
+    .idiom-card--dark .swatch__hex,
+    .idiom-card--dark .type-row__meta { color: rgba(255,255,255,0.7); }
+    .idiom-card__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--atlas-red);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .idiom-card--dark .idiom-card__label { color: var(--atlas-red); }
+
+    /* Token table (compact reference) */
+    .ref {
+      margin-top: 80px;
+      background: var(--atlas-black);
+      color: var(--atlas-white);
+      border-radius: 16px;
+      padding: 40px 48px 48px;
+    }
+    .ref h3 {
+      font-family: var(--font-display); word-spacing: var(--ws-title); color: var(--atlas-white);
+      font-size: 48px; letter-spacing:0.5px; margin-bottom: 8px;
+    }
+    .ref p { color: rgba(255,255,255,0.7); font-family: "Inter",sans-serif; font-size: 14px; margin-bottom: 32px; }
+    .ref table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+    .ref th, .ref td {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+      vertical-align: top;
+      text-transform: uppercase;
+    }
+    .ref th {
+      font-weight: 800;
+      color: rgba(255,255,255,0.5);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      padding-bottom: 16px;
+    }
+    .ref td:first-child { color: var(--atlas-red); font-weight: 500; }
+    .ref td.val { color: rgba(255,255,255,0.9); }
+
+    /* perpendicular section divider — print-poster cross of 0X */
+    .cross {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin: 96px 0 48px;
+    }
+    .cross::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--atlas-black);
+    }
+    .cross__num {
+      font-family: var(--font-display); word-spacing: var(--ws-title);
+      font-size: 96px;
+      line-height: 1;
+      color: var(--atlas-red);
+      letter-spacing: -2px;
+    }
+    .cross__label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--atlas-black);
+    }
+    .cross__label span { color: var(--atlas-gray-600); display:block; margin-top:4px; }
+  </style>
+</head>
+<body class="atlas-bone" data-screen-label="Design System v2">
+
+  <div class="page">
+
+    <!-- ── Tape header ─────────────────────────────── -->
+    <div class="tape">
+      <div class="tape__brand">
+        <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+        <span>ATLAS FC</span>
+      </div>
+      <div class="tape__meta">DESIGN SYSTEM · V 3.0 · ACTUALIZADO 25 MAY 2026</div>
+    </div>
+
+    <!-- ── 00 · Brand line ─────────────────────────── -->
+    <div class="cross">
+      <div class="cross__num">00</div>
+      <div class="cross__label">
+        Fundamentos
+        <span>Paleta de colores · Escala tipográfica</span>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────── -->
+    <!-- ── SECCIÓN 01 · COLORES ─────────────────────── -->
+    <!-- ─────────────────────────────────────────────── -->
+    <section class="section">
+      <div class="section__eyebrow">01 · COLORES</div>
+      <h2 class="section__title">PALETA DE <em>colores.</em></h2>
+      <p class="section__sub">Doce tokens organizados en tres familias: rojos rojinegros, neutrales para los dos modos (negro institucional y papel bone), y un acento dorado para la marca centenaria.</p>
+
+      <div class="palette">
+
+        <!-- ── ROJOS ── -->
+        <div class="palette-group">
+          <div class="palette-group__num">01.A</div>
+          <div class="palette-group__name">Rojos · Identidad de marca</div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#F70004;">
+            <span class="swatch__tier">PRINCIPAL</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">ROJO ATLAS</div>
+            <div class="swatch__hex">#F70004</div>
+            <div class="swatch__token">--atlas-red</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#B30000;">
+            <span class="swatch__tier">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">ROJO PROFUNDO</div>
+            <div class="swatch__hex">#B30000</div>
+            <div class="swatch__token">--atlas-red-deep</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#440003;">
+            <span class="swatch__tier">ACENTOS</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">ROJO APAGADO</div>
+            <div class="swatch__hex">#440003</div>
+            <div class="swatch__token">--atlas-red-wine</div>
+          </div>
+        </div>
+
+        <!-- ── NEUTRALES OSCUROS ── -->
+        <div class="palette-group">
+          <div class="palette-group__num">01.B</div>
+          <div class="palette-group__name">Neutrales oscuros · Modo institucional</div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#0A0A0E;">
+            <span class="swatch__tier">PRINCIPAL</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">NEGRO ATLAS</div>
+            <div class="swatch__hex">#0A0A0E</div>
+            <div class="swatch__token">--atlas-black</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#201B1B;">
+            <span class="swatch__tier">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">NEGRO SUAVE</div>
+            <div class="swatch__hex">#201B1B</div>
+            <div class="swatch__token">--atlas-black-soft</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#373737;">
+            <span class="swatch__tier">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">GRIS OSCURO</div>
+            <div class="swatch__hex">#373737</div>
+            <div class="swatch__token">--atlas-gray-800</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#656565;">
+            <span class="swatch__tier">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">GRIS MEDIO</div>
+            <div class="swatch__hex">#656565</div>
+            <div class="swatch__token">--atlas-gray-600</div>
+          </div>
+        </div>
+
+        <!-- ── NEUTRALES CLAROS ── -->
+        <div class="palette-group">
+          <div class="palette-group__num">01.C</div>
+          <div class="palette-group__name">Neutrales claros · Modo papel</div>
+        </div>
+
+        <div class="swatch swatch--light">
+          <div class="swatch__chip" style="background:#E7E7E6;">
+            <span class="swatch__tier" style="color:#373737;mix-blend-mode:normal;">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">GRIS SEMI-CLARO</div>
+            <div class="swatch__hex">#E7E7E6</div>
+            <div class="swatch__token">--atlas-gray-200</div>
+          </div>
+        </div>
+
+        <div class="swatch swatch--light">
+          <div class="swatch__chip" style="background:#FFFFFF;">
+            <span class="swatch__tier" style="color:#373737;mix-blend-mode:normal;">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name">BLANCO PURO</div>
+            <div class="swatch__hex">#FFFFFF</div>
+            <div class="swatch__token">--atlas-white</div>
+          </div>
+        </div>
+
+        <div class="swatch swatch--light">
+          <div class="swatch__chip" style="background:#F7F6F3;">
+            <span class="swatch__tier" style="color:#373737;mix-blend-mode:normal;">SECUNDARIO</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name lowercase">blanco cálido</div>
+            <div class="swatch__hex">#F7F6F3</div>
+            <div class="swatch__token">--atlas-warm-white</div>
+          </div>
+        </div>
+
+        <div class="swatch swatch--light">
+          <div class="swatch__chip" style="background:#FCF7F0;">
+            <span class="swatch__tier" style="color:#373737;mix-blend-mode:normal;">PRINCIPAL</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name lowercase">bone</div>
+            <div class="swatch__hex">#FCF7F0</div>
+            <div class="swatch__token">--atlas-bone</div>
+          </div>
+        </div>
+
+        <!-- ── ACENTO ── -->
+        <div class="palette-group">
+          <div class="palette-group__num">01.D</div>
+          <div class="palette-group__name">Acento · Dorado centenario</div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#CFA754;">
+            <span class="swatch__tier">ACENTOS</span>
+          </div>
+          <div class="swatch__body">
+            <div class="swatch__name lowercase">dorado centenario</div>
+            <div class="swatch__hex">#CFA754</div>
+            <div class="swatch__token">--atlas-gold</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Color en contexto ── -->
+      <div class="idioms">
+        <div class="idiom-card idiom-card--dark">
+          <div class="idiom-card__label">CONTEXTO · MODO OSCURO</div>
+          <div style="font-family:'Anton',sans-serif;font-size:64px;line-height:64px;letter-spacing:-0.5px;text-transform:uppercase;color:#fff;margin-bottom:8px;">MÁS DE UN SIGLO</div>
+          <div style="font-family:'Anton',sans-serif;font-size:64px;line-height:64px;letter-spacing:-0.5px;text-transform:uppercase;color:#F70004;margin-bottom:24px;">UN CORAZÓN ROJINEGRO</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.5px;color:rgba(255,255,255,0.6);text-transform:uppercase;">FUNDADO EN 1916 · GUADALAJARA, JALISCO</div>
+        </div>
+        <div class="idiom-card">
+          <div class="idiom-card__label" style="color:#F70004;">CONTEXTO · MODO BONE</div>
+          <div style="font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:32px;line-height:34px;color:#F70004;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">SÁBADO 02 DE MAYO</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:52px;letter-spacing:0.5px;color:#0A0A0E;text-transform:uppercase;">ATLAS VS CRUZ AZUL</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.5px;color:#656565;text-transform:uppercase;margin-top:12px;">21:00 HRS · ESTADIO JALISCO</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────── -->
+    <!-- ── SECCIÓN 02 · TIPOGRAFÍAS ─────────────────── -->
+    <!-- ─────────────────────────────────────────────── -->
+    <section class="section">
+      <div class="section__eyebrow">02 · TIPOGRAFÍAS</div>
+      <h2 class="section__title">TIPOGRAFÍAS<em>.</em></h2>
+      <p class="section__sub">Cinco familias, una función cada una. La escala está expresada como <b>tamaño / interlineado / tracking</b> en píxeles. Los valores de móvil aplican por debajo de 768px.</p>
+
+      <div class="type-table">
+
+        <!-- H1 -->
+        <div class="type-row">
+          <div class="type-row__label">H1</div>
+          <div class="type-row__sample"><span class="smp smp-h1">ATLAS FC</span></div>
+          <div class="type-row__meta">
+            <b>Anton · Regular</b>
+            96 / 100 / 0
+            <div class="mobile"><b>Móvil</b>46 / 50 / 0</div>
+          </div>
+        </div>
+
+        <!-- H2 -->
+        <div class="type-row">
+          <div class="type-row__label">H2</div>
+          <div class="type-row__sample"><span class="smp smp-h2">PRÓXIMO PARTIDO</span></div>
+          <div class="type-row__meta">
+            <b>Anton · Regular</b>
+            64 / 70 / 0.1
+            <div class="mobile"><b>Móvil</b>34 / 38 / 0.1</div>
+          </div>
+        </div>
+
+        <!-- H3 -->
+        <div class="type-row">
+          <div class="type-row__label">H3</div>
+          <div class="type-row__sample"><span class="smp smp-h3">NOMBRE DEL JUGADOR</span></div>
+          <div class="type-row__meta">
+            <b>Bebas Neue · Regular</b>
+            64 / 70 / 0.1
+            <div class="mobile"><b>Móvil</b>58 / 62 / 0.1</div>
+          </div>
+        </div>
+
+        <!-- H4 -->
+        <div class="type-row">
+          <div class="type-row__label">H4</div>
+          <div class="type-row__sample"><span class="smp smp-h4">NOMBRE DEL JUGADOR</span></div>
+          <div class="type-row__meta">
+            <b>Bebas Neue · Regular</b>
+            48 / 52 / 0.5
+            <div class="mobile"><b>Móvil</b>36 / 40 / 0.5</div>
+          </div>
+        </div>
+
+        <!-- H5 -->
+        <div class="type-row">
+          <div class="type-row__label">H5</div>
+          <div class="type-row__sample"><span class="smp smp-h5">JERSEY OFICIAL</span></div>
+          <div class="type-row__meta">
+            <b>Bebas Neue · Regular</b>
+            32 / 24 / 0
+            <div class="mobile"><b>Móvil</b>26 / 34 / 0</div>
+          </div>
+        </div>
+
+        <!-- H6 -->
+        <div class="type-row">
+          <div class="type-row__label">H6</div>
+          <div class="type-row__sample"><span class="smp smp-h6">MÉXICO</span></div>
+          <div class="type-row__meta">
+            <b>Saira Condensed · Bold</b>
+            32 / 34 / 0
+            <div class="mobile"><b>Móvil</b>26 / 30 / 0</div>
+          </div>
+        </div>
+
+        <!-- TITLE 1 -->
+        <div class="type-row">
+          <div class="type-row__label">TITLE 1</div>
+          <div class="type-row__sample"><span class="smp smp-t1">PRECIO DEL PRODUCTO</span></div>
+          <div class="type-row__meta">
+            <b>Bebas Neue · Regular</b>
+            28 / 30 / 0
+            <div class="mobile"><b>Móvil</b>20 / 24 / 0</div>
+          </div>
+        </div>
+
+        <!-- TITLE 2 -->
+        <div class="type-row">
+          <div class="type-row__label">TITLE 2</div>
+          <div class="type-row__sample"><span class="smp smp-t2">GOLEADORES</span></div>
+          <div class="type-row__meta">
+            <b>Saira Condensed · Bold</b>
+            22 / 20 / 0
+            <div class="mobile"><b>Móvil</b>18 / 22 / 0</div>
+          </div>
+        </div>
+
+        <!-- TITLE 3 -->
+        <div class="type-row">
+          <div class="type-row__label">TITLE 3</div>
+          <div class="type-row__sample"><span class="smp smp-t3">COMPRAR AHORA</span></div>
+          <div class="type-row__meta">
+            <b>Saira Condensed · Bold</b>
+            16 / 18 / 0.5
+            <div class="mobile"><b>Móvil</b>14 / 18 / 0.5</div>
+          </div>
+        </div>
+
+        <!-- PRETITLE -->
+        <div class="type-row">
+          <div class="type-row__label">PRETITLE</div>
+          <div class="type-row__sample"><span class="smp smp-pre">JORNADA 16 · CLAUSURA 2026</span></div>
+          <div class="type-row__meta">
+            <b>JetBrains Mono · ExtraBold</b>
+            12 / 14 / 2
+            <div class="mobile"><b>Móvil</b>10 / 12 / 2</div>
+          </div>
+        </div>
+
+        <!-- TAGS BOLD -->
+        <div class="type-row">
+          <div class="type-row__label">TAGS BOLD</div>
+          <div class="type-row__sample"><span class="smp smp-tagb">AMÉRICA 1 - 2 CRUZ AZUL</span></div>
+          <div class="type-row__meta">
+            <b>Saira Condensed · Bold</b>
+            12 / 14 / 1
+            <div class="mobile"><b>Móvil</b>10 / 12 / 1</div>
+          </div>
+        </div>
+
+        <!-- TAGS -->
+        <div class="type-row">
+          <div class="type-row__label">TAGS</div>
+          <div class="type-row__sample"><span class="smp smp-tag">JORNADA 16 · CLAUSURA 2026</span></div>
+          <div class="type-row__meta">
+            <b>JetBrains Mono · Regular</b>
+            12 / 14 / 2
+            <div class="mobile"><b>Móvil</b>10 / 12 / 2</div>
+          </div>
+        </div>
+
+        <!-- BODY R -->
+        <div class="type-row">
+          <div class="type-row__label">BODY R</div>
+          <div class="type-row__sample"><span class="smp smp-body">El club fue fundado el 15 de agosto de 1916. Más de un siglo de historia rojinegra en el corazón de Guadalajara, Jalisco. Estadio Jalisco, casa eterna del aficionado tapatío.</span></div>
+          <div class="type-row__meta">
+            <b>Inter · Regular</b>
+            14 / 18 / 0
+            <div class="mobile"><b>Móvil</b>12 / 16 / 0</div>
+          </div>
+        </div>
+
+        <!-- BODY SMALL -->
+        <div class="type-row">
+          <div class="type-row__label">BODY SM</div>
+          <div class="type-row__sample"><span class="smp smp-bodysm">Foto: Atlas FC Estadio Jalisco · Crónica de jornada por la redacción rojinegra.</span></div>
+          <div class="type-row__meta">
+            <b>Inter · Regular</b>
+            12 / 14 / 0
+            <div class="mobile"><b>Móvil</b>12 / 14 / 0</div>
+          </div>
+        </div>
+
+        <!-- CAPTION -->
+        <div class="type-row">
+          <div class="type-row__label">CAPTION</div>
+          <div class="type-row__sample"><span class="smp smp-cap">FOTO: ATLAS FC ESTADIO JALISCO</span></div>
+          <div class="type-row__meta">
+            <b>JetBrains Mono · Regular</b>
+            8 / 10 / 3
+            <div class="mobile"><b>Móvil</b>8 / 10 / 3</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Familias resumen ── -->
+      <div class="ref">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:#F70004;text-transform:uppercase;margin-bottom:8px;">02.A · FAMILIAS</div>
+        <h3>Cinco familias, un sistema.</h3>
+        <p>Cada familia tiene un rol fijo. No sustituir entre roles.</p>
+        <table>
+          <thead>
+            <tr><th>Familia</th><th>Rol</th><th>Uso</th><th>Pesos</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ANTON</td>
+              <td class="val">Display</td>
+              <td class="val">H1 · H2 — Titulares hero, declaraciones de marca</td>
+              <td class="val">Regular</td>
+            </tr>
+            <tr>
+              <td>BEBAS NEUE</td>
+              <td class="val">Display alt</td>
+              <td class="val">H3 · H4 · H5 · Title 1 — Wordmark, nombres, precios</td>
+              <td class="val">Regular</td>
+            </tr>
+            <tr>
+              <td>SAIRA CONDENSED</td>
+              <td class="val">Sub-display</td>
+              <td class="val">H6 · Title 2 · Title 3 · Tags Bold</td>
+              <td class="val">Bold</td>
+            </tr>
+            <tr>
+              <td>JETBRAINS MONO</td>
+              <td class="val">Captions · System</td>
+              <td class="val">Pretitle · Tags · Caption — Eyebrows, badges, hex codes</td>
+              <td class="val">Regular · ExtraBold</td>
+            </tr>
+            <tr>
+              <td>INTER</td>
+              <td class="val">Body</td>
+              <td class="val">Body R · Body Small — Copy de producto y UI</td>
+              <td class="val">Regular</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ── Footer note ── -->
+    <div style="margin-top:80px;padding-top:32px;border-top:1px solid var(--atlas-black);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;color:var(--atlas-gray-600);text-transform:uppercase;">ATLAS FC · DESIGN SYSTEM V3.0 · TOKENS EN <code style="background:#fff;border:1px solid var(--atlas-gray-200);padding:2px 6px;border-radius:4px;letter-spacing:1px;">tokens.css</code></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;color:var(--atlas-gray-600);text-transform:uppercase;">FIN — PRÓXIMO PASO: REDISEÑO HOME VARONIL</div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Atlas FC · Patrocinadores · Prueba móvil A–Z</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--atlas-black);color:var(--atlas-white)}
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:var(--atlas-white);text-decoration:none}a:hover{color:var(--atlas-red)}
+:root{--col:430px;--rail:28px}
+.spz{max-width:var(--col);margin:0 auto;min-height:100vh;position:relative;border-inline:1px solid var(--atlas-border-soft)}
+@media (max-width:430px){.spz{border-inline:0}}
+.spz-head{padding:56px 20px 24px}
+.spz-eyebrow{font-family:var(--font-mono);font-size:var(--fs-tags);letter-spacing:var(--tr-tags);text-transform:uppercase;color:var(--atlas-fg-2)}
+.spz-title{margin:10px 0 0;font-family:var(--font-display); word-spacing: var(--ws-title);font-weight:400;font-size:var(--fs-h3);line-height:var(--lh-display);letter-spacing:var(--tr-title);text-transform:uppercase}
+.spz-sub{margin:12px 0 0;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--atlas-gray-600);max-width:30ch}
+.spz-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px calc(var(--rail) + 16px) 12px 20px;background:var(--atlas-surface-glass);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);border-block:1px solid var(--atlas-border-soft)}
+.spz-letter{position:relative;width:44px;height:44px;overflow:hidden;border:1px solid var(--atlas-border);border-radius:var(--r-lg);flex:none}
+.spz-letter span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display); word-spacing: var(--ws-title);font-size:24px;line-height:1;letter-spacing:var(--tr-title)}
+.spz-letter span.in-up{animation:spzInUp 360ms var(--ease-snap) both}.spz-letter span.out-up{animation:spzOutUp 360ms var(--ease-snap) both}
+.spz-letter span.in-down{animation:spzInDown 360ms var(--ease-snap) both}.spz-letter span.out-down{animation:spzOutDown 360ms var(--ease-snap) both}
+@keyframes spzInUp{from{transform:translateY(100%)}to{transform:none}}@keyframes spzOutUp{to{transform:translateY(-100%)}}
+@keyframes spzInDown{from{transform:translateY(-100%)}to{transform:none}}@keyframes spzOutDown{to{transform:translateY(100%)}}
+.spz-bar__meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.spz-bar__cat{font-family:var(--font-mono);font-size:var(--fs-tags);letter-spacing:var(--tr-tags);text-transform:uppercase;color:var(--atlas-fg-2)}
+.spz-bar__count{font-family:var(--font-mono);font-size:var(--fs-tags);letter-spacing:var(--tr-tags);color:var(--atlas-gray-600)}
+.spz-bar__prog{margin-left:auto;width:56px;height:2px;background:var(--atlas-border-soft);border-radius:var(--r-pill);overflow:hidden}
+.spz-bar__prog i{display:block;height:100%;background:var(--atlas-red);transform-origin:left;transform:scaleX(0);transition:transform var(--dur-state) var(--ease-snap)}
+.spz-list{padding:8px calc(var(--rail) + 12px) 40vh 16px}
+.spz-group{padding-top:18px}
+.spz-group__k{display:flex;align-items:center;gap:12px;padding:0 4px 10px;font-family:var(--font-mono);font-size:var(--fs-tags);letter-spacing:var(--tr-tags);color:var(--atlas-gray-600)}
+.spz-group__k::after{content:"";flex:1;height:1px;background:var(--atlas-border-soft)}
+.spz-row{display:block;border:1px solid transparent;border-radius:var(--r-lg);transition:background var(--dur-panel) var(--ease-snap),border-color var(--dur-panel) var(--ease-snap)}
+.spz-row+.spz-row{margin-top:6px}
+.spz-row.is-open{background:var(--atlas-surface-card);border-color:var(--atlas-border)}
+.spz-row__top{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.spz-logo{flex:none;width:92px;height:48px;display:grid;place-items:center;padding:8px 10px;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:var(--atlas-black-soft);transition:border-color var(--dur-panel) var(--ease-snap)}
+.spz-row.is-open .spz-logo{border-color:var(--atlas-border)}
+.spz-logo img{max-width:100%;max-height:28px;object-fit:contain;filter:brightness(0) invert(1);opacity:.82;transition:opacity var(--dur-panel) var(--ease-snap)}
+.spz-logo img.is-keep{filter:none}
+.spz-row.is-open .spz-logo img{opacity:1}
+.spz-row__txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.spz-row__name{font-family:var(--font-sub);font-weight:600;font-size:16px;line-height:1.15;color:var(--atlas-fg-2);transition:color var(--dur-panel) var(--ease-snap)}
+.spz-row.is-open .spz-row__name{color:var(--atlas-white)}
+.spz-row__cat{font-family:var(--font-mono);font-size:var(--fs-tags);letter-spacing:var(--tr-tags);text-transform:uppercase;color:var(--atlas-gray-600)}
+.spz-row__more{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-panel) var(--ease-snap)}
+.spz-row.is-open .spz-row__more{grid-template-rows:1fr}
+.spz-row__more>div{overflow:hidden}
+.spz-row__body{padding:4px 14px 16px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateY(-6px);transition:opacity var(--dur-panel) var(--ease-snap),transform var(--dur-panel) var(--ease-snap)}
+.spz-row.is-open .spz-row__body{opacity:1;transform:none;transition-delay:80ms}
+.spz-row__desc{margin:0;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--atlas-fg-2);text-wrap:pretty}
+.spz-btn{position:relative;display:flex;align-items:center;justify-content:center;height:44px;padding:0 44px;border-radius:var(--r-lg);background:var(--atlas-red);color:var(--atlas-white);font-family:var(--font-mono);font-weight:700;font-size:var(--fs-tags);letter-spacing:var(--tr-tags);text-transform:uppercase}
+.spz-btn:hover{background:var(--atlas-red-deep);color:var(--atlas-white)}
+.spz-btn svg{position:absolute;right:16px;top:50%;width:13px;height:6px;transform:translateY(-50%)}
+.spz-rail{position:fixed;top:50%;right:max(4px,calc((100vw - var(--col)) / 2 + 4px));transform:translateY(-50%);z-index:6;width:var(--rail);display:flex;flex-direction:column;align-items:center;padding:8px 0;border:1px solid var(--atlas-border-soft);border-radius:var(--r-pill);background:var(--atlas-surface-glass-soft);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity var(--dur-panel) var(--ease-snap)}
+.spz-rail.is-on{opacity:1}
+.spz-rail b{display:grid;place-items:center;width:100%;height:18px;font-family:var(--font-mono);font-weight:700;font-size:10px;color:var(--atlas-gray-400);transition:color var(--dur-micro),transform var(--dur-state) var(--ease-snap)}
+.spz-rail b.has{color:var(--atlas-fg-2);cursor:pointer}
+.spz-rail b.is-active{color:var(--atlas-red);transform:scale(1.25)}
+.spz-bubble{position:fixed;top:50%;left:50%;z-index:7;width:96px;height:96px;margin:-48px 0 0 -48px;display:grid;place-items:center;border:1px solid var(--atlas-border);border-radius:var(--r-xl);background:var(--atlas-surface-glass);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);font-family:var(--font-display); word-spacing: var(--ws-title);font-size:52px;letter-spacing:var(--tr-title);opacity:0;transform:scale(.9);pointer-events:none;transition:opacity var(--dur-state) var(--ease-snap),transform var(--dur-state) var(--ease-snap)}
+.spz-bubble.is-on{opacity:1;transform:none}
+.spz-note{padding:24px 20px 48px;font-family:var(--font-mono);font-size:var(--fs-tags);letter-spacing:var(--tr-tags);text-transform:uppercase;color:var(--atlas-gray-600);text-align:center}
+@media (prefers-reduced-motion:reduce){.spz *,.spz-rail *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="spz" data-screen-label="Patrocinadores · prueba A–Z">
+<header class="spz-head">
+<span class="spz-eyebrow">Nuestros Patrocinadores</span>
+<h1 class="spz-title">Aliados Rojinegros</h1>
+<p class="spz-sub">Las marcas que impulsan a La Furia dentro y fuera de la cancha.</p>
+</header>
+<div class="spz-bar" aria-live="polite">
+<div class="spz-letter" data-letter><span>A</span></div>
+<div class="spz-bar__meta"><span class="spz-bar__cat" data-cur>—</span><span class="spz-bar__count" data-count>01 / 18</span></div>
+<div class="spz-bar__prog" aria-hidden="true"><i data-prog></i></div>
+</div>
+<div class="spz-list" data-list></div>
+</main>
+<nav class="spz-rail" data-rail aria-label="Índice alfabético"></nav>
+<div class="spz-bubble" data-bubble aria-hidden="true">A</div>
+<script>
+var SPZ=[{"url":"https://akrongasolineras.com/","name":"Akron","cat":"Energía","desc":"Empresa mexicana del sector energético: combustibles y lubricantes de alta calidad para el ámbito automotriz e industrial.","logo":"assets/sponsors/akron.svg","keep":true,"word":null},{"url":"https://www.bailmex.com.mx/","name":"Bailmex","cat":"Finanzas","desc":"Asesoría financiera enfocada en ayudar a sus clientes a tomar decisiones informadas con soluciones claras y a la medida.","logo":"assets/sponsors/bailmex.svg","keep":false,"word":null},{"url":"https://www.bankaool.com/","name":"Bankaool","cat":"Finanzas","desc":"Banco digital mexicano con cuentas, tarjetas y crédito que se gestionan desde el celular.","logo":"assets/sponsors/bankaool.avif","keep":false,"word":null},{"url":"https://berel.com/","name":"Berel","cat":"Pinturas","desc":"Fabricación de pinturas y recubrimientos que destacan por su durabilidad y acabado, para proyectos residenciales y profesionales.","logo":"assets/sponsors/berel.svg","keep":false,"word":null},{"url":"https://www.caliente.mx/","name":"Caliente.mx","cat":"Entretenimiento","desc":"Plataforma líder en entretenimiento digital, apuestas deportivas y juegos en línea, con accesibilidad y amplia variedad.","logo":"assets/sponsors/caliente.svg","keep":false,"word":null},{"url":"https://www.charly.com/","name":"Charly","cat":"Deportivo","desc":"Marca mexicana de ropa y calzado deportivo, pensada para ofrecer comodidad y funcionalidad en el desempeño físico.","logo":"assets/sponsors/charly.svg","keep":false,"word":null},{"url":"https://electrolit.com.mx/","name":"Electrolit","cat":"Hidratación","desc":"Bebida formulada para la hidratación eficiente y la rápida reposición de electrolitos ante el desgaste físico.","logo":"assets/sponsors/electrolit.svg","keep":false,"word":null},{"url":"https://embotelladoraaga.com/","name":"Embotelladora AGA","cat":"Bebidas","desc":"Producción y distribución de bebidas, principalmente refrescos, con sólida presencia y amplia red de distribución.","logo":"assets/sponsors/embotelladora-aga.avif","keep":false,"word":null},{"url":"https://hospitalcountry2000.com/","name":"Hospital Country 2000","cat":"Salud","desc":"Institución de salud con servicios médicos integrales, distinguida por su atención profesional y el bienestar del paciente.","logo":"assets/sponsors/hospital-country.avif","keep":false,"word":null},{"url":"https://www.inter.mx/landing","name":"Inter.mx","cat":"Seguros","desc":"Plataforma digital para comparar y contratar seguros de auto, gastos médicos y vida.","logo":"assets/sponsors/intermx.avif","keep":false,"word":null},{"url":"https://odm.com.mx/","name":"ODM","cat":"Transporte","desc":"Transporte terrestre de pasajeros entre distintas ciudades, con una operación centrada en la seguridad y la comodidad.","logo":"assets/sponsors/odm.svg","keep":false,"word":null},{"url":"https://www.perdura.com.mx/","name":"Perdura","cat":"Recubrimientos","desc":"Soluciones para la instalación de pisos y recubrimientos, diseñadas para facilitar el trabajo en obra y durar.","logo":"assets/sponsors/perdura.svg","keep":true,"word":null},{"url":"https://redcola.mx/rd/rdc/","name":"Red Cola","cat":"Bebidas","desc":"Refresco de cola mexicano disponible en distintas presentaciones.","logo":"assets/sponsors/red-cola.avif","keep":false,"word":null},{"url":"https://www.segurosatlas.com.mx/","name":"Seguros Atlas","cat":"Seguros","desc":"Productos de protección —vida, salud y autos— que brindan respaldo y seguridad ante distintos escenarios.","logo":"assets/sponsors/seguros-atlas.svg","keep":false,"word":null},{"url":"https://www.totalplay.com.mx/","name":"Totalplay","cat":"Telecom","desc":"Telecomunicaciones por fibra óptica: internet, televisión y telefonía, con foco en calidad y estabilidad.","logo":"assets/sponsors/totalplay.svg","keep":false,"word":null},{"url":"https://www.ultrahuman.com/mx/","name":"Ultrahuman","cat":"Salud y bienestar","desc":"Tecnología portátil para monitorear sueño, actividad y recuperación.","logo":"assets/sponsors/ultrahuman.avif","keep":false,"word":null},{"url":"https://urrea.com/","name":"Urrea","cat":"Herramientas","desc":"Empresa mexicana reconocida por la fabricación de herramientas y productos para el hogar e industria, resistentes y confiables.","logo":"assets/sponsors/urrea.svg","keep":true,"word":null},{"url":"https://www.vivaaerobus.com/es-mx/","name":"Viva","cat":"Aerolínea","desc":"Aerolínea de bajo costo con vuelos accesibles a nivel nacional e internacional, manteniendo estándares de seguridad.","logo":"assets/sponsors/viva.avif","keep":false,"word":null}];
+(function(){
+var list=document.querySelector('[data-list]'),rail=document.querySelector('[data-rail]'),bubble=document.querySelector('[data-bubble]');
+var arrow='<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>';
+var groups={};SPZ.forEach(function(s,i){s.i=i;var k=s.name[0].toUpperCase();(groups[k]=groups[k]||[]).push(s)});
+var keys=Object.keys(groups);
+list.innerHTML=keys.map(function(k){return '<section class="spz-group" data-k="'+k+'"><div class="spz-group__k">'+k+'</div>'+groups[k].map(function(s){
+return '<article class="spz-row" data-i="'+s.i+'" data-k="'+k+'"><button class="spz-row__top" type="button" aria-expanded="false"><span class="spz-logo"><img src="'+s.logo+'" alt="'+s.name+'"'+(s.keep?' class="is-keep"':'')+'></span><span class="spz-row__txt"><span class="spz-row__name">'+s.name+'</span><span class="spz-row__cat">'+s.cat+'</span></span></button><div class="spz-row__more"><div><div class="spz-row__body"><p class="spz-row__desc">'+s.desc+'</p><a class="spz-btn" href="'+s.url+'" target="_blank" rel="noopener">Visitar sitio'+arrow+'</a></div></div></div></article>'}).join('')+'</section>'}).join('');
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(l){var b=document.createElement('b');b.textContent=l;b.dataset.l=l;if(groups[l])b.className='has';rail.appendChild(b)});
+var rows=[].slice.call(list.querySelectorAll('.spz-row')),open=null,curK=null,lock=false,t=null;
+var letterBox=document.querySelector('[data-letter]'),cur=document.querySelector('[data-cur]'),count=document.querySelector('[data-count]'),prog=document.querySelector('[data-prog]');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pad(n){return (n<10?'0':'')+n}
+function setLetter(k){if(k===curK)return;var down=curK&&k<curK;curK=k;
+ var old=letterBox.querySelector('span:last-child'),n=document.createElement('span');n.textContent=k;
+ if(!reduce&&old){old.className=down?'out-down':'out-up';n.className=down?'in-down':'in-up';setTimeout(function(){old.remove()},380)}else if(old)old.remove();
+ letterBox.appendChild(n);
+ rail.querySelectorAll('b').forEach(function(b){b.classList.toggle('is-active',b.dataset.l===k)});}
+function focusRow(){var line=innerHeight*0.42,best=null,d=1e9;rows.forEach(function(r){var b=r.getBoundingClientRect(),c=Math.abs((b.top+Math.min(b.height,80)/2)-line);if(c<d){d=c;best=r}});return best}
+function bar(r){var s=SPZ[+r.dataset.i];setLetter(r.dataset.k);cur.textContent=s.cat;count.textContent=pad(+r.dataset.i+1)+' / '+pad(SPZ.length);prog.style.transform='scaleX('+((+r.dataset.i+1)/SPZ.length)+')'}
+function setOpen(r){if(r===open)return;var ref=r||open,top=ref.getBoundingClientRect().top;
+ if(open){open.classList.remove('is-open');open.querySelector('.spz-row__top').setAttribute('aria-expanded','false')}
+ open=r;if(r){r.classList.add('is-open');r.querySelector('.spz-row__top').setAttribute('aria-expanded','true')}
+ lock=true;var t0=performance.now();(function keep(){var dy=ref.getBoundingClientRect().top-top;if(Math.abs(dy)>.5)scrollBy(0,dy);if(performance.now()-t0<420)requestAnimationFrame(keep);else lock=false})();}
+function onScroll(){var head=document.querySelector('.spz-head').getBoundingClientRect().bottom;rail.classList.toggle('is-on',head<innerHeight*0.5);
+ var r=focusRow();if(r)bar(r);if(lock)return;clearTimeout(t);t=setTimeout(function(){if(head>innerHeight*0.6){setOpen(null);return}var f=focusRow();if(f)setOpen(f)},180)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+rows.forEach(function(r){r.querySelector('.spz-row__top').addEventListener('click',function(){setOpen(open===r?null:r)})});
+function jump(l){var g=list.querySelector('.spz-group[data-k="'+l+'"]');if(!g)return;var bh=document.querySelector('.spz-bar').offsetHeight;
+ if(open){open.classList.remove('is-open');open=null}
+ scrollTo({top:scrollY+g.getBoundingClientRect().top-bh-4,behavior:'auto'});}
+function nearest(y){var bs=[].slice.call(rail.querySelectorAll('b')),hit=null;bs.forEach(function(b){var r=b.getBoundingClientRect();if(y>=r.top&&y<=r.bottom)hit=b});if(!hit)return null;
+ var l=hit.dataset.l;if(groups[l])return l;var i=keys.findIndex(function(k){return k>l});return i<0?keys[keys.length-1]:keys[i]}
+var scrub=false;
+rail.addEventListener('pointerdown',function(e){scrub=true;rail.setPointerCapture(e.pointerId);move(e)});
+rail.addEventListener('pointermove',function(e){if(scrub)move(e)});
+function end(){if(!scrub)return;scrub=false;bubble.classList.remove('is-on')}
+rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',end);
+function move(e){var l=nearest(e.clientY);if(!l)return;bubble.textContent=l;bubble.classList.add('is-on');if(l!==curK)jump(l)}
+onScroll();
+})();
+</script>
+</body>
+</html>

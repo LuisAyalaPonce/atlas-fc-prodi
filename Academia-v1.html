@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<title>Academia AGA · Centro de Alto Rendimiento del Atlas FC</title>
+<meta name="description" content="Academia AGA, el Centro de Alto Rendimiento del Atlas FC en Zapopan: 7 hectáreas, 6 canchas profesionales y Casa Club. Proyecto de Sordo Madaleno Arquitectos.">
+<meta property="og:title" content="Academia AGA · Centro de Alto Rendimiento del Atlas FC">
+<meta property="og:description" content="El nuevo hogar de todo el fútbol rojinegro.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="menu2.css">
+<link rel="stylesheet" href="academia.css">
+<link rel="stylesheet" href="academia-scroll.css">
+<link rel="stylesheet" href="academia-arq.css">
+<link rel="stylesheet" href="academia-seq.css">
+<link rel="stylesheet" href="academia-mobile.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-intro','js-intro-lock');setTimeout(function(){document.documentElement.classList.remove('js-intro-lock')},7000)}</script>
+</head>
+<body>
+
+  <nav class="nav" data-comment-anchor="site-nav" aria-label="Navegación principal">
+    <!-- LEFT -->
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+
+    <!-- CENTER · BRAND -->
+    <a class="nav__brand" href="Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+
+    <!-- RIGHT -->
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- MOBILE ACTIONS · Tienda + Boletos (solo móvil) — centro;
+         se ocultan al hacer scroll hacia abajo y reaparecen al subir -->
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MENU DESPLEGABLE — fullscreen overlay
+       Toggle via .nav__hamburger; cierre con X, ESC o clic en backdrop
+       Mismo patrón que atlasfc.com.mx: 5 labels huge stack + panel contextual
+       Patrocinadores aparece en el panel IDLE (Destacados) con accent rojo
+       ═══════════════════════════════════════════════════════════ -->
+  <aside class="menu" id="site-menu" aria-hidden="true" inert>
+
+    <!-- TOP BAR -->
+    <header class="menu__topbar">
+      <a class="menu__shield" href="Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- BODY: primary labels + contextual panel -->
+    <div class="menu__body">
+
+      <!-- LEFT · Primary labels -->
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="Academia 2.0.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT · Contextual panel -->
+      <div class="menu__panels">
+
+        <!-- IDLE · Destacados — visible cuando no hay hover o cuando se hover Tienda -->
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"/></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-corta-2627.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"/></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- VARONIL -->
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- FEMENIL -->
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- AFICIÓN -->
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- INTERNACIONAL -->
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- ACADEMIA -->
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="Academia 2.0.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- HISTORIA -->
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Palmares.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+        <!-- TIENDA -->
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+
+  </aside>
+
+<div class="aca" data-comment-anchor="academia">
+
+  <!-- ═══ 00 · APERTURA · titular fijo + retratos circulares ═══ -->
+  <section class="acs-intro" id="acsIntro" data-screen-label="00 Apertura" data-nav-theme="dark">
+    <div class="acs-intro__pin">
+      <div class="acs-intro__bg" aria-hidden="true"><video class="acs-intro__video" src="uploads/Video Trend Deportivo V3.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+      <div class="acs-intro__grain" aria-hidden="true"></div>
+      <div class="acs-intro__frame"><video class="acs-intro__sharp" src="uploads/Video Trend Deportivo V3.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+      <span class="acs-intro__vline" aria-hidden="true"></span><span class="acs-intro__hline" aria-hidden="true"></span><span class="acs-intro__dot" aria-hidden="true"></span>
+      <div class="acs-headline acs-headline--fill" aria-hidden="true">Academia<br>AGA</div>
+      <hr class="acs-intro__rule">
+      <p class="acs-intro__text">La casa de todo el f&uacute;tbol rojinegro: formaci&oacute;n, primer equipo y femenil bajo un mismo techo.</p>
+      <div class="acs-scene" id="manifiesto" data-screen-label="02 Manifiesto" aria-labelledby="acaManifestTitle">
+        <div class="acs-scene__text">
+          <span class="aca-eyebrow acs-scene__eyebrow">Manifiesto</span>
+          <h2 class="atlas-sr" id="acaManifestTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Manifiesto</h2>
+          <p class="acs-scene__copy">Todos los que llegaron lejos empezaron con un bal&oacute;n y una pregunta: &iquest;y si yo puedo? Aqu&iacute; esa pregunta encuentra casa. Por primera vez en la historia del club, todas las &aacute;reas del Atlas viven bajo un mismo techo: Primer Equipo Varonil, Femenil, Fuerzas B&aacute;sicas y direcci&oacute;n administrativa. El joven de b&aacute;sicas entrena a metros del primer equipo, y la distancia entre el sue&ntilde;o y la Primera Divisi&oacute;n se acorta todos los d&iacute;as.</p>
+        </div>
+        <div class="aca-specs acs-scene__specs" id="acaSpecs" role="group" aria-label="Ficha de datos"></div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══ 06 · CUNA DE TALENTOS ═══════════════════════════════════ -->
+  <div class="acs-curtain acf-wrap">
+  <section class="aca-sec aca-sec--night acf-intro" id="cuna-intro" data-nav-theme="dark" data-screen-label="06 Cuna de talentos · título" aria-labelledby="acaCunaTitle"><div class="aca-wrap acf-intro__in">
+    <span class="aca-eyebrow">Cuna de talentos</span>
+    <h2 class="aca-title" id="acaCunaTitle" data-lines data-no-reveal>Aqu&iacute; empieza <em>tu historia</em></h2>
+    <p class="aca-body acf-intro__note">Desde 1958 esta casa forma futbolistas. Academia AGA es la siguiente etapa de una vocaci&oacute;n de casi siete d&eacute;cadas: nadie llega solo, llegas con tu sue&ntilde;o y encuentras a quienes ya lo cargaron antes que t&uacute;.</p>
+  </div></section>
+  <section class="aca-sec aca-sec--night acf" id="cuna" data-nav-theme="dark" data-screen-label="06 Cuna de talentos" aria-label="Cuna de talentos">
+    <div class="acf__track" aria-hidden="true">
+      <figure class="acf__img"><div class="acf__ph"><img class="acf__pic" src="uploads/FDX6ENL73ZGQDO64N5VMPAEH7Q.avif" alt="Plantilla del Atlas formada en el estadio, 1958"></div></figure>
+      <figure class="acf__img"><div class="acf__ph"><img class="acf__pic" src="uploads/bombonera-imagenes-historicas-liga-mx.avif" alt="Celebración con el trofeo, 1999"></div></figure>
+      <figure class="acf__img"><div class="acf__ph"><img class="acf__pic" src="uploads/pasted-1794427918948-0.avif" alt="Rafael Márquez con la camiseta del Atlas"></div></figure>
+      <figure class="acf__img"><div class="acf__ph"><img class="acf__pic" src="uploads/30014_1767014372404.webp" alt="Aficionados en Academia AGA con el escudo del Atlas"></div></figure>
+      <figure class="acf__img"><div class="acf__ph"><img class="acf__pic" src="uploads/atlas-campeon-apertura-liga-mx_0_27_1200_746.webp" alt="Atlas campeón del Apertura"></div></figure>
+    </div>
+    <div class="acf__layer"><div class="acf__sticky aca-wrap">
+            <div class="acf__chapters">
+        <h3 class="acf__chapter">1958</h3>
+        <h3 class="acf__chapter">1999</h3>
+        <h3 class="acf__chapter">Rafael M&aacute;rquez</h3>
+        <h3 class="acf__chapter">2023</h3>
+        <h3 class="acf__chapter">Hoy</h3>
+      </div>
+      <div class="acf__texts">
+        <p class="acf__text">Nace la primera escuela organizada de f&uacute;tbol de M&eacute;xico. De ah&iacute; viene el nombre: La Academia del F&uacute;tbol Mexicano.</p>
+        <p class="acf__text">Los &laquo;Ni&ntilde;os H&eacute;roes&raquo; llegan a la final de Liga con una plantilla formada casi toda en casa.</p>
+        <p class="acf__text">Se form&oacute; en esta cantera, gan&oacute; Champions con el Barcelona y volvi&oacute; a retirarse con la camiseta rojinegra en 2018.</p>
+        <p class="acf__text">Se inaugura Academia AGA: todo el Atlas, bajo un mismo techo.</p>
+        <p class="acf__text">Lucha, Furia y Honor para la siguiente generaci&oacute;n de Acad&eacute;micos.</p>
+      </div>
+    </div></div>
+  </section>
+  </div>
+
+  <!-- ═══ 06b · POR QUÉ LA ACADEMIA ═══════════════════════════ -->
+  <section class="aca-sec aca-sec--night acp" data-nav-theme="dark" data-screen-label="06b Por qué la Academia" aria-labelledby="acpTitle">
+    <div class="aca-wrap">
+      <div class="acp__head aca-in">
+        <h2 class="aca-title" id="acpTitle">Por qu&eacute; nos dicen <em>la Academia</em></h2>
+        <p class="aca-body">Desde 1958 el club form&oacute; una de las primeras escuelas de futbol organizadas de M&eacute;xico. Ese sistema se resume en tres etapas, cada una con un objetivo. Ninguna se salta.</p>
+      </div>
+      <ol class="acp__steps">
+        <li class="acp__step" style="--i:0"><span class="acp__n">01</span><span class="acp__k">Detectar</span><h3 class="acp__t">Visor&iacute;as</h3></li>
+        <li class="acp__step" style="--i:1"><span class="acp__n">02</span><span class="acp__k">Formar</span><h3 class="acp__t">Fuerzas b&aacute;sicas</h3></li>
+        <li class="acp__step" style="--i:2"><span class="acp__n">03</span><span class="acp__k">Consolidar</span><h3 class="acp__t">Primer equipo</h3></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ 08 · CIERRE ═══════════════════════════════════════════ -->
+  <section class="aca-sec aca-sec--night acg" id="acqGate" data-nav-theme="dark" data-screen-label="08 Cierre" aria-labelledby="acaCtaTitle">
+    <div class="aca-wrap">
+      <h2 class="atlas-sr" id="acaCtaTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Continuar</h2>
+      <p class="aca-title acg__title aca-in">Hay una camiseta rojinegra <em>con tu nombre</em></p>
+      <div class="aca-cta aca-in">
+        <a class="aca-cta__card" href="Visorias.html">
+          <span class="aca-cta__label">Inscr&iacute;bete a las visor&iacute;as<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span>
+          <span class="aca-cta__meta">Tu primer paso hacia la Academia</span>
+        </a>
+        <a class="aca-cta__card" id="acpGo" href="#arquitectura">
+          <span class="aca-cta__label">Conoce las instalaciones<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg></span>
+          <span class="aca-cta__meta">Ladrillo y concreto rojo en siete hect&aacute;reas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="acq" id="acqPart2">
+  <!-- ═══ 04 · ARQUITECTURA ═══ -->
+  <section class="acr" id="arquitectura" aria-labelledby="acrTitle">
+    <div class="acr-block acr-concept" data-screen-label="04.2 Concepto" data-nav-theme="dark">
+      <div class="aca-wrap acr-concept__grid">
+        <canvas class="acr-concept__olas" data-olas data-scale="1.5" data-cy=".6" role="img" aria-label="Academia AGA: primer equipo, femenil, fuerzas b&aacute;sicas y administraci&oacute;n"></canvas><p class="acr-statement aca-in"><em>La Academia</em> se convirti&oacute; en una ciudad donde <em>todo se conecta.</em></p>
+      </div>
+    </div>
+    <div class="acr-block acr-plano" data-screen-label="04.2a Plano" data-nav-theme="dark">
+      <div class="aca-wrap">
+        <div class="acr-plano__sheet" role="group" aria-label="Plano de la obra">
+          <i class="acr-plano__reg acr-plano__reg--tl" aria-hidden="true"></i><i class="acr-plano__reg acr-plano__reg--tr" aria-hidden="true"></i><i class="acr-plano__reg acr-plano__reg--bl" aria-hidden="true"></i><i class="acr-plano__reg acr-plano__reg--br" aria-hidden="true"></i>
+          <div class="acr-plano__bar"><span>Academia AGA</span><span>Plano 04.2a · Concepto</span><span>Zapopan, Jalisco</span></div>
+          <div class="acr-plano__main">
+            <div class="acr-plano__cell acr-plano__concept">
+              <span class="aca-eyebrow">Concepto</span>
+              <h2 class="acr-plano__title">Dise&ntilde;ada por Sordo Madaleno</h2>
+              <p class="acr-plano__lead">Siete hect&aacute;reas con edificios organizados alrededor de patios y jardines, conectados por andadores con sombra. El dise&ntilde;o deja espacio para crecer: admite adaptaciones y ampliaciones futuras.</p>
+            </div>
+            <div class="acr-plano__cell acr-plano__award">
+              <span class="aca-eyebrow">Reconocimiento</span>
+              <div class="acr-plano__brand"><svg class="acr-plano__logo" role="img" aria-label="The Plan" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 291.25 34.31"><title>logo-theplan</title><rect class="cls-2" width="33.29" height="34.31"></rect><rect class="cls-2" x="44.63" width="33.27" height="34.31"></rect><rect class="cls-2" x="90.7" width="33.29" height="34.31"></rect><polygon class="cls-2" points="134.03 9.73 153.09 9.73 153.09 14.75 146.7 14.75 146.7 30.02 140.42 30.02 140.42 14.75 134.03 14.75 134.03 9.73"></polygon><polygon class="cls-2" points="155.96 9.73 162.23 9.73 162.23 16.82 169.06 16.82 169.06 9.73 175.37 9.73 175.37 30.02 169.06 30.02 169.06 21.82 162.23 21.82 162.23 30.02 155.96 30.02 155.96 9.73"></polygon><polygon class="cls-2" points="179.53 9.73 196.32 9.73 196.32 14.05 185.81 14.05 185.81 17.29 195.53 17.29 195.53 21.44 185.81 21.44 185.81 25.44 196.61 25.44 196.61 30.02 179.53 30.02 179.53 9.73"></polygon><g><path class="cls-2" d="M220.67,52h1.54a4,4,0,0,0,2.55-.63,2,2,0,0,0,.73-1.620,2.26,2.26,0,0,0-.64-1.62,3.3,3.3,0,0,0-2.39-.66h-1.79Zm-6.3-8.65h10.42a7.130,7.130,0,0,1,5.1,1.62,6,6,0,0,1,1.7,4.610,6.25,6.25,0,0,1-1.85,4.8q-1.85,1.73-5.64,1.73h-3.43v7.53h-6.3Z" transform="translate(-4 -33.61)"></path></g><polygon class="cls-2" points="230.86 9.73 237.14 9.73 237.14 25.03 246.92 25.03 246.92 30.02 230.86 30.02 230.86 9.73"></polygon><path class="cls-2" d="M264.89,55.9l-2.21-7.3-2.21,7.3Zm1.32,4.38h-7.07l-1,3.35h-6.4l7.59-20.29h6.88l7.6,20.29h-6.57Z" transform="translate(-4 -33.61)"></path><polygon class="cls-2" points="285.35 9.73 285.35 20.95 277.72 9.73 271.86 9.73 271.86 30.02 277.76 30.02 277.76 18.86 285.35 30.02 291.25 30.02 291.25 9.73 285.35 9.73"></polygon></svg><span class="acr-plano__awardtxt">AWARD 2024</span></div>
+              <p class="acr-plano__lead">Ganadora en Sport &amp; Leisure de The Plan Awards 2024. Una de las 62 bases operativas posibles para el Mundial de 2026.</p>
+            </div>
+          </div>
+          <dl class="acr-plano__block">
+            <div class="acr-plano__cell"><dt>Proyecto arquitect&oacute;nico</dt><dd>Sordo Madaleno Arquitectos</dd></div>
+            <div class="acr-plano__cell"><dt>Ubicaci&oacute;n</dt><dd>Zapopan, Jalisco</dd></div>
+            <div class="acr-plano__cell"><dt>Superficie</dt><dd>7 hect&aacute;reas</dd></div>
+            <div class="acr-plano__cell"><dt>Alberga</dt><dd>Canchas, ciencias aplicadas al deporte, oficinas deportivas y administrativas, Casa Club</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="acr-block acr-seq" data-screen-label="04.2b Secuencia constructiva" data-nav-theme="dark"><section class="atl-build" data-atl-build aria-label="Secuencia constructiva de la Academia Atlas">
+  <div class="atl-build__stage">
+    <svg class="atl-build__svg" role="img" aria-labelledby="atl-build-title" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="atl-build__bar">
+    <span class="atl-build__count" aria-hidden="true">00 / 08</span>
+    <h3 class="atl-build__title" id="atl-build-title" aria-live="polite">Academia Atlas</h3>
+    <p class="atl-build__text"></p>
+    <div class="atl-build__controls">
+      <button class="atl-build__btn" type="button" data-atl-build-replay aria-label="Repetir desde el inicio">
+        <svg viewBox="0 0 16 16"><path d="M8 2a6 6 0 1 1-5.6 3.9l1.8.7A4 4 0 1 0 8 4v2.5L4.5 3.2 8 0z"/></svg>
+      </button>
+    </div>
+  </div>
+  <ol class="atl-build__steps"></ol>
+</section></div>
+    <div class="acr-open" data-screen-label="04 Arquitectura" data-nav-theme="dark">
+      <img class="acr-open__img" src="assets/aca-fachada.avif" alt="Academia AGA · fachada principal al atardecer">
+      <div class="acr-open__head"><span class="aca-eyebrow">Instalaciones</span><h2 class="acr-open__h">Innovaci&oacute;n para el desempe&ntilde;o deportivo</h2></div>
+      <div class="acr-open__map" aria-label="Puntos de inter&eacute;s de la Academia">
+        <div class="acr-hs is-r is-t" style="left:8%;top:52%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Complejo de 8,500 metros cuadrados"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Complejo de 8,500 metros cuadrados</p></div></div>
+        <div class="acr-hs is-l is-b" style="left:66%;top:22%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="6 canchas de medidas reglamentarias (4 de pasto natural y 2 sintéticas)"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">6 canchas de medidas reglamentarias (4 de pasto natural y 2 sintéticas)</p></div></div>
+        <div class="acr-hs is-r is-t" style="left:12%;top:56%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Oficinas administrativas y deportivas"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Oficinas administrativas y deportivas</p></div></div>
+        <div class="acr-hs is-r is-t" style="left:13%;top:77%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Departamento de Ciencias Aplicadas al Deporte con tecnología y vanguardia en prevención y recuperación"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Departamento de Ciencias Aplicadas al Deporte con tecnología y vanguardia en prevención y recuperación</p></div></div>
+        <div class="acr-hs is-l is-t" style="left:59%;top:78%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Auditorio para 100 personas"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Auditorio para 100 personas</p></div></div>
+        <div class="acr-hs is-l is-t" style="left:66%;top:62%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Gimnasio varonil y femenil"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Gimnasio varonil y femenil</p></div></div>
+        <div class="acr-hs is-l is-t" style="left:78%;top:75%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Casa Club varonil y femenil para más de 50 residentes"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Casa Club varonil y femenil para más de 50 residentes</p></div></div>
+        <div class="acr-hs is-r is-t" style="left:31%;top:64%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Comedor para 200 personas"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Comedor para 200 personas</p></div></div>
+        <div class="acr-hs is-l is-t" style="left:56%;top:53%"><button class="acr-hs__dot" type="button" aria-expanded="false" aria-label="Paneles solares con capacidad de generar el 30% de la energía del inmueble"></button><div class="acr-hs__card" role="status"><p class="acr-hs__t">Paneles solares con capacidad de generar el 30% de la energía del inmueble</p></div></div>
+      </div>
+    </div>
+    <div class="acr-block acr-matter" id="acrMatter" data-screen-label="04.3 Materia" data-nav-theme="dark">
+      <div class="acr-matter__grid">
+        <div class="acr-matter__copy"><span class="aca-eyebrow">Instalaciones</span><h2 class="acr-matter__title">Un complejo hecho para formar futbolistas</h2><p class="acr-matter__lead">Ladrillo hecho a la medida y concreto pigmentado en rojo dan cuerpo a un edificio que habla el idioma de Jalisco. Dentro, jugadores, cuerpo t&eacute;cnico y staff comparten espacios dignos para entrenar, aprender y convivir, y encuentran un solo lugar donde el club se reconoce como una sola casa.</p></div>
+        <div class="acr-matter__cols"><div class="acr-mc acr-mc--1"><div class="acr-mc__track"><ul class="acr-mc__list"><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f03.avif" data-cap="Gimnasio" aria-label="Ampliar: Gimnasio"><img loading="lazy" decoding="async" src="assets/matter/t03.avif" alt="Gimnasio"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f06.avif" data-cap="Sala de descanso de la Casa Club" aria-label="Ampliar: Sala de descanso de la Casa Club"><img loading="lazy" decoding="async" src="assets/matter/t06.avif" alt="Sala de descanso de la Casa Club"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f12.avif" data-cap="Vista aérea del edificio entre canchas" aria-label="Ampliar: Vista aérea del edificio entre canchas"><img loading="lazy" decoding="async" src="assets/matter/t12.avif" alt="Vista aérea del edificio entre canchas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f14.avif" data-cap="Pórtico de columnas y patio" aria-label="Ampliar: Pórtico de columnas y patio"><img loading="lazy" decoding="async" src="assets/matter/t14.avif" alt="Pórtico de columnas y patio"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f17.avif" data-cap="Pórtico hacia las canchas" aria-label="Ampliar: Pórtico hacia las canchas"><img loading="lazy" decoding="async" src="assets/matter/t17.avif" alt="Pórtico hacia las canchas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f19.avif" data-cap="Andador entre jardines" aria-label="Ampliar: Andador entre jardines"><img loading="lazy" decoding="async" src="assets/matter/t19.avif" alt="Andador entre jardines"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f21.avif" data-cap="Pórtico con vista a la cancha" aria-label="Ampliar: Pórtico con vista a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t21.avif" alt="Pórtico con vista a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f23.avif" data-cap="Gradas techadas" aria-label="Ampliar: Gradas techadas"><img loading="lazy" decoding="async" src="assets/matter/t23.avif" alt="Gradas techadas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f25.avif" data-cap="Detalle de la escalera helicoidal" aria-label="Ampliar: Detalle de la escalera helicoidal"><img loading="lazy" decoding="async" src="assets/matter/t25.avif" alt="Detalle de la escalera helicoidal"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f27.avif" data-cap="Corredor con vista a la cancha" aria-label="Ampliar: Corredor con vista a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t27.avif" alt="Corredor con vista a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f29.avif" data-cap="Pórtico y arbolado" aria-label="Ampliar: Pórtico y arbolado"><img loading="lazy" decoding="async" src="assets/matter/t29.avif" alt="Pórtico y arbolado"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f31.avif" data-cap="Columnas y cancha" aria-label="Ampliar: Columnas y cancha"><img loading="lazy" decoding="async" src="assets/matter/t31.avif" alt="Columnas y cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f33.avif" data-cap="Patio central" aria-label="Ampliar: Patio central"><img loading="lazy" decoding="async" src="assets/matter/t33.avif" alt="Patio central"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f59.avif" data-cap="Gradas y acceso principal" aria-label="Ampliar: Gradas y acceso principal"><img loading="lazy" decoding="async" src="assets/matter/t59.avif" alt="Gradas y acceso principal"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f61.avif" data-cap="Corredor con vista a la cancha" aria-label="Ampliar: Corredor con vista a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t61.avif" alt="Corredor con vista a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f63.avif" data-cap="Patio central" aria-label="Ampliar: Patio central"><img loading="lazy" decoding="async" src="assets/matter/t63.avif" alt="Patio central"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f65.avif" data-cap="Pórtico de concreto rojo" aria-label="Ampliar: Pórtico de concreto rojo"><img loading="lazy" decoding="async" src="assets/matter/t65.avif" alt="Pórtico de concreto rojo"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f67.avif" data-cap="Edificio entre columnas" aria-label="Ampliar: Edificio entre columnas"><img loading="lazy" decoding="async" src="assets/matter/t67.avif" alt="Edificio entre columnas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f69.avif" data-cap="Vigas y arbolado" aria-label="Ampliar: Vigas y arbolado"><img loading="lazy" decoding="async" src="assets/matter/t69.avif" alt="Vigas y arbolado"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f79.avif" data-cap="Vista aérea del complejo" aria-label="Ampliar: Vista aérea del complejo"><img loading="lazy" decoding="async" src="assets/matter/t79.avif" alt="Vista aérea del complejo"></button></li></ul><ul class="acr-mc__list" aria-hidden="true"><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f03.avif" data-cap="Gimnasio" aria-label="Ampliar: Gimnasio" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t03.avif" alt="Gimnasio"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f06.avif" data-cap="Sala de descanso de la Casa Club" aria-label="Ampliar: Sala de descanso de la Casa Club" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t06.avif" alt="Sala de descanso de la Casa Club"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f12.avif" data-cap="Vista aérea del edificio entre canchas" aria-label="Ampliar: Vista aérea del edificio entre canchas" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t12.avif" alt="Vista aérea del edificio entre canchas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f14.avif" data-cap="Pórtico de columnas y patio" aria-label="Ampliar: Pórtico de columnas y patio" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t14.avif" alt="Pórtico de columnas y patio"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f17.avif" data-cap="Pórtico hacia las canchas" aria-label="Ampliar: Pórtico hacia las canchas" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t17.avif" alt="Pórtico hacia las canchas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f19.avif" data-cap="Andador entre jardines" aria-label="Ampliar: Andador entre jardines" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t19.avif" alt="Andador entre jardines"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f21.avif" data-cap="Pórtico con vista a la cancha" aria-label="Ampliar: Pórtico con vista a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t21.avif" alt="Pórtico con vista a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f23.avif" data-cap="Gradas techadas" aria-label="Ampliar: Gradas techadas" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t23.avif" alt="Gradas techadas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f25.avif" data-cap="Detalle de la escalera helicoidal" aria-label="Ampliar: Detalle de la escalera helicoidal" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t25.avif" alt="Detalle de la escalera helicoidal"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f27.avif" data-cap="Corredor con vista a la cancha" aria-label="Ampliar: Corredor con vista a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t27.avif" alt="Corredor con vista a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f29.avif" data-cap="Pórtico y arbolado" aria-label="Ampliar: Pórtico y arbolado" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t29.avif" alt="Pórtico y arbolado"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f31.avif" data-cap="Columnas y cancha" aria-label="Ampliar: Columnas y cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t31.avif" alt="Columnas y cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f33.avif" data-cap="Patio central" aria-label="Ampliar: Patio central" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t33.avif" alt="Patio central"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f59.avif" data-cap="Gradas y acceso principal" aria-label="Ampliar: Gradas y acceso principal" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t59.avif" alt="Gradas y acceso principal"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f61.avif" data-cap="Corredor con vista a la cancha" aria-label="Ampliar: Corredor con vista a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t61.avif" alt="Corredor con vista a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f63.avif" data-cap="Patio central" aria-label="Ampliar: Patio central" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t63.avif" alt="Patio central"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f65.avif" data-cap="Pórtico de concreto rojo" aria-label="Ampliar: Pórtico de concreto rojo" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t65.avif" alt="Pórtico de concreto rojo"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f67.avif" data-cap="Edificio entre columnas" aria-label="Ampliar: Edificio entre columnas" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t67.avif" alt="Edificio entre columnas"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f69.avif" data-cap="Vigas y arbolado" aria-label="Ampliar: Vigas y arbolado" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t69.avif" alt="Vigas y arbolado"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f79.avif" data-cap="Vista aérea del complejo" aria-label="Ampliar: Vista aérea del complejo" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t79.avif" alt="Vista aérea del complejo"></button></li></ul></div></div><div class="acr-mc acr-mc--2"><div class="acr-mc__track"><ul class="acr-mc__list"><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f04.avif" data-cap="Ciencias aplicadas al deporte" aria-label="Ampliar: Ciencias aplicadas al deporte"><img loading="lazy" decoding="async" src="assets/matter/t04.avif" alt="Ciencias aplicadas al deporte"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f08.avif" data-cap="Jardín frente a la cancha" aria-label="Ampliar: Jardín frente a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t08.avif" alt="Jardín frente a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f13.avif" data-cap="Gradas junto a la cancha" aria-label="Ampliar: Gradas junto a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t13.avif" alt="Gradas junto a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f16.avif" data-cap="Patio y andador" aria-label="Ampliar: Patio y andador"><img loading="lazy" decoding="async" src="assets/matter/t16.avif" alt="Patio y andador"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f18.avif" data-cap="Pórtico de concreto rojo" aria-label="Ampliar: Pórtico de concreto rojo"><img loading="lazy" decoding="async" src="assets/matter/t18.avif" alt="Pórtico de concreto rojo"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f20.avif" data-cap="Patio de ladrillo y concreto" aria-label="Ampliar: Patio de ladrillo y concreto"><img loading="lazy" decoding="async" src="assets/matter/t20.avif" alt="Patio de ladrillo y concreto"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f22.avif" data-cap="Paso cubierto hacia la cancha" aria-label="Ampliar: Paso cubierto hacia la cancha"><img loading="lazy" decoding="async" src="assets/matter/t22.avif" alt="Paso cubierto hacia la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f24.avif" data-cap="Escalera helicoidal" aria-label="Ampliar: Escalera helicoidal"><img loading="lazy" decoding="async" src="assets/matter/t24.avif" alt="Escalera helicoidal"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f26.avif" data-cap="Columna frente a la cancha" aria-label="Ampliar: Columna frente a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t26.avif" alt="Columna frente a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f28.avif" data-cap="Patios desde el aire" aria-label="Ampliar: Patios desde el aire"><img loading="lazy" decoding="async" src="assets/matter/t28.avif" alt="Patios desde el aire"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f30.avif" data-cap="Pórtico y jardín" aria-label="Ampliar: Pórtico y jardín"><img loading="lazy" decoding="async" src="assets/matter/t30.avif" alt="Pórtico y jardín"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f32.avif" data-cap="Fachada de ladrillo y jardín" aria-label="Ampliar: Fachada de ladrillo y jardín"><img loading="lazy" decoding="async" src="assets/matter/t32.avif" alt="Fachada de ladrillo y jardín"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f34.avif" data-cap="Conjunto al atardecer" aria-label="Ampliar: Conjunto al atardecer"><img loading="lazy" decoding="async" src="assets/matter/t34.avif" alt="Conjunto al atardecer"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f60.avif" data-cap="Paso cubierto" aria-label="Ampliar: Paso cubierto"><img loading="lazy" decoding="async" src="assets/matter/t60.avif" alt="Paso cubierto"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f62.avif" data-cap="Fachada de ladrillo y jardín" aria-label="Ampliar: Fachada de ladrillo y jardín"><img loading="lazy" decoding="async" src="assets/matter/t62.avif" alt="Fachada de ladrillo y jardín"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f64.avif" data-cap="Patio y jardines" aria-label="Ampliar: Patio y jardines"><img loading="lazy" decoding="async" src="assets/matter/t64.avif" alt="Patio y jardines"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f66.avif" data-cap="Columna frente a la cancha" aria-label="Ampliar: Columna frente a la cancha"><img loading="lazy" decoding="async" src="assets/matter/t66.avif" alt="Columna frente a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f68.avif" data-cap="Pórtico y arbolado" aria-label="Ampliar: Pórtico y arbolado"><img loading="lazy" decoding="async" src="assets/matter/t68.avif" alt="Pórtico y arbolado"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f70.avif" data-cap="Patios desde el aire" aria-label="Ampliar: Patios desde el aire"><img loading="lazy" decoding="async" src="assets/matter/t70.avif" alt="Patios desde el aire"></button></li></ul><ul class="acr-mc__list" aria-hidden="true"><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f04.avif" data-cap="Ciencias aplicadas al deporte" aria-label="Ampliar: Ciencias aplicadas al deporte" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t04.avif" alt="Ciencias aplicadas al deporte"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f08.avif" data-cap="Jardín frente a la cancha" aria-label="Ampliar: Jardín frente a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t08.avif" alt="Jardín frente a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f13.avif" data-cap="Gradas junto a la cancha" aria-label="Ampliar: Gradas junto a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t13.avif" alt="Gradas junto a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f16.avif" data-cap="Patio y andador" aria-label="Ampliar: Patio y andador" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t16.avif" alt="Patio y andador"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f18.avif" data-cap="Pórtico de concreto rojo" aria-label="Ampliar: Pórtico de concreto rojo" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t18.avif" alt="Pórtico de concreto rojo"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f20.avif" data-cap="Patio de ladrillo y concreto" aria-label="Ampliar: Patio de ladrillo y concreto" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t20.avif" alt="Patio de ladrillo y concreto"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f22.avif" data-cap="Paso cubierto hacia la cancha" aria-label="Ampliar: Paso cubierto hacia la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t22.avif" alt="Paso cubierto hacia la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f24.avif" data-cap="Escalera helicoidal" aria-label="Ampliar: Escalera helicoidal" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t24.avif" alt="Escalera helicoidal"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f26.avif" data-cap="Columna frente a la cancha" aria-label="Ampliar: Columna frente a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t26.avif" alt="Columna frente a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f28.avif" data-cap="Patios desde el aire" aria-label="Ampliar: Patios desde el aire" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t28.avif" alt="Patios desde el aire"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f30.avif" data-cap="Pórtico y jardín" aria-label="Ampliar: Pórtico y jardín" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t30.avif" alt="Pórtico y jardín"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f32.avif" data-cap="Fachada de ladrillo y jardín" aria-label="Ampliar: Fachada de ladrillo y jardín" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t32.avif" alt="Fachada de ladrillo y jardín"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f34.avif" data-cap="Conjunto al atardecer" aria-label="Ampliar: Conjunto al atardecer" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t34.avif" alt="Conjunto al atardecer"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f60.avif" data-cap="Paso cubierto" aria-label="Ampliar: Paso cubierto" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t60.avif" alt="Paso cubierto"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f62.avif" data-cap="Fachada de ladrillo y jardín" aria-label="Ampliar: Fachada de ladrillo y jardín" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t62.avif" alt="Fachada de ladrillo y jardín"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f64.avif" data-cap="Patio y jardines" aria-label="Ampliar: Patio y jardines" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t64.avif" alt="Patio y jardines"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f66.avif" data-cap="Columna frente a la cancha" aria-label="Ampliar: Columna frente a la cancha" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t66.avif" alt="Columna frente a la cancha"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f68.avif" data-cap="Pórtico y arbolado" aria-label="Ampliar: Pórtico y arbolado" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t68.avif" alt="Pórtico y arbolado"></button></li><li><button class="acr-mc__tile" type="button" data-full="assets/matter/f70.avif" data-cap="Patios desde el aire" aria-label="Ampliar: Patios desde el aire" tabindex="-1"><img loading="lazy" decoding="async" src="assets/matter/t70.avif" alt="Patios desde el aire"></button></li></ul></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" data-screen-label="09 Footer" data-nav-theme="dark">
+    <div class="container">
+
+      <div class="footer__top">
+
+        <div class="footer__shield">
+          <img src="assets/atlas-escudo.avif" alt="Atlas FC">
+          <span class="footer__anniv" aria-label="110 años del Atlas FC"><img class="footer__anniv-logo" src="assets/logo-110.svg" alt="110 años del Atlas FC"></span>
+        </div>
+
+        <div class="footer__socials">
+        <div class="footer-sox">
+          <div class="footer-sox__label">Atlas FC</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Atlas FC"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Atlas FC"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Instagram Atlas FC"><img src="assets/social-icons/instagram.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="TikTok Atlas FC"><img src="assets/social-icons/tiktok.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="YouTube Atlas FC"><img src="assets/social-icons/youtube.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="Discord Atlas FC"><img src="assets/social-icons/discord.svg" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="footer-sox">
+          <div class="footer-sox__label">Profe Atlas</div>
+          <ul class="footer-sox__list">
+            <li><a class="footer-sox__link" href="#" aria-label="Facebook Profe Atlas"><img src="assets/social-icons/facebook.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="X (Twitter) Profe Atlas"><img src="assets/social-icons/twitter.svg" alt=""></a></li>
+            <li><a class="footer-sox__link" href="#" aria-label="WhatsApp Profe Atlas"><img src="assets/social-icons/whatsapp.svg" alt=""></a></li>
+          </ul>
+        </div>
+        </div>
+
+        <a class="footer__caliente" href="https://www.caliente.mx" aria-label="Caliente.mx">
+          <img src="assets/caliente-logo.svg" alt="Caliente.mx">
+        </a>
+
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <nav class="footer__nav" aria-label="Enlaces del sitio">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Equipos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Home.html">Varonil</a></li>
+            <li><a href="Femenil.html">Femenil</a></li>
+            <li><a href="Basicas.html">Fuerzas B&aacute;sicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Formaci&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Academia 2.0.html">Academias Atlas</a></li>
+            <li><a href="Internacional.html">Atlas Internacional</a></li>
+            <li><a href="CUJ.html">Centro Universitario</a></li>
+            <li><a href="Visorias.html">Visor&iacute;as</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Club</h3>
+          <ul class="footer-col__list">
+            <li><a href="Historia.html">Historia</a></li>
+            <li><a href="Palmares.html">Palmar&eacute;s</a></li>
+            <li><a href="Valores.html">Valores</a></li>
+            <li><a href="Patrocinadores.html">Patrocinadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Afici&oacute;n</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#programas">Atlas Kids</a></li>
+            <li><a href="Aficion.html">Manual del aficionado</a></li>
+            <li><a href="Blog.html">Noticias</a></li>
+            <li><a href="Unete.html">&Uacute;nete a la Fiel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Boletos</h3>
+          <ul class="footer-col__list">
+            <li><a href="Aficion.html#estadio">Encuentra tu zona</a></li>
+            <li><a href="Aficion.html#asesores">Asesores</a></li>
+            <li><a href="Aficion.html#faq">Preguntas Frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Tienda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Jersey</a></li>
+            <li><a href="#">Cat&aacute;logo</a></li>
+            <li><a href="#">Novedades</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col__title">Ayuda</h3>
+          <ul class="footer-col__list">
+            <li><a href="#">Pol&iacute;ticas de privacidad</a></li>
+            <li><a href="#">T&eacute;rminos y condiciones</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span class="footer__copy">&copy; 2026 Atlas FC. Todos los derechos reservados.</span>
+          <div class="footer__powered">
+            <span class="footer__powered-label">Powered by <strong>Nuclea Studio</strong></span>
+            <span class="footer__version">Versi&oacute;n 4.0</span>
+          </div>
+        </div>
+        <img class="footer__prodi" src="assets/prodi-logo.avif" alt="PRODI Sports &amp; Entertainment Group">
+      </div>
+
+    </div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script src="chrome.js"></script>
+<script src="academia-data.js"></script>
+<script src="olas.js" defer></script>
+<script src="academia.js"></script>
+  <script>
+
+    /* ───── Menú móvil · botón "+" por entrada → dropdown con las
+       opciones secundarias. El título sigue navegando directo. ───── */
+    (function () {
+      var menu = document.getElementById('site-menu');
+      if (!menu) return;
+      var items = Array.prototype.slice.call(menu.querySelectorAll('.menu__item'));
+      items.forEach(function (item) {
+        var more = item.querySelector('.menu__more');
+        var name = item.dataset.menuItem;
+        if (!more) return;
+        var panel = menu.querySelector('[data-menu-panel="' + name + '"] .menu__sub-list');
+        if (!panel) { more.style.display = 'none'; return; }
+        more.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var drop = item.querySelector('.menu__drop');
+          if (!drop) {
+            drop = document.createElement('div');
+            drop.className = 'menu__drop';
+            drop.appendChild(panel.cloneNode(true));
+            item.appendChild(drop);
+          }
+          var open = item.classList.contains('is-expanded');
+          items.forEach(function (o) {
+            if (o === item) return;
+            o.classList.remove('is-expanded');
+            var b = o.querySelector('.menu__more');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          item.classList.toggle('is-expanded', !open);
+          more.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.aca-swap'), function (host, k) {
+        var imgs = Array.prototype.slice.call(host.querySelectorAll('.aca-swap__img'));
+        if (imgs.length < 2) return;
+        var si = 0;
+        setInterval(function () {
+          imgs[si].classList.remove('is-active');
+          si = (si + 1) % imgs.length;
+          imgs[si].classList.add('is-active');
+        }, 5000 + k * 900);
+      });
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-bg-slide'));
+      if (slides.length < 2) return;
+      var i = 0;
+      setInterval(function () {
+        slides[i].classList.remove('is-active');
+        i = (i + 1) % slides.length;
+        slides[i].classList.add('is-active');
+      }, 6000);
+    })();
+  </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="academia-scroll.js"></script>
+<script src="academia-seq.js"></script>
+<script src="academia-deck.js"></script>
+<script src="academia-mobile.js"></script>
+<script src="reveal.js"></script>
+<script src="menu2.js"></script>
+</body>
+</html>

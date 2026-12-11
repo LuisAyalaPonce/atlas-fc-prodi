@@ -1,0 +1,442 @@
+/* ───────────────────────────────────────────────────────────────
+   Atlas FC — Design System Tokens (v3 · 2026.08)
+   Actualizado a Design System v3:
+     · Tipografía v4 homologada: ver sección TIPOGRAFÍA.
+     · Sitio 100% oscuro. El único bloque claro es el MENÚ.
+   ─────────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* Display · League Spartan con métricas corregidas: de origen deja ~20% de
+   aire bajo las mayúsculas y las pega al elemento de arriba. En Webflow con
+   Futura PT no hace falta este bloque. */
+@font-face{font-family:"Futura PT";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/FuturaCyrillic-ExtraBold.ttf") format("truetype");ascent-override:79.5%;descent-override:12.5%;line-gap-override:0%}
+@font-face{font-family:"Owners Body";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/OwnersText-Regular.otf") format("opentype")}
+@font-face{font-family:"Owners Body";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/OwnersText-Medium.otf") format("opentype")}
+/* Mono · JetBrains Mono NoDot */
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-Regular.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-Medium.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-Bold.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-ExtraBold.otf") format("opentype")}
+@font-face {
+  font-family: "Atlas Display";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/leaguespartan/v15/kJEqBuEW6A0lliaV_m88ja5TwvZ-LZmXD4ZhoJo.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  ascent-override: 80%;   /* centra las mayúsculas en su renglón */
+  descent-override: 12%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Atlas Display";
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/leaguespartan/v15/kJEqBuEW6A0lliaV_m88ja5TwvZwLZmXD4Zh.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  ascent-override: 80%;   /* centra las mayúsculas en su renglón */
+  descent-override: 12%;
+  line-gap-override: 0%;
+}
+
+/* Futura Cyrillic · 7 pesos (locales en /fonts). Instalada; aún sin rol asignado. */
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:300;font-display:swap;src:url("fonts/FuturaCyrillic-Light.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/FuturaCyrillic-Book.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/FuturaCyrillic-Medium.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/FuturaCyrillic-Demi.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/FuturaCyrillic-Bold.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/FuturaCyrillic-ExtraBold.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:900;font-display:swap;src:url("fonts/FuturaCyrillic-Heavy.ttf") format("truetype");}
+
+:root {
+  /* ═══════════════════════════════════════════════════════════
+     COLOR · v4 homologado (2026.10)
+     Base: manual de marca Atlas FC (sRGB IEC61966-2.1).
+     Regla: ningún componente escribe hex ni rgba sueltos; solo
+     gradientes y sombras pueden usar alfa de negro, blanco o rojo
+     de marca. Sin tintes ajenos (azulados, morados, cafés).
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── Marca · manual ────────────────────────────── */
+  --atlas-red:           #E90E12;   /* Rojo Furia · R233 G14 B18 */
+  --atlas-black:         #000000;   /* Negro Aguante · R0 G0 B0 */
+  --atlas-gray-akd:      #F2F2F2;   /* Gris AKD · R242 G242 B242 */
+  --atlas-white:         #FFFFFF;   /* Blanco Bicampeón · R255 G255 B255 */
+
+  /* ── Marca · derivados ─────────────────────────── */
+  --atlas-red-deep:      #B80A0E;   /* hover / pressed del rojo */
+  --atlas-red-wine:      #4A0507;   /* final de degradados */
+  --atlas-gold:          #CFA754;   /* 110 años · Historia, Palmarés */
+  --atlas-success:       #1F8A5B;   /* estado positivo (ganado, al alza) */
+
+  /* ── Superficies sobre negro (sólidas) ─────────── */
+  --atlas-black-soft:    #0D0C0C;   /* card */
+  --atlas-black-raised:  #181717;   /* card sobre card, encabezado de tabla */
+  --atlas-black-high:    #2A2929;   /* tercer nivel: botón ghost, foco de mapa */
+
+  /* ── Texto e íconos sobre negro (blanco + alfa) ── */
+  --atlas-fg-1:          rgba(255, 255, 255, 0.92);   /* principal */
+  --atlas-fg-read:       rgba(255, 255, 255, 0.84);   /* lectura larga */
+  --atlas-fg-2:          rgba(255, 255, 255, 0.72);   /* secundario, lead */
+  --atlas-fg-3:          rgba(255, 255, 255, 0.56);   /* terciario, descripción */
+  --atlas-fg-4:          rgba(255, 255, 255, 0.40);   /* inactivo, placeholder */
+
+  /* ── Bordes sobre negro ────────────────────────── */
+  --atlas-border-strong: rgba(255, 255, 255, 0.36);   /* hover, foco */
+  --atlas-border:        rgba(255, 255, 255, 0.22);   /* card, botón, divisor */
+  --atlas-border-soft:   rgba(255, 255, 255, 0.14);   /* separador interno */
+
+  /* ── Rellenos sobre negro ──────────────────────── */
+  --atlas-surface-1:     rgba(255, 255, 255, 0.05);
+  --atlas-surface-2:     rgba(255, 255, 255, 0.10);
+  --atlas-surface-3:     rgba(255, 255, 255, 0.16);
+
+  /* ── Glass y velos (requieren backdrop-filter) ─── */
+  --atlas-surface-glass:      rgba(13, 12, 12, 0.65);   /* navbar, cards sobre glow */
+  --atlas-surface-glass-soft: rgba(13, 12, 12, 0.48);   /* botón circular apagado */
+  --atlas-veil-soft:     rgba(0, 0, 0, 0.40);          /* sombra sobre foto */
+  --atlas-veil-hard:     rgba(0, 0, 0, 0.80);          /* menú, modal */
+  --atlas-menu-main:     rgba(0, 0, 0, 0.75);          /* menú principal (desktop y móvil): 25% transparencia */
+  --atlas-menu-sub:      rgba(0, 0, 0, 0.55);          /* menú desktop: sub entradas, 45% transparencia */
+  --blur-glass:          blur(16px);
+  --blur-menu:           blur(6px) saturate(1.15);   /* blur ligero del menú: deja ver la transparencia */
+
+  /* ── Texto y líneas sobre claro (Academia, foto de producto) ── */
+  --atlas-ink-2:         #575757;   /* secundario */
+  --atlas-ink-3:         #7A7A7A;   /* terciario, labels */
+  --atlas-ink-4:         #A0A0A0;   /* íconos, inactivo */
+  --atlas-line-light:        #E0E0E0;
+  --atlas-line-light-strong: #C9C9C9;
+
+  /* ── Alias semánticos (no crear más) ───────────── */
+  --atlas-surface-card:  var(--atlas-black-soft);
+  --atlas-shop-media:    var(--atlas-gray-akd);
+
+  /* Padding vertical de sección — una sola escala para todas las secciones */
+  --pad-section: clamp(40px, 6vw, 88px);
+  /* Separación del encabezado de sección respecto a su contenido */
+  --gap-section-head: clamp(32px, 4vw, 56px);
+
+  /* ═══════════════════════════════════════════════════════════
+     TIPOGRAFÍA · v4 homologada (2026.10)
+     Fuente única de verdad. Ningún componente escribe px, pesos,
+     tracking ni interlineado sueltos: todo apunta a estos tokens.
+
+     Familias (producción Webflow → sustituto del prototipo)
+       Display  Futura PT Extra Bold → League Spartan 900
+       Sub      Futura PT Bold / Book → Poppins 700 / 600
+       Body     Owners Text           → Inter 400 / 500
+       Mono     Mono de marca         → JetBrains Mono 400–800
+
+     Tamaños fluidos: clamp(móvil, vw, desktop). Llegan al valor
+     desktop a 1440px; por debajo de 768px se fija el valor móvil.
+     ═══════════════════════════════════════════════════════════ */
+  --font-display:  "Futura PT", "Atlas Display", Futura, sans-serif;
+  --font-sub:      "Poppins", sans-serif;
+  --font-body:     "Owners Body", system-ui, sans-serif;
+  --font-mono:     "JetBrains Mono NoDot", "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+
+  /* ── Pesos ─────────────────────────────────────── */
+  --fw-regular:    400;
+  --fw-medium:     500;
+  --fw-semibold:   600;
+  --fw-bold:       700;
+  --fw-extrabold:  800;
+  --fw-black:      900;
+  --fw-display:    var(--fw-extrabold); /* todos los títulos Display (Futura PT 800) */
+  --fw-display-h3: var(--fw-extrabold); /* h3 */
+  --wsf:           normal;              /* word-spacing Display */
+  --fw-sub:        var(--fw-bold);     /* títulos Sub */
+  --fw-btn:        var(--fw-extrabold);
+
+  /* ── Display · caja alta · tracking --tr-title ──── */
+  --fs-poster:          clamp(46px, 8.889vw, 128px);   /* portadas: Historia, Palmarés */
+  --fs-display:         clamp(37px, 5.417vw, 78px);   /* H1 de página / hero */
+  --fs-h1:              clamp(31px, 3.333vw, 48px);   /* título de sección */
+  --fs-h2:              clamp(28px, 2.5vw, 36px);   /* título de bloque */
+  --fs-h3:              clamp(26px, 2.083vw, 30px);   /* card grande, modal, H2 de artículo */
+  --fs-h4:              clamp(22px, 1.667vw, 24px);   /* subtítulo display */
+  --fs-h5:              clamp(19px, 1.389vw, 20px);   /* paso, CTA, título de card chica */
+  --fs-num-lg:          clamp(24px, 2.153vw, 31px);   /* cifra destacada */
+  --fs-num:             clamp(20px, 1.806vw, 26px);   /* marcador, hora, número de paso */
+  --fs-menu:            clamp(24px, 2.36vw, 34px);   /* opción principal del menú (móvil más grande) */
+
+  /* ── Sub · Poppins ─────────────────────────────── */
+  --fs-sub-xl:          clamp(20px, 1.667vw, 24px);   /* nombre destacado (asesor, equipos) */
+  --fs-sub-lg:          clamp(16px, 1.319vw, 19px);   /* FAQ, nombre en lista */
+  --fs-card-title:  var(--fs-sub-lg);   /* titular en caja baja */
+  --fs-sub-md:          clamp(14px, 1.042vw, 15px);   /* título de recurso, paso, zona */
+  --fs-sub-sm:          clamp(11px, 0.833vw, 12px);   /* subtítulo de card, contacto, volver */
+  --fs-hero-wide:       clamp(15px, 2.014vw, 29px);   /* frase de marca sobre hero */
+
+  /* ── Body · Inter ──────────────────────────────── */
+  --fs-lead-lg:         clamp(17px, 1.458vw, 21px);   /* entradilla de artículo, manifiesto */
+  --fs-read:            clamp(16px, 1.181vw, 17px);   /* lectura larga */
+  --fs-body-lg:         clamp(15px, 1.111vw, 16px);   /* copy de bloque, inputs */
+  --fs-lead:            clamp(14px, 1.042vw, 15px);   /* subtítulo de sección */
+  --fs-body:            clamp(12px, 0.903vw, 13px);   /* texto base, descripción de card */
+  --fs-body-sm:         clamp(10px, 0.764vw, 11px);   /* legal, notas */
+
+  /* ── Mono · JetBrains Mono ─────────────────────── */
+  --fs-counter:         clamp(40px, 5.972vw, 86px);   /* contador gigante (Palmarés) */
+  --fs-score:           clamp(30px, 3.472vw, 50px);   /* marcador mono */
+  --fs-mono-num:        clamp(18px, 1.458vw, 21px);   /* cifra mono en fila */
+  --fs-mono-lg:         clamp(12px, 0.903vw, 13px);   /* etiqueta bold, fila de datos */
+  --fs-btn:             12px;   /* botón */
+  --fs-tags:            11px;   /* eyebrow, tag, chip, categoría, fecha */
+  --fs-micro:           10px;   /* label de campo, flag, nota de mapa */
+
+  /* ── Interlineado ──────────────────────────────── */
+  --lh-poster:     0.86;
+  --lh-display:    0.86;   /* display y h1 */
+  --lh-title:      1;      /* h2, h3, cifras */
+  --lh-title-sm:   1.05;   /* h4, h5 */
+  --lh-sub:        1.15;
+  --lh-card-title: 1.25;
+  --lh-sub-wide:   1.4;
+  --lh-read:       1.7;
+  --lh-body-lg:    1.6;
+  --lh-body-sm:    1.55;
+  --lh-body:       1.45;
+  --lh-lead:       1.34;
+  --lh-tags:       14px;
+  --lh-ui:         1;
+
+  /* ── Tracking ──────────────────────────────────── */
+  --tr-title-lg:   -0.07em;   /* Display ≥48px (h1, display, poster) · manual: Futura −80 */
+  --tr-title:      -0.055em;  /* resto de Display y Sub en caja alta */
+  --tr-card-title: -0.015em;  /* Sub en caja baja */
+  --tr-score:      -0.02em;   /* cifras mono grandes */
+  --tr-none:       0em;       /* Body */
+  --tr-data:       0.06em;    /* Mono en caja baja (datos) */
+  --tr-micro:      0.13em;    /* Mono 10px */
+  --tr-tags:       0.2em;     /* Mono caja alta */
+  --tr-sub-wide:   0.35em;    /* frase de marca */
+  --tr-btn:        2px;
+  --ws-title-lg:   0.06em;    /* espacio entre palabras · títulos grandes */
+  --ws-title:      0.06em;    /* espacio entre palabras · resto de Display */
+
+  --mw-lead:       58ch;
+  --color-lead:    var(--atlas-fg-2);
+  --color-desc:    var(--atlas-fg-3);
+
+  /* ═══════════════════════════════════════════════════════════
+     SPACING · base 4px
+     ═══════════════════════════════════════════════════════════ */
+  --sp-1: 4px;   --sp-2: 8px;    --sp-3: 12px;   --sp-4: 16px;
+  --sp-5: 20px;  --sp-6: 24px;   --sp-8: 32px;   --sp-10: 40px;
+  --sp-12: 48px; --sp-20: 80px;  --sp-27: 107px;
+
+  /* ═══════════════════════════════════════════════════════════
+     RADII
+     ═══════════════════════════════════════════════════════════ */
+  /* ══════════════════════════════════════════════════════════
+     RADIOS · escala corta — el radio crece con el tamaño del elemento
+       sm   · 4px   controles pequeños: tags, badges, chips, inputs
+       md   · 8px   botones, thumbnails, media dentro de una card
+       lg   · 12px  cards y paneles
+       xl   · 20px  superficies grandes y modales
+       pill · cápsulas   |   50% · avatares e iconos circulares
+     No usar valores px sueltos: si no encaja en la escala, es señal de
+     que el elemento pertenece a otro nivel.
+     ══════════════════════════════════════════════════════════ */
+  /* Radio de acción: TODOS los botones, pills y tabs comparten radio.
+     Un contenedor de botones usa radio concéntrico: --r-btn + su padding. */
+  --r-btn:  var(--r-sm);
+  --r-none: 0;
+  --r-sm:   2px;
+  --r-md:   4px;
+  --r-lg:   6px;
+  --r-xl:   10px;
+  --r-pill: 9999px;
+
+  /* ═══════════════════════════════════════════════════════════
+     SHADOWS · GRADIENTS · MOTION · LAYOUT
+     ═══════════════════════════════════════════════════════════ */
+  --shadow-card-dark:    0 4px 30px rgba(0,0,0,0.55);
+  --shadow-card-bone:    0 4px 30px rgba(0,0,0,0.55);
+  --shadow-elev-1:       0 1px 2px rgba(0,0,0,0.40);
+  --shadow-elev-2:       0 4px 12px rgba(0,0,0,0.50);
+  --shadow-elev-3:       0 8px 30px rgba(0,0,0,0.65);
+  --shadow-cta-red:      0 4px 6px -4px rgba(233,14,18,0.35),
+                         0 10px 15px -3px rgba(233,14,18,0.30);
+
+  --gradient-panel-institutional:
+      linear-gradient(var(--atlas-black) 0%, var(--atlas-black-soft) 100%);
+  --gradient-photo-bordeaux:
+      linear-gradient(rgb(0,0,0) 0%, rgba(233,14,18,0.55) 50%, #4A0507 100%);
+  --gradient-glow-red:
+      radial-gradient(rgba(233,14,18,0.52) 0%, rgba(233,14,18,0.38) 26%, rgba(233,14,18,0.22) 48%, rgba(233,14,18,0.10) 70%, rgba(233,14,18,0) 100%);
+  /* Variante anclada: mismo perfil, con el núcleo en la esquina superior
+     izquierda y la caída extendida sobre toda la superficie de la card. */
+  --gradient-glow-red-tl:
+      radial-gradient(ellipse 155% 150% at -58% -12%, rgba(233,14,18,0.52) 0%, rgba(233,14,18,0.38) 26%, rgba(233,14,18,0.22) 48%, rgba(233,14,18,0.10) 70%, rgba(233,14,18,0) 100%);
+
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);   /* estados, hover */
+  --ease-out:  cubic-bezier(0.33, 1, 0.68, 1);   /* despliegues, acordeones */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1); /* paneles del menú */
+  --ease-back: cubic-bezier(0.22, 1, 0.36, 1);   /* entrada con rebote leve */
+  --dur-micro: 120ms;
+  --dur-state: 200ms;
+  --dur-panel: 320ms;
+  --progress-h: 3px;
+  --sticky-top-m: 72px;   /* bajo la navbar móvil */
+  /* Capas globales (los z-index 0–5 dentro de un componente son locales) */
+  --z-overlay:  1000;   /* menú anterior, lightbox */
+  --z-progress: 1100;   /* barra de lectura */
+  --z-drawer:   1200;   /* menú, subpantallas, modales */
+  --z-alert:    2000;   /* disclaimer */
+  --z-tools:    9999;   /* panel de tweaks (solo prototipo) */
+
+  --page-max:  1488px;
+  --page-pad:  107px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ESCALA MÓVIL — override <768px
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  :root {
+    --fs-poster: 46px; --fs-display: 37px; --fs-h1: 31px; --fs-h2: 28px; --fs-h3: 26px; --fs-h4: 22px; --fs-h5: 19px;
+    --fs-num-lg: 24px; --fs-num: 20px; --fs-menu: 38px;
+    --fs-sub-xl: 20px; --fs-sub-lg: 16px; --fs-sub-md: 14px; --fs-sub-sm: 11px; --fs-hero-wide: 15px;
+    --fs-lead-lg: 17px; --fs-read: 16px; --fs-body-lg: 15px; --fs-lead: 14px; --fs-body: 12px; --fs-body-sm: 10px;
+    --fs-counter: 40px; --fs-score: 30px; --fs-mono-num: 18px; --fs-mono-lg: 12px;
+    --lh-tags: 13px; --tr-tags: 0.18em; --tr-sub-wide: 0.28em;
+    --page-pad: 24px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ELEMENTOS · estilos de texto (equivalen 1:1 a los Text Styles de
+   Figma y a las clases globales de Webflow)
+   ═══════════════════════════════════════════════════════════════ */
+body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-none);
+  color: var(--atlas-fg-1);
+  background: var(--atlas-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--atlas-red); }
+a:hover { color: var(--atlas-red-deep); }
+
+/* Red de seguridad: títulos con el tracking del sistema */
+h1, h2, h3, h4, h5, h6,
+[class*="__title"], [class*="__heading"], [class*="__name"],
+[class*="__score"], [class*="__teams"], [class*="__rank"] { letter-spacing: var(--tr-title); }
+h1, h2, h3, h4, h5, h6 { text-transform: uppercase; margin: 0; }
+
+/* Display */
+h1, h2, h3, h4, h5,
+.atlas-display, .atlas-h1, .atlas-h2, .atlas-h3, .atlas-h4, .atlas-h5, .atlas-poster {
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
+  letter-spacing: var(--tr-title);
+  word-spacing: var(--ws-title);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+}
+.atlas-poster  { font-size: var(--fs-poster);  line-height: var(--lh-poster); }
+.atlas-display { font-size: var(--fs-display); line-height: var(--lh-display); }
+h1, .atlas-h1  { font-size: var(--fs-h1);      line-height: var(--lh-display); }
+h1, .atlas-h1, .atlas-display, .atlas-poster { letter-spacing: var(--tr-title-lg); word-spacing: var(--ws-title-lg); }
+h2, .atlas-h2  { font-size: var(--fs-h2);      line-height: var(--lh-title); }
+h3, .atlas-h3  { font-size: var(--fs-h3);      line-height: var(--lh-title); }
+h4, .atlas-h4  { font-size: var(--fs-h4);      line-height: var(--lh-title-sm); }
+h5, .atlas-h5  { font-size: var(--fs-h5);      line-height: var(--lh-title-sm); }
+
+/* Sub */
+h6, .atlas-sub-xl, .atlas-sub-lg, .atlas-sub-md, .atlas-sub-sm {
+  font-family: var(--font-sub);
+  font-weight: var(--fw-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--tr-title);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+}
+.atlas-sub-xl { font-size: var(--fs-sub-xl); }
+.atlas-sub-lg { font-size: var(--fs-sub-lg); }
+h6, .atlas-sub-md { font-size: var(--fs-sub-md); }
+.atlas-sub-sm { font-size: var(--fs-sub-sm); }
+.atlas-card-title {
+  font-family: var(--font-sub); font-weight: var(--fw-sub);
+  font-size: var(--fs-card-title); line-height: var(--lh-card-title);
+  letter-spacing: var(--tr-card-title); color: var(--atlas-white);
+}
+.atlas-sub-wide, .atlas-sub-wide * {
+  font-family: var(--font-sub); font-weight: var(--fw-semibold);
+  font-size: var(--fs-hero-wide); line-height: var(--lh-sub-wide);
+  letter-spacing: var(--tr-sub-wide); text-transform: uppercase;
+}
+
+/* Body */
+p, .atlas-body {
+  font-family: var(--font-body); font-weight: var(--fw-medium);
+  font-size: var(--fs-body); line-height: var(--lh-body);
+  letter-spacing: var(--tr-none); color: var(--atlas-fg-2); margin: 0;
+}
+.atlas-lead-lg { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-lead-lg); line-height: var(--lh-lead); color: var(--atlas-fg-1); }
+.atlas-read    { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--atlas-fg-read); }
+.atlas-body-lg { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); color: var(--atlas-fg-2); }
+.atlas-lead    { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--color-lead); max-width: var(--mw-lead); text-wrap: pretty; }
+.atlas-desc    { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-desc); }
+.atlas-body-sm { font-family: var(--font-body); font-weight: var(--fw-medium); font-size: var(--fs-body-sm); line-height: var(--lh-body-sm); color: var(--atlas-fg-2); }
+
+/* Mono */
+.atlas-btn-label { font-family: var(--font-mono); font-weight: var(--fw-btn); font-size: var(--fs-btn); line-height: var(--lh-ui); letter-spacing: var(--tr-btn); text-transform: uppercase; }
+.atlas-tag       { font-family: var(--font-mono); font-weight: var(--fw-regular); font-size: var(--fs-tags); line-height: var(--lh-tags); letter-spacing: var(--tr-tags); text-transform: uppercase; color: var(--atlas-fg-2); }
+.atlas-label     { font-family: var(--font-mono); font-weight: var(--fw-bold); font-size: var(--fs-mono-lg); line-height: var(--lh-tags); letter-spacing: var(--tr-tags); text-transform: uppercase; }
+.atlas-data      { font-family: var(--font-mono); font-weight: var(--fw-regular); font-size: var(--fs-mono-lg); line-height: var(--lh-body); letter-spacing: var(--tr-data); }
+.atlas-micro     { font-family: var(--font-mono); font-weight: var(--fw-regular); font-size: var(--fs-micro); line-height: var(--lh-tags); letter-spacing: var(--tr-micro); text-transform: uppercase; }
+.atlas-score     { font-family: var(--font-mono); font-weight: var(--fw-bold); font-size: var(--fs-score); line-height: var(--lh-title); letter-spacing: var(--tr-score); }
+
+/* ── PATRÓN DE BOTÓN CON FLECHA ───────────────────────────────────
+   Radio var(--r-btn). Etiqueta centrada; la flecha entra al hover en
+   desktop (siempre visible en móvil) sin cambiar el ancho: va en
+   position:absolute y el padding ya reserva su espacio.
+   Referencias: .nav__cta y .cal-band__btn
+   ───────────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════════
+   TEMPORAL · Cintilla de resultados (API Liga MX) oculta
+   Presente en Home, Afición, Femenil y Blog. Para reactivarla,
+   borra este bloque — el marcado y el script siguen intactos.
+   ═══════════════════════════════════════════════════════════════ */
+.ticker { display: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TEMPORAL · Sección de Redes Sociales (IG feed) oculta
+   Presente en Home y Femenil. Para reactivarla, borra este bloque —
+   el marcado y los assets siguen intactos.
+   ═══════════════════════════════════════════════════════════════ */
+.social { display: none !important; }
+
+/* ═══ Tipografía · Futura PT (Display) + Owners Text (Body) ═══
+   Tracking e interlineado Display por estilo (manual 06 v3). Sub y Mono usan --tr-*. */
+:root{
+  --trf-poster:-0.040em;--trf-display:-0.045em;--trf-h1:-0.06em;--trf-h2:-0.025em;--trf-h3:-0.020em;--trf-h4:-0.020em;--trf-h5:0em;--trf-num-lg:-0.020em;--trf-num:-0.020em;--trf-menu:-0.025em;
+  --lhf-poster:0.83;--lhf-display:0.90;--lhf-h1:0.90;--lhf-h2:1;--lhf-h3:1;--lhf-h4:1.05;--lhf-h5:1.05;--lhf-num-lg:1;--lhf-num:1;--lhf-menu:1;
+}
+@media (max-width:767px){:root{
+  --trf-poster:-0.025em;--trf-display:-0.045em;--trf-h1:-0.06em;--trf-h2:-0.020em;--trf-h3:-0.020em;--trf-h4:0em;--trf-h5:0em;--trf-num-lg:-0.020em;--trf-num:0em;--trf-menu:-0.025em;
+  --lhf-poster:0.94;--lhf-display:0.96;--lhf-h1:0.96;
+}}
+body{font-kerning:normal}
+h1,h2,h3,h4,h5,.atlas-display,.atlas-h1,.atlas-h2,.atlas-h3,.atlas-h4,.atlas-h5,.atlas-poster{word-spacing:var(--wsf)}
+.atlas-poster{letter-spacing:var(--trf-poster);line-height:var(--lhf-poster)}
+.atlas-display{letter-spacing:var(--trf-display);line-height:var(--lhf-display)}
+h1,.atlas-h1{letter-spacing:var(--trf-h1);line-height:var(--lhf-h1)}
+h2,.atlas-h2{letter-spacing:var(--trf-h2);line-height:var(--lhf-h2)}
+h3,.atlas-h3{font-weight:var(--fw-display-h3);letter-spacing:var(--trf-h3);line-height:var(--lhf-h3)}
+h4,.atlas-h4{letter-spacing:var(--trf-h4);line-height:var(--lhf-h4)}
+h5,.atlas-h5{letter-spacing:var(--trf-h5);line-height:var(--lhf-h5)}
+/* Body · pesos */
+.atlas-lead-lg,.atlas-read,.atlas-body-lg{font-weight:var(--fw-medium)}
+.atlas-lead,.atlas-body,.atlas-desc,.atlas-body-sm{font-weight:var(--fw-regular)}

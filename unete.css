@@ -1,0 +1,219 @@
+/* ═══════════════════════════════════════════════════════════════
+   ÚNETE A LA FIEL · sub-página de registro
+   · Fondo negro. Desktop: foto tipo hero banner arriba + formulario.
+     Móvil: directo al formulario (sin foto).
+   ═══════════════════════════════════════════════════════════════ */
+
+.join {
+  background: var(--atlas-black);
+  color: var(--atlas-white);
+  min-height: 100vh;
+}
+
+/* ── Banner foto ──────────────────────────────────────────────
+   Móvil: la foto ocupa la mitad superior y se funde en negro.
+   Desktop: banda corta, sin línea divisoria.
+   ─────────────────────────────────────────────────────────── */
+.join { position: relative; }
+.join__banner { position: absolute; inset: 0 0 auto; height: 45vh; overflow: hidden; pointer-events: none; }
+.join__banner-img { width: 100%; height: 100%; }
+.join__banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0,0) 0%, rgba(0, 0, 0,0.10) 30%, rgba(0, 0, 0,0.45) 58%, rgba(0, 0, 0,0.85) 82%, var(--atlas-black) 100%); pointer-events: none; }
+
+@media (min-width: 1024px) {
+  .join__banner { position: absolute; inset: 0 0 auto; width: 100%; height: 50vh; pointer-events: auto; }
+  .join__banner::after { background: linear-gradient(180deg, rgba(0, 0, 0,0) 0%, rgba(0, 0, 0,0.08) 28%, rgba(0, 0, 0,0.42) 50%, rgba(0, 0, 0,0.82) 68%, rgba(0, 0, 0,0.96) 84%, var(--atlas-black) 94%); }
+}
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.join__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vw, 40px);
+  padding-top: calc(27vh - 12px);
+  padding-bottom: clamp(40px, 8vw, 72px);
+  max-width: 560px;
+}
+@media (min-width: 1024px) {
+  .join__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(56px, 8vw, 120px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-top: clamp(200px, 27vh, 320px);
+    padding-bottom: clamp(48px, 5vw, 72px);
+  }
+}
+
+/* ── Encabezado ───────────────────────────────────────────────── */
+.join__eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+  margin-bottom: 16px;
+}
+.join__title {
+  font-family: var(--font-display); word-spacing: var(--ws-title-lg);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-display); letter-spacing: var(--tr-title-lg);
+  line-height: var(--lh-display);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+  margin: 0;
+}
+.join__sub {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--color-lead);
+  margin: 16px 0 0;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+/* ── Formulario ───────────────────────────────────────────────── */
+.join__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.join__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 520px) {
+  .join__row { grid-template-columns: 1fr; }
+}
+.join__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.join__label {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  text-transform: uppercase;
+  color: var(--atlas-fg-3);
+}
+.join__input {
+  height: 52px;
+  padding: 0 14px;
+  background: rgba(0, 0, 0,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--atlas-border-strong);
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  color: var(--atlas-white);
+  transition: border-color var(--dur-state) var(--ease-snap),
+              box-shadow var(--dur-state) var(--ease-snap);
+}
+.join__input::placeholder { color: var(--atlas-fg-3); opacity: 1; }
+.join__input:focus {
+  outline: none;
+  border-color: var(--atlas-red);
+  box-shadow: 0 0 0 3px rgba(233, 14, 18,0.18);
+}
+.join__btn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--r-btn);
+  cursor: pointer;
+  background: var(--atlas-red);
+  color: var(--atlas-white);
+  font-family: var(--font-mono);
+  font-weight: var(--fw-btn);
+  font-size: var(--fs-btn);
+  letter-spacing: var(--tr-btn);
+  text-transform: uppercase;
+  transition: background var(--dur-state) var(--ease-snap),
+              transform var(--dur-state) var(--ease-snap);
+}
+.join__btn:hover { background: var(--atlas-red-deep); transform: translateY(-1px); }
+.join__btn svg { width: 14px; height: 7px; }
+.join__note {
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-tags);
+  letter-spacing: var(--tr-tags);
+  line-height: var(--lh-body);
+  color: var(--atlas-fg-3);
+  margin: 2px 0 0;
+}
+
+@media (min-width: 1024px) { .join__success { grid-column: 2; } }
+/* ── Estado de éxito ──────────────────────────────────────────── */
+.join__success {
+  border: 1px solid var(--atlas-border-strong);
+  border-left: 3px solid var(--atlas-red);
+  background: var(--atlas-black-soft);
+  padding: 28px 26px;
+}
+.join__success-title {
+  font-family: var(--font-display); word-spacing: var(--ws-title);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-title);
+  text-transform: uppercase;
+  color: var(--atlas-white);
+  margin: 0;
+}
+.join__success-sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-lead);
+  color: var(--atlas-fg-2);
+  margin: 12px 0 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   BOTONES DE RELLENO SÓLIDO · el contenido no cambia en hover
+   El a:hover global del sistema tiñe el texto de rojo; sobre un
+   botón rojo eso hace desaparecer la etiqueta y la flecha.
+   Regla: texto e icono SIEMPRE blancos en reposo, hover y foco.
+   ═══════════════════════════════════════════════════════════════ */
+.join__btn,
+.join__btn:hover,
+.join__btn:focus-visible,
+.join__btn:active { color: var(--atlas-white); }
+.join__btn svg,
+.join__btn:hover svg,
+.join__btn:focus-visible svg { color: var(--atlas-white); }
+.join__btn svg path,
+.join__btn:hover svg path,
+.join__btn:focus-visible svg path { fill: currentColor; }
+
+/* ── Entrada escalonada (más perceptible que el reveal global) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .join__head > [data-reveal],
+  .join__form > [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 720ms var(--ease-snap), transform 720ms var(--ease-snap); }
+  .join__head > [data-reveal].is-in,
+  .join__form > [data-reveal].is-in { opacity: 1; transform: none; }
+  .join__eyebrow[data-reveal] { transition-delay: 80ms; }
+  .join__title[data-reveal] { transition-delay: 180ms; }
+  .join__sub[data-reveal] { transition-delay: 300ms; }
+  .join__form > [data-reveal]:nth-child(1) { transition-delay: 420ms; }
+  .join__form > [data-reveal]:nth-child(2) { transition-delay: 500ms; }
+  .join__form > [data-reveal]:nth-child(3) { transition-delay: 580ms; }
+  .join__form > [data-reveal]:nth-child(4) { transition-delay: 660ms; }
+  .join__form > [data-reveal]:nth-child(5) { transition-delay: 740ms; }
+}
