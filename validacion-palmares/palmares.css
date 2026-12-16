@@ -1,0 +1,156 @@
+/* ═══════════════════════════════════════════════════════════════
+   ATLAS FC · PALMARÉS — portada + tarjetas de trofeos
+   Orden de hojas: tokens.css → home.css → historia.css → palmares.css
+   Una sola pantalla: entra la portada, sube y aparecen las tarjetas.
+   ═══════════════════════════════════════════════════════════════ */
+.pal{--pal-tl-top:clamp(92px,calc(11 * min(1vh, 9px)),112px)}
+.pal .hist-progress{display:none}
+
+
+/* ── Hero · todo centrado, foto a pantalla completa ── */
+.pal-vitrina{align-items:stretch}
+.pal-vitrina::after{background:linear-gradient(to bottom,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0.35) 38%,rgba(0,0,0,0.55) 70%,rgba(0,0,0,0.92) 100%)}
+.pal-vitrina__bg{overflow:hidden}
+.pal-vitrina__bg img{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);object-fit:cover;object-position:center 50%;filter:blur(4px) grayscale(.55) brightness(.72) contrast(1.08)}
+.pal-vitrina__bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 48%,rgba(0,0,0,0) 0%,rgba(0,0,0,0.35) 60%,rgba(0,0,0,0.85) 100%),linear-gradient(rgba(233,14,18,0.22),rgba(233,14,18,0.22));mix-blend-mode:normal}
+.pal-vitrina .hist-ch__body{width:100%;height:calc(100 * min(1dvh, 9px));min-height:0;box-sizing:border-box;grid-template-rows:minmax(0,1fr);justify-items:center;text-align:center;gap:0;padding:calc(var(--pal-tl-top) + 12px) var(--page-pad) clamp(12px,calc(2 * min(1vh, 9px)),28px)}
+.pal-vitrina__head{align-self:center;min-height:0;display:grid;justify-items:center;gap:clamp(12px,1.6vw,22px)}
+.pal-vitrina__logo{width:auto;height:clamp(192px,calc(24 * min(1vh, 9px)),288px);display:block;opacity:0}
+.pal-vitrina.is-active .pal-vitrina__logo{animation:histCoverShield 900ms var(--ease-snap) 100ms both}
+.pal-vitrina__title{font-size:var(--fs-poster)}
+.pal-vitrina .pal-vitrina__title,.pal-counter__ico,.pal-counter__l{opacity:0;transition:none}
+.pal-vitrina.is-active .pal-vitrina__title{animation:histCoverTitle 1100ms var(--ease-snap) 350ms both}
+.pal-vitrina.is-active .pal-counter__ico{animation:histCoverCopy 800ms var(--ease-snap) 1250ms both}
+.pal-vitrina.is-active .pal-counter__l{animation:histCoverYear 1200ms var(--ease-snap) 1300ms both}
+
+.pal-counters{display:flex;justify-content:center;gap:clamp(40px,6vw,96px);margin-top:clamp(4px,1vw,10px)}
+.pal-counter{display:grid;gap:var(--sp-3);justify-items:center}
+.pal-counter__ico{display:block;font-size:var(--fs-h3);line-height:1;color:var(--atlas-red)}.pal-counter__ico svg{display:block;width:1em;height:1em;fill:currentColor}
+.pal-counter__l{font-family:var(--font-mono);font-size:var(--fs-tags);line-height:var(--lh-tags);letter-spacing:var(--tr-tags);text-transform:uppercase;color:var(--atlas-fg-2);text-align:center}
+
+
+/* ── Portada · estado banner (arriba) + tarjetas (abajo), siempre en una pantalla ── */
+.pal-vitrina__bg{transition:opacity 1000ms var(--ease-snap)}
+.pal-vitrina.is-banner .pal-vitrina__bg{opacity:.4}
+.pal-vitrina.is-banner .hist-ch__body{grid-template-rows:auto minmax(0,1fr);gap:calc(4.4 * min(1vh, 9px));padding-bottom:calc(6 * min(1vh, 9px))}
+.pal-vitrina.is-banner .pal-vitrina__head{align-self:start;gap:clamp(6px,calc(1.2 * min(1vh, 9px)),12px)}
+.pal-vitrina.is-banner .pal-vitrina__logo,.pal-vitrina.is-banner .pal-vitrina__title,.pal-vitrina.is-banner .pal-counter__ico,.pal-vitrina.is-banner .pal-counter__l{opacity:1;animation:none}
+.pal-vitrina.is-banner .pal-vitrina__logo{height:calc(9.5 * min(1vh, 9px))}
+.pal-vitrina.is-banner .pal-vitrina__title{font-size:clamp(36px,calc(7.4 * min(1vh, 9px)),66px)}
+/* Los contadores se despiden al subir (palmares.js); las tarjetas ya dan esos números */
+.pal-vitrina.is-banner .pal-vitrina__head{position:relative;margin-top:calc(3 * min(1vh, 9px))}
+.pal-vitrina.is-banner .pal-counters{position:absolute;left:0;top:0;margin:0;visibility:hidden;pointer-events:none}
+
+.pal-cards{display:none}
+.pal-vitrina.is-banner .pal-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:0 clamp(18px,3.4vw,52px);width:min(1180px,100%);min-height:0}
+.pal-card{position:relative;min-width:0;min-height:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;overflow:hidden;text-align:left;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:var(--atlas-black-soft);transition:border-color var(--dur-state) var(--ease-snap)}
+.pal-vitrina.is-banner .pal-card{animation:palCardIn 800ms var(--ease-snap) 450ms backwards}
+.pal-vitrina.is-banner .pal-card:nth-child(2){animation-delay:570ms}
+.pal-vitrina.is-banner .pal-card:nth-child(3){animation-delay:690ms}
+@keyframes palCardIn{from{opacity:0;transform:translateY(64px)}to{opacity:1;transform:none}}
+/* Los trofeos se miden contra la caja (--k = alto relativo), así conservan su proporción entre sí */
+.pal-card__media{position:relative;isolation:isolate;min-height:0;container-type:size;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pal-card__media::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 85% at 50% 68%,rgba(150,8,12,0.95) 0%,rgba(74,5,7,0.75) 55%,rgba(40,6,8,0.5) 100%)}
+.pal-card__cup{position:relative;flex:none;display:block;width:auto;height:calc(var(--k) * min(94cqh, 94cqw));margin:0 1.2cqw 7cqh;filter:drop-shadow(0 10px 18px rgba(0,0,0,0.55));transition:transform var(--dur-panel) var(--ease-snap);transform-origin:50% 100%}
+/* Campeón de Campeones · escalonadas: la pequeña al frente, la grande atrás */
+.pal-card__cup:first-child:nth-last-child(3){z-index:3;margin:0 0 7cqh}
+.pal-card__cup:first-child:nth-last-child(3)~.pal-card__cup{z-index:2;margin:0 0 7cqh calc(-12 * min(1cqh, 1cqw))}
+.pal-card__cup:first-child:nth-last-child(3)~.pal-card__cup:last-child{z-index:1;margin-left:calc(-15 * min(1cqh, 1cqw))}
+.pal-card__body{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:clamp(8px,calc(1.4 * min(1vh, 9px)),14px);padding:clamp(14px,calc(2.4 * min(1vh, 9px)),22px)}
+.pal-card__title{margin:0;font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-h4);line-height:var(--lh-title-sm);letter-spacing:var(--trf-h4);text-transform:uppercase;color:var(--atlas-white)}
+.pal-card__n{color:var(--atlas-red)}
+.pal-card__years{margin:0;font-family:var(--font-mono);font-size:var(--fs-btn);line-height:1.4;font-variant-numeric:tabular-nums;color:var(--atlas-fg-2)}
+.pal-card__btn{justify-self:stretch;width:100%;height:clamp(36px,calc(4.8 * min(1vh, 9px)),44px);padding:0 clamp(20px,2.4vw,36px);border:0;border-radius:var(--r-btn);background:var(--atlas-red);color:var(--atlas-white);font-family:var(--font-mono);font-weight:var(--fw-btn);font-size:var(--fs-tags);letter-spacing:var(--tr-btn);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background var(--dur-state) var(--ease-snap)}
+.pal-card__btn:hover{background:var(--atlas-red-deep)}
+.pal-card__btn:focus-visible{outline:2px solid var(--atlas-white);outline-offset:3px}
+@media (hover:hover){.pal-card:not(.is-open):hover{border-color:var(--atlas-border-strong)}.pal-card:not(.is-open):hover>.pal-card__media .pal-card__cup{transform:scale(1.04)}}
+@media (min-width:768px) and (max-width:1023px){
+.pal-vitrina.is-banner .hist-ch__body{padding-left:32px;padding-right:32px}
+.pal-card__title{font-size:var(--fs-h5)}
+.pal-card__body{padding:16px}
+}
+@media (max-width:767px){
+.pal-vitrina.is-banner .pal-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80%,340px);gap:0 12px;width:calc(100% + 2 * var(--page-pad));margin:0 calc(-1 * var(--page-pad));padding:0 var(--page-pad);box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--page-pad);scrollbar-width:none}
+.pal-cards::-webkit-scrollbar{display:none}
+.pal-card{scroll-snap-align:start}
+.pal-vitrina.is-banner .pal-vitrina__title{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){.pal-vitrina.is-banner .pal-card{animation:none}.pal-vitrina__bg,.pal-card__cup{transition:none}}
+
+/* ── "Ver más" · lista de títulos sobre la propia tarjeta ── */
+.pal-more{position:absolute;inset:0;z-index:5;display:grid;grid-template-rows:minmax(0,1fr);background:rgba(10,8,8,0.72);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);visibility:hidden;opacity:0;transition:opacity var(--dur-panel) var(--ease-snap),visibility 0s linear var(--dur-panel)}
+.pal-card.is-open .pal-more{visibility:visible;opacity:1;transition:opacity var(--dur-panel) var(--ease-snap),visibility 0s}
+.pal-more__main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.pal-more__media{display:none}
+.pal-more__head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:14px 12px 14px clamp(16px,calc(2.4 * min(1vh, 9px)),22px);border-bottom:1px solid var(--atlas-border-soft)}
+.pal-more__title{margin:0;font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-h5);line-height:var(--lh-title-sm);letter-spacing:var(--trf-h4);text-transform:uppercase;color:var(--atlas-white)}
+.pal-more__close{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:var(--r-btn);background:none;color:var(--atlas-white);cursor:pointer;transition:background var(--dur-state) var(--ease-snap)}
+.pal-more__close svg{width:22px;height:22px}
+.pal-more__close:hover{background:var(--atlas-surface-2)}
+.pal-more__close:focus-visible,.pal-more__list:focus-visible{outline:2px solid var(--atlas-white);outline-offset:-2px}
+.pal-more__list{list-style:none;margin:0;padding:0 clamp(16px,calc(2.4 * min(1vh, 9px)),22px) 12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--atlas-border-strong) transparent}
+.pal-more__item{display:grid;gap:6px;padding:18px 0;transform:translateY(16px);opacity:0;transition:transform 420ms var(--ease-snap),opacity 420ms var(--ease-snap)}
+.pal-more__item+.pal-more__item{border-top:1px solid var(--atlas-border-soft)}
+.pal-card.is-open .pal-more__item{transform:none;opacity:1;transition-delay:80ms}
+.pal-card.is-open .pal-more__item:nth-child(2){transition-delay:140ms}
+.pal-card.is-open .pal-more__item:nth-child(n+3){transition-delay:200ms}
+.pal-more__item p{margin:0}
+.pal-more__year{font-family:var(--font-mono);font-weight:var(--fw-extrabold);font-size:var(--fs-num);line-height:1;letter-spacing:var(--tr-score);color:var(--atlas-red)}
+.pal-more__score{font-family:var(--font-mono);font-weight:var(--fw-bold);font-size:14px;line-height:1.35;color:var(--atlas-white)}
+.pal-more__meta{font-family:var(--font-mono);font-size:12px;line-height:1.45;color:var(--atlas-fg-2)}
+.pal-more__text{font-family:var(--font-body);font-weight:var(--fw-regular);font-size:14px;line-height:1.5;color:var(--atlas-fg-read);text-wrap:pretty}
+
+/* ── Móvil ── */
+@media (max-width:767px){
+.pal{--pal-tl-top:76px}
+.pal-vitrina .hist-ch__body{padding:calc(var(--pal-tl-top) + 20px) var(--page-pad) 16px}
+.pal-vitrina__logo{height:160px}
+.pal-counters{gap:16px}
+}
+
+/* ── Viewports bajos (laptops, tablet horizontal) ── */
+@media (max-height:760px) and (min-width:768px){
+.pal{--pal-tl-top:84px}
+.pal-vitrina__logo{height:152px}
+.pal-vitrina__head{gap:10px}
+.pal-vitrina__title{font-size:var(--fs-display)}
+.pal-counter__ico{font-size:var(--fs-score)}
+}
+
+@media (prefers-reduced-motion:reduce){
+.pal-vitrina__logo,.pal-vitrina .pal-vitrina__title,.pal-counter__ico,.pal-counter__l{opacity:1;transform:none;transition:none;animation:none!important}
+.pal-more,.pal-more__item{transition:none!important}
+}
+
+/* ── "Ver más" en escritorio · la tarjeta crece al ancho de las tres (clip-path, palmares.js)
+   Izquierda 1fr: trofeos sobre el degradado rojo · derecha 2fr: títulos ── */
+@media (min-width:768px){
+.pal-vitrina.is-banner .pal-cards{position:relative}
+.pal-card.is-open{position:static;overflow:visible}
+.pal-more{grid-template-columns:minmax(0,1fr) minmax(0,2fr);overflow:hidden;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:var(--atlas-black-soft);backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+.pal-card.is-open .pal-more{transition:none}
+.pal-more__media{display:flex}
+.pal-more__media .pal-card__cup{height:calc(var(--k) * min(90cqh, 112cqw))}
+.pal-card.is-open .pal-more__media .pal-card__cup{animation:palCupIn 700ms var(--ease-snap) 180ms both}
+@keyframes palCupIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.pal-more__main{opacity:0;transition:opacity 180ms ease-in}
+.pal-card.is-open .pal-more__main{opacity:1;transition:opacity 360ms var(--ease-snap) 260ms}
+.pal-card.is-closing .pal-more__main,.pal-card.is-closing .pal-more__media .pal-card__cup{opacity:0;transition:opacity 180ms ease-in;animation:none}
+.pal-more__head{padding:clamp(18px,calc(2.8 * min(1vh, 9px)),28px) clamp(14px,1.6vw,22px) clamp(14px,calc(2 * min(1vh, 9px)),20px) clamp(24px,2.8vw,40px)}
+.pal-more__title{font-size:var(--fs-h4)}
+.pal-more__list{padding:0 clamp(24px,2.8vw,40px) 20px}
+.pal-more__item{grid-template-columns:minmax(0,13em) minmax(0,1fr);column-gap:clamp(20px,2.4vw,36px);align-items:baseline}
+.pal-more__item .pal-more__year{grid-row:1 / span 3;font-size:var(--fs-h5)}
+.pal-more__item>p:not(.pal-more__year){grid-column:2}
+.pal-more__text{max-width:64ch}
+.pal-card.is-open .pal-more__item{transition-delay:300ms}
+.pal-card.is-open .pal-more__item:nth-child(2){transition-delay:360ms}
+.pal-card.is-open .pal-more__item:nth-child(n+3){transition-delay:420ms}
+}
+@media (min-width:768px) and (max-width:1023px){
+.pal-more__item{grid-template-columns:none}
+.pal-more__item .pal-more__year,.pal-more__item>p:not(.pal-more__year){grid-row:auto;grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+.pal-more__main,.pal-more__media .pal-card__cup{transition:none!important;animation:none!important}
+}

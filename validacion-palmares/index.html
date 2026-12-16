@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Palmarés del Atlas FC · 12 títulos oficiales</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="de54061c-718d-481b-b5c3-f8bf1785afe4" data-page="index.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<script src="canvas-boot.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="menu2.css">
+<link rel="stylesheet" href="historia.css">
+<link rel="stylesheet" href="palmares.css">
+<script src="chrome.js"></script>
+<script src="palmares.js"></script>
+<script src="pages/Palmares.js"></script>
+<script src="reveal.js"></script>
+<script src="menu2.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-page-root="">
+<nav class="nav" data-comment-anchor="site-nav" aria-label="Navegación principal">
+    <div class="nav__zone nav__zone--left">
+      <button class="nav__hamburger" aria-label="Abrir menú">
+        <span class="nav__hamburger-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.001h18M3 12.001h18M3 18.001h18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </span>
+        <span class="nav__hamburger-label">Menú</span>
+      </button>
+    </div>
+    <a class="nav__brand" href="../Home.html" aria-label="Atlas FC · Inicio">
+      <img class="nav__brand-shield" src="assets/atlas-escudo.avif" alt="">
+      <span class="nav__brand-textstack">
+        <span class="nav__brand-wordmark">Atlas FC</span>
+        <span class="nav__brand-sub">Fundado en 1916</span>
+      </span>
+    </a>
+    <div class="nav__zone nav__zone--right">
+      <a href="#" aria-label="Caliente · caliente.mx">
+        <img class="nav__caliente" src="assets/caliente-logo.svg" alt="Caliente · caliente.mx">
+      </a>
+      <span class="nav__divider" aria-hidden="true"></span>
+      <a class="nav__link" href="#">Tienda</a>
+      <a class="nav__cta" href="../Aficion.html#boletos">
+        <span class="nav__cta-label">Boletos</span>
+        <svg class="nav__cta-arrow" width="13" height="6" viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"></path></svg>
+      </a>
+    </div>
+    <div class="nav__mobile-actions" aria-hidden="false">
+      <a class="nav__m-link" href="#">Tienda</a>
+      <a class="nav__m-cta" href="../Aficion.html#boletos">Boletos</a>
+    </div>
+  </nav>
+  <aside class="menu" id="site-menu" aria-hidden="true" inert="inert">
+    <header class="menu__topbar">
+      <a class="menu__shield" href="../Home.html" aria-label="Atlas FC · 110 años · Inicio">
+        <img src="assets/atlas-escudo.avif" alt="">
+        <span class="menu__anniv" aria-hidden="true"><img class="menu__anniv-logo" src="assets/logo-110-2.svg" alt=""></span>
+      </a>
+      <button class="menu__close" type="button" aria-label="Cerrar menú" data-menu-close="">
+        <span class="menu__close-label">Cerrar</span>
+        <span class="menu__close-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </span>
+      </button>
+    </header>
+    <div class="menu__body">
+      <nav class="menu__primary" aria-label="Secciones principales">
+        <ul>
+          <li class="menu__item" data-menu-item="varonil" data-mobile-href="../Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Varonil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="femenil" data-mobile-href="../Femenil.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Femenil</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="aficion" data-mobile-href="../Aficion.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Afición</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="noticias" data-mobile-href="../Blog.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Noticias</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="tienda" data-mobile-href="../Home.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Tienda</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="academia" data-mobile-href="../Academia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Academia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="historia" data-mobile-href="../Historia.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Historia</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+          <li class="menu__item" data-menu-item="internacional" data-mobile-href="../Internacional.html">
+            <button type="button">
+              <span class="menu__arrow" aria-hidden="true">
+                <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+              </span>
+              <span class="menu__label">Internacional</span>
+            </button>
+            <button class="menu__more" type="button" aria-expanded="false" aria-label="Ver secciones"><span class="menu__more-icon" aria-hidden="true"></span></button>
+          </li>
+        </ul>
+      </nav>
+      <div class="menu__panels">
+        <section class="menu__panel is-active" data-menu-panel="idle">
+          <div class="menu__panel-head">
+            <span class="menu__panel-eyebrow">Destacados</span>
+            <h3 class="menu__panel-title">Lo último del Rojinegro</h3>
+          </div>
+          <ul class="menu__feature-list">
+            <li class="menu__feature menu__feature--accent">
+              <a class="menu__feature-card" href="../Patrocinadores.html">
+                <span class="menu__feature-media">
+                  <img src="assets/hero-celebracion.avif" alt="">
+                  <span class="menu__feature-brand"><img src="assets/caliente-logo.svg" alt="Caliente"></span>
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker menu__feature-kicker--star"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0l1.5 4.2L12 4.5l-3.5 2.9L9.9 12 6 9.4 2.1 12l1.4-4.6L0 4.5l4.5-.3L6 0z"></path></svg>Patrocinadores</span>
+                  <span class="menu__feature-title">Conoce las marcas que nos impulsan</span>
+                  <span class="menu__feature-meta">Aliados Rojinegros</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="../Blog.html">
+                <span class="menu__feature-media">
+                  <img src="assets/news-cincinnati.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Blog · Últimas noticias</span>
+                  <span class="menu__feature-title">Convencidos del camino: Atlas FC se prepara para su cita en Cincinnati</span>
+                  <span class="menu__feature-meta">10 de agosto</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </li>
+            <li class="menu__feature">
+              <a class="menu__feature-card" href="#">
+                <span class="menu__feature-media">
+                  <img src="assets/shop/mockup-local-corta-2627.avif" alt="">
+                </span>
+                <span class="menu__feature-body">
+                  <span class="menu__feature-kicker">Tienda Oficial</span>
+                  <span class="menu__feature-title">Jersey Local Manga Corta Caballero Atlas FC 26/27</span>
+                  <span class="menu__feature-meta">Local, visita y más</span>
+                </span>
+                <span class="menu__feature-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 13 6" fill="none"><path d="M13 2.97L9.30 5.94V3.40H0V2.54H9.30V0L13 2.97Z" fill="currentColor"></path></svg>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="varonil">
+          <ul class="menu__sub-list">
+            <li><a href="../Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Home.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Home.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Home.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Blog.html" class="menu__sub-link"><span>Noticias Varonil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="femenil">
+          <ul class="menu__sub-list">
+            <li><a href="../Femenil.html#agenda" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Aficion.html#calendario" class="menu__sub-link"><span>Calendario</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Femenil.html#stats" class="menu__sub-link"><span>Métricas y Estadísticas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Femenil.html#plantel" class="menu__sub-link"><span>Plantel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Blog.html" class="menu__sub-link"><span>Noticias Femenil</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Patrocinadores.html" class="menu__sub-link"><span>Patrocinadores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="noticias">
+          <ul class="menu__sub-list">
+            <li><a href="../Blog.html" class="menu__sub-link"><span>Últimas noticias</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Unete.html" class="menu__sub-link"><span>Únete a la Fiel</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="aficion">
+          <ul class="menu__sub-list">
+            <li><a href="../Aficion.html#boletos" class="menu__sub-link"><span>Boletos</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Aficion.html#programas" class="menu__sub-link"><span>Pase Rojinegro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Aficion.html#programas" class="menu__sub-link"><span>Experiencias para Empresas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Aficion.html#programas" class="menu__sub-link"><span>Atlas FC Kids</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Aficion.html#programas" class="menu__sub-link"><span>Manual del Aficionado</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Aficion.html#estadio" class="menu__sub-link"><span>Estadio Seguro</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="internacional">
+          <ul class="menu__sub-list">
+            <li><a href="../Internacional.html" class="menu__sub-link"><span>Leagues Cup y giras</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../CUJ.html" class="menu__sub-link"><span>CUJ</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="academia">
+          <ul class="menu__sub-list">
+            <li><a href="../Academia.html" class="menu__sub-link"><span>Academia AGA</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Basicas.html" class="menu__sub-link"><span>Fuerzas básicas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Visorias.html" class="menu__sub-link"><span>Visorías</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="historia">
+          <ul class="menu__sub-list">
+            <li><a href="../Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="./" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="../Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+        <section class="menu__panel" data-menu-panel="tienda">
+          <ul class="menu__sub-list">
+            <li><a href="#" class="menu__sub-link"><span>Novedades</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Jerseys</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Lo más vendido</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="#" class="menu__sub-link"><span>Ofertas</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <footer class="menu__footer">
+      <span class="menu__social-label">Síguenos</span>
+      <ul class="menu__social">
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/facebook.svg" alt=""><span class="menu__social-text">Facebook</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/twitter.svg" alt=""><span class="menu__social-text">X</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/instagram.svg" alt=""><span class="menu__social-text">Instagram</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/tiktok.svg" alt=""><span class="menu__social-text">Tiktok</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/youtube.svg" alt=""><span class="menu__social-text">Youtube</span></a></li>
+        <li><a href="#"><img class="menu__social-icon" src="assets/social-icons/discord.svg" alt=""><span class="menu__social-text">Discord</span></a></li>
+      </ul>
+      <ul class="menu__legal">
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Políticas de Privacidad</a></li>
+        <li>© 2026 Atlas FC</li>
+        <li>Powered by <strong>Nuclea Studio</strong></li>
+      </ul>
+    </footer>
+  </aside>
+<div class="hist pal" data-comment-anchor="palmares">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Palmarés del Atlas FC</h1>
+  <div class="hist-progress" aria-hidden="true"><div class="hist-progress__bar" id="palProgressBar"></div></div>
+  <main class="hist-scroll" id="palScroll">
+    <section class="hist-ch pal-vitrina" id="vitrina" data-screen-label="00 Vitrina" aria-labelledby="palTitle">
+      <div class="hist-ch__media pal-vitrina__bg"><img src="uploads/COPO_ATLAS_VS_CHIVAS_PARTIDO1-10.avif" alt="" aria-hidden="true"></div>
+      <div class="hist-ch__body">
+        <div class="pal-vitrina__head">
+        <img class="pal-vitrina__logo" src="assets/logo-110-2.svg" alt="110 años del Atlas FC">
+        <h2 class="hist-ch__title pal-vitrina__title" id="palTitle">Palmarés</h2>
+        <div class="pal-counters">
+          <div class="pal-counter"><span class="pal-counter__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3l-6.2 3.6 1.6-7L2 9.2l7.1-.6z"></path></svg></span><span class="pal-counter__l">3 Ligas MX</span></div>
+          <div class="pal-counter"><span class="pal-counter__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h12v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1A6 6 0 0 1 6.6 12 5 5 0 0 1 2 7V4h4zM4 6v1a3 3 0 0 0 2 2.8V6zm16 0h-2v3.8A3 3 0 0 0 20 7z"></path></svg></span><span class="pal-counter__l">5 Campeón de Campeones</span></div>
+          <div class="pal-counter"><span class="pal-counter__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2h4.5l2.5 5 2.5-5H19l-3.6 7.2A7 7 0 1 1 8.6 9.2zm7 9.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"></path></svg></span><span class="pal-counter__l">4 Copas México</span></div>
+        </div>
+        </div>
+        <div class="pal-cards" id="palCards">
+          <article class="pal-card">
+            <div class="pal-card__media"><img class="pal-card__cup" style="--k:0.72" src="assets/palmares-trofeos/liga-1951.avif" alt="Trofeo de Liga 1950-51"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/liga-mx.avif" alt="Trofeo de la Liga MX"></div>
+            <div class="pal-card__body">
+              <h3 class="pal-card__title"><span class="pal-card__n">3</span> Ligas</h3>
+              <p class="pal-card__years">1950-51 · AP 2021 · CL 2022</p>
+              <button type="button" class="pal-card__btn" aria-expanded="false" aria-controls="pal-more-liga">Ver más</button>
+            </div>
+            <div class="pal-more" id="pal-more-liga" role="group" aria-label="Títulos ganados">
+              <div class="pal-card__media pal-more__media" aria-hidden="true"><img class="pal-card__cup" style="--k:0.72" src="assets/palmares-trofeos/liga-1951.avif" alt=""><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/liga-mx.avif" alt=""></div>
+              <div class="pal-more__main">
+              <div class="pal-more__head">
+                <p class="pal-more__title"><span class="pal-card__n">3</span> Ligas</p>
+                <button type="button" class="pal-more__close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path></svg></button>
+              </div>
+              <ol class="pal-more__list" tabindex="0" aria-label="Lista de títulos">
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1950-51</p>
+                  <p class="pal-more__score">Atlas 1-0 Guadalajara</p>
+                  <p class="pal-more__meta">22 de abril de 1951 · Parque Oblatos</p>
+                  <p class="pal-more__text">El primer título de liga de un equipo de Guadalajara fue del Atlas. Edwin Cubero lo ganó con un penal en el Clásico Tapatío, con Eduardo "Ché" Valdatti en el banquillo.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">Apertura 2021</p>
+                  <p class="pal-more__score">Atlas 3-3 León (global) · 4-3 pen.</p>
+                  <p class="pal-more__meta">12 de diciembre de 2021 · Estadio Jalisco</p>
+                  <p class="pal-more__text">Setenta años después. Camilo Vargas atajó dos penales y Julio Furch metió el último para acabar con la sequía frente a un Jalisco lleno.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">Clausura 2022</p>
+                  <p class="pal-more__score">Atlas 3-2 Pachuca (global)</p>
+                  <p class="pal-more__meta">29 de mayo de 2022 · Estadio Hidalgo</p>
+                  <p class="pal-more__text">El bicampeonato. El 2-0 de la ida alcanzó en el Hidalgo, y con el penal de Julio Furch Atlas se convirtió en el tercer bicampeón de los torneos cortos.</p>
+                </li>
+              </ol>
+            </div>
+            </div>
+          </article>
+          <article class="pal-card">
+            <div class="pal-card__media"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/copa-mexico.avif" alt="Trofeo de la Copa México"></div>
+            <div class="pal-card__body">
+              <h3 class="pal-card__title"><span class="pal-card__n">4</span> Copas México</h3>
+              <p class="pal-card__years">1945-46 · 1949-50 · 1961-62 · 1967-68</p>
+              <button type="button" class="pal-card__btn" aria-expanded="false" aria-controls="pal-more-copa">Ver más</button>
+            </div>
+            <div class="pal-more" id="pal-more-copa" role="group" aria-label="Títulos ganados">
+              <div class="pal-card__media pal-more__media" aria-hidden="true"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/copa-mexico.avif" alt=""></div>
+              <div class="pal-more__main">
+              <div class="pal-more__head">
+                <p class="pal-more__title"><span class="pal-card__n">4</span> Copas México</p>
+                <button type="button" class="pal-more__close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path></svg></button>
+              </div>
+              <ol class="pal-more__list" tabindex="0" aria-label="Lista de títulos">
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1945-46</p>
+                  <p class="pal-more__score">Atlas 5-4 Atlante · t.e.</p>
+                  <p class="pal-more__meta">14 de julio de 1946 · Parque Asturias</p>
+                  <p class="pal-more__text">Primer título del profesionalismo rojinegro y primera Copa para un club de Guadalajara. Norberto Pairoux firmó un triplete; Antonio Flores y Rodrigo Solano remontaron en el tiempo extra.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1949-50</p>
+                  <p class="pal-more__score">Atlas 3-1 Veracruz</p>
+                  <p class="pal-more__meta">6 de agosto de 1950 · Ciudad de los Deportes</p>
+                  <p class="pal-more__text">La segunda Copa rojinegra, otra vez contra Veracruz. Con ella empezó la etapa más ganadora del club.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1961-62</p>
+                  <p class="pal-more__score">Atlas 1-0 Tampico · desempate</p>
+                  <p class="pal-more__meta">1 de mayo de 1962 · Ciudad Universitaria (Estadio Olímpico Universitario)</p>
+                  <p class="pal-more__text">La final quedó 3-3 y se volvió a jugar dos días después. Pablo Flores metió el único gol del desempate y la Copa regresó a Guadalajara.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1967-68</p>
+                  <p class="pal-more__score">Atlas 2-1 Veracruz</p>
+                  <p class="pal-more__meta">18 de mayo de 1968 · Estadio Azteca</p>
+                  <p class="pal-more__text">Ubiracy adelantó a Veracruz y Atlas remontó en cinco minutos con goles de José Rodríguez y José Delgado. Después de este título pasaron 53 años sin otro.</p>
+                </li>
+              </ol>
+            </div>
+            </div>
+          </article>
+          <article class="pal-card">
+            <div class="pal-card__media"><img class="pal-card__cup" style="--k:0.56" src="assets/palmares-trofeos/cdc-1946.avif" alt="Trofeo Campeón de Campeones 1946"><img class="pal-card__cup" style="--k:0.75" src="assets/palmares-trofeos/cdc-1951.avif" alt="Trofeo Campeón de Campeones 1950-51"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/cdc-2022.avif" alt="Trofeo Campeón de Campeones 2021-22"></div>
+            <div class="pal-card__body">
+              <h3 class="pal-card__title"><span class="pal-card__n">5</span> Campeón de Campeones</h3>
+              <p class="pal-card__years">1946 · 1950 · 1951 · 1962 · 2022</p>
+              <button type="button" class="pal-card__btn" aria-expanded="false" aria-controls="pal-more-cdc">Ver más</button>
+            </div>
+            <div class="pal-more" id="pal-more-cdc" role="group" aria-label="Títulos ganados">
+              <div class="pal-card__media pal-more__media" aria-hidden="true"><img class="pal-card__cup" style="--k:0.56" src="assets/palmares-trofeos/cdc-1946.avif" alt=""><img class="pal-card__cup" style="--k:0.75" src="assets/palmares-trofeos/cdc-1951.avif" alt=""><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/cdc-2022.avif" alt=""></div>
+              <div class="pal-more__main">
+              <div class="pal-more__head">
+                <p class="pal-more__title"><span class="pal-card__n">5</span> Campeón de Campeones</p>
+                <button type="button" class="pal-more__close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path></svg></button>
+              </div>
+              <ol class="pal-more__list" tabindex="0" aria-label="Lista de títulos">
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1946</p>
+                  <p class="pal-more__score">Atlas 3-2 Veracruz</p>
+                  <p class="pal-more__meta">21 de julio de 1946 · Parque Asturias</p>
+                  <p class="pal-more__text">Siete días después de la Copa llegó el doblete. Veracruz iba ganando 2-0, y Pairoux de penal, Antonio Flores y Luis Carniglia le dieron la vuelta al marcador.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1950</p>
+                  <p class="pal-more__score">Atlas 3-1 Veracruz · t.e.</p>
+                  <p class="pal-more__meta">13 de agosto de 1950 · Ciudad de los Deportes</p>
+                  <p class="pal-more__text">Veracruz quería la revancha y otra vez perdió. Juan José Novo y dos goles de Edwin Cubero en tiempo extra le dieron a Atlas su segundo Campeón de Campeones.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1951</p>
+                  <p class="pal-more__score">Atlas 1-0 Atlante</p>
+                  <p class="pal-more__meta">3 de junio de 1951 · Ciudad de los Deportes</p>
+                  <p class="pal-more__text">Con la liga ya ganada, Edmundo Manzotti metió el único gol contra Atlante. Así cerró Atlas la mejor temporada de su historia.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">1962</p>
+                  <p class="pal-more__score">Atlas 2-0 Guadalajara</p>
+                  <p class="pal-more__meta">6 de mayo de 1962 · Ciudad Universitaria (Estadio Olímpico Universitario)</p>
+                  <p class="pal-more__text">Atlas le ganó el trofeo a su rival de la ciudad, el Guadalajara de la época del Campeonísimo. Los goles fueron de Newton Gonçalves y Alfredo Torres.</p>
+                </li>
+                <li class="pal-more__item">
+                  <p class="pal-more__year">2021-22</p>
+                  <p class="pal-more__score">Apertura 2021 + Clausura 2022</p>
+                  <p class="pal-more__meta">Por bicampeonato, sin partido</p>
+                  <p class="pal-more__text">Como ganó los dos torneos del año, el trofeo se le entregó sin jugar la final. Fue el quinto de su historia.</p>
+                </li>
+              </ol>
+            </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const attrs = [["class","hist-body atlas-dark"]];
+    attrs.forEach(([k, v]) => document.body.setAttribute(k, v));
+    setTimeout(() => document.dispatchEvent(new Event('dc-page-ready')), 60);
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
