@@ -215,7 +215,8 @@ body.hist-body{overflow-y:auto}
 .pal-vitrina .pal-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 
-/* Móvil · título más arriba al subir (−12px entre navbar y título) */
+/* Móvil · título más arriba al subir (gap navbar–logo como en la referencia) */
 @media (max-width:767px){
-.pal-vitrina.is-banner .pal-vitrina__head{margin-top:calc(3 * min(1vh, 9px) - 12px)}
+.pal-vitrina.is-banner .pal-vitrina__head{margin-top:calc(3 * min(1vh, 9px) - 37px)}
+.pal-vitrina.is-banner .pal-vitrina__title{margin-top:-8px}
 }
