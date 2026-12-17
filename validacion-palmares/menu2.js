@@ -4,20 +4,20 @@ document.addEventListener('dc-page-ready', function () {
   var ARW = '<svg viewBox="0 0 13 6" fill="none" aria-hidden="true"><path d="M13 2.96903L9.30172 5.93807V3.3976H0V2.54046H9.30172V0L13 2.96903Z" fill="currentColor"/></svg>';
   var CHEV = '<svg class="m2__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var DATA = [
-    { id: 'varonil', label: 'Varonil', href: 'Main.dc.html', sub: [['Boletos','Aficion.dc.html#boletos'],['Calendario','Main.dc.html#calendario'],['Métricas y Estadísticas','Main.dc.html#stats'],['Plantel','Main.dc.html#plantel'],['Noticias Varonil','Blog.dc.html']] },
-    { id: 'femenil', label: 'Femenil', href: 'Femenil.dc.html', sub: [['Boletos','Femenil.dc.html#agenda'],['Calendario','Aficion.dc.html#calendario'],['Métricas y Estadísticas','Femenil.dc.html#stats'],['Plantel','Femenil.dc.html#plantel'],['Noticias Femenil','Blog.dc.html']] },
-    { id: 'aficion', label: 'Afición', href: 'Aficion.dc.html', sub: [['Boletos','Aficion.dc.html#boletos'],['Pase Rojinegro','Aficion.dc.html#programas'],['Experiencias para Empresas','Aficion.dc.html#programas'],['Atlas FC Kids','Aficion.dc.html#programas'],['Visorías','Visorias.dc.html'],['Manual del Aficionado','Aficion.dc.html#programas'],['Estadio Seguro','Aficion.dc.html#estadio']] },
-    { id: 'estadio', label: 'Nuevo Estadio', href: '#', sub: [['El proyecto','#'],['Avances de obra','#'],['Ubicación y accesos','#'],['Noticias del estadio','Blog.dc.html'],['Preguntas frecuentes','#']] },
-    { id: 'noticias', label: 'Noticias', href: 'Blog.dc.html', sub: [['Últimas noticias','Blog.dc.html'],['Únete a la Fiel','Unete.dc.html']] },
+    { id: 'varonil', label: 'Varonil', href: '../Home.html', sub: [['Boletos','../Aficion.html#boletos'],['Calendario','../Home.html#calendario'],['Métricas y Estadísticas','../Home.html#stats'],['Plantel','../Home.html#plantel'],['Noticias Varonil','../Blog.html']] },
+    { id: 'femenil', label: 'Femenil', href: '../Femenil.html', sub: [['Boletos','../Femenil.html#agenda'],['Calendario','../Aficion.html#calendario'],['Métricas y Estadísticas','../Femenil.html#stats'],['Plantel','../Femenil.html#plantel'],['Noticias Femenil','../Blog.html']] },
+    { id: 'aficion', label: 'Afición', href: '../Aficion.html', sub: [['Boletos','../Aficion.html#boletos'],['Pase Rojinegro','../Aficion.html#programas'],['Experiencias para Empresas','../Aficion.html#programas'],['Atlas FC Kids','../Aficion.html#programas'],['Visorías','../Visorias.html'],['Manual del Aficionado','../Aficion.html#programas'],['Estadio Seguro','../Aficion.html#estadio']] },
+    { id: 'estadio', label: 'Nuevo Estadio', href: '#', sub: [['El proyecto','#'],['Avances de obra','#'],['Ubicación y accesos','#'],['Noticias del estadio','../Blog.html'],['Preguntas frecuentes','#']] },
+    { id: 'noticias', label: 'Noticias', href: '../Blog.html', sub: [['Últimas noticias','../Blog.html'],['Únete a la Fiel','../Unete.html']] },
     { id: 'tienda', label: 'Tienda', href: '#', sub: [['Novedades','#'],['Jerseys','#'],['Lo más vendido','#'],['Ofertas','#']] },
-    { id: 'academia', label: 'Academia', href: 'Academia.dc.html', sub: [['Academia AGA','Academia.dc.html'],['Fuerzas básicas','Basicas.dc.html'],['Visorías','Visorias.dc.html']] },
-    { id: 'historia', label: 'Historia', href: 'Historia.dc.html', sub: [['Historia','Historia.dc.html'],['Palmarés','Palmares.dc.html'],['Valores','Valores.dc.html']] },
-    { id: 'internacional', label: 'Internacional', href: 'Internacional.dc.html', sub: [['Leagues Cup y giras','Internacional.dc.html'],['CUJ','CUJ.dc.html']] },
-    { id: 'patrocinadores', label: 'Patrocinadores', href: 'Patrocinadores.dc.html', sub: [['Todos los patrocinadores','Patrocinadores.dc.html'],['Patrocinadores Varonil','Main.dc.html#patrocinadores'],['Patrocinadores Femenil','Femenil.dc.html#patrocinadores']] }
+    { id: 'academia', label: 'Academia', href: '../Academia.html', sub: [['Academia AGA','../Academia.html'],['Fuerzas básicas','../Basicas.html'],['Visorías','../Visorias.html']] },
+    { id: 'historia', label: 'Historia', href: '../Historia.html', sub: [['Historia','../Historia.html'],['Palmarés','index.html'],['Valores','../Valores.html']] },
+    { id: 'internacional', label: 'Internacional', href: '../Internacional.html', sub: [['Leagues Cup y giras','../Internacional.html'],['CUJ','../CUJ.html']] },
+    { id: 'patrocinadores', label: 'Patrocinadores', href: '../Patrocinadores.html', sub: [['Todos los patrocinadores','../Patrocinadores.html'],['Patrocinadores Varonil','../Home.html#patrocinadores'],['Patrocinadores Femenil','../Femenil.html#patrocinadores']] }
   ];
 
   var html = '<div class="m2" id="m2" aria-hidden="true"><div class="m2__scrim" data-m2-close></div><div class="m2__shell" role="dialog" aria-modal="true" aria-label="Menú">' +
-    '<div class="m2__main"><div class="m2__top"><a class="m2__brand" href="Main.dc.html" aria-label="Atlas FC · Inicio"><img src="assets/atlas-escudo.avif" alt=""><span class="m2__brand-sep" aria-hidden="true"></span><img class="m2__anniv" src="assets/logo-110.svg" alt=""></a>' +
+    '<div class="m2__main"><div class="m2__top"><a class="m2__brand" href="../Home.html" aria-label="Atlas FC · Inicio"><img src="assets/atlas-escudo.avif" alt=""><span class="m2__brand-sep" aria-hidden="true"></span><img class="m2__anniv" src="assets/logo-110.svg" alt=""></a>' +
     '<button class="m2__close" type="button" aria-label="Cerrar menú" data-m2-close><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>' +
     '<nav class="m2__nav" aria-label="Secciones"><ul class="m2__list">' +
     DATA.map(function (d, i) {

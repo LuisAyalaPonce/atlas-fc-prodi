@@ -3,12 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Palmarés del Atlas FC · 12 títulos oficiales</title>
-<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
-<script src="./vendor/open-from-disk.js" data-key="de54061c-718d-481b-b5c3-f8bf1785afe4" data-page="index.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
-<script src="./vendor/react.js"></script>
-<script src="./vendor/react-dom.js"></script>
-<script src="./support.js"></script>
-<script src="canvas-boot.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="menu2.css">
@@ -21,12 +17,6 @@
 <script src="menu2.js"></script>
 </head>
 <body>
-<x-dc>
-<helmet>
-<style>
-body{margin:0}
-</style>
-</helmet>
 <div data-page-root="">
 <nav class="nav" data-comment-anchor="site-nav" aria-label="Navegación principal">
     <div class="nav__zone nav__zone--left">
@@ -260,7 +250,7 @@ body{margin:0}
         <section class="menu__panel" data-menu-panel="historia">
           <ul class="menu__sub-list">
             <li><a href="../Historia.html" class="menu__sub-link"><span>Historia</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
-            <li><a href="./" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
+            <li><a href="index.html" class="menu__sub-link"><span>Palmarés</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
             <li><a href="../Valores.html" class="menu__sub-link"><span>Valores</span><span class="menu__sub-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></li>
           </ul>
         </section>
@@ -310,14 +300,14 @@ body{margin:0}
         </div>
         <div class="pal-cards" id="palCards">
           <article class="pal-card">
-            <div class="pal-card__media"><img class="pal-card__cup" style="--k:0.72" src="assets/palmares-trofeos/liga-1951.avif" alt="Trofeo de Liga 1950-51"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/liga-mx.avif" alt="Trofeo de la Liga MX"></div>
+            <div class="pal-card__media"><img class="pal-card__photo" src="assets/palmares/card-3-ligas.webp" alt="Trofeos de Liga 1950-51 y de la Liga MX Apertura 2021"></div>
             <div class="pal-card__body">
               <h3 class="pal-card__title"><span class="pal-card__n">3</span> Ligas</h3>
               <p class="pal-card__years">1950-51 · AP 2021 · CL 2022</p>
               <button type="button" class="pal-card__btn" aria-expanded="false" aria-controls="pal-more-liga">Ver más</button>
             </div>
             <div class="pal-more" id="pal-more-liga" role="group" aria-label="Títulos ganados">
-              <div class="pal-card__media pal-more__media" aria-hidden="true"><img class="pal-card__cup" style="--k:0.72" src="assets/palmares-trofeos/liga-1951.avif" alt=""><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/liga-mx.avif" alt=""></div>
+              <div class="pal-more__media" aria-hidden="true"><img class="pal-more__photo" src="assets/palmares/panel-3-ligas.webp" alt=""></div>
               <div class="pal-more__main">
               <div class="pal-more__head">
                 <p class="pal-more__title"><span class="pal-card__n">3</span> Ligas</p>
@@ -347,14 +337,14 @@ body{margin:0}
             </div>
           </article>
           <article class="pal-card">
-            <div class="pal-card__media"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/copa-mexico.avif" alt="Trofeo de la Copa México"></div>
+            <div class="pal-card__media"><img class="pal-card__photo" src="assets/palmares/card-copa-mexico.webp" alt="Trofeo de la Copa México"></div>
             <div class="pal-card__body">
               <h3 class="pal-card__title"><span class="pal-card__n">4</span> Copas México</h3>
               <p class="pal-card__years">1945-46 · 1949-50 · 1961-62 · 1967-68</p>
               <button type="button" class="pal-card__btn" aria-expanded="false" aria-controls="pal-more-copa">Ver más</button>
             </div>
             <div class="pal-more" id="pal-more-copa" role="group" aria-label="Títulos ganados">
-              <div class="pal-card__media pal-more__media" aria-hidden="true"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/copa-mexico.avif" alt=""></div>
+              <div class="pal-more__media" aria-hidden="true"><img class="pal-more__photo" src="assets/palmares/panel-copa-mexico.webp" alt=""></div>
               <div class="pal-more__main">
               <div class="pal-more__head">
                 <p class="pal-more__title"><span class="pal-card__n">4</span> Copas México</p>
@@ -390,14 +380,14 @@ body{margin:0}
             </div>
           </article>
           <article class="pal-card">
-            <div class="pal-card__media"><img class="pal-card__cup" style="--k:0.56" src="assets/palmares-trofeos/cdc-1946.avif" alt="Trofeo Campeón de Campeones 1946"><img class="pal-card__cup" style="--k:0.75" src="assets/palmares-trofeos/cdc-1951.avif" alt="Trofeo Campeón de Campeones 1950-51"><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/cdc-2022.avif" alt="Trofeo Campeón de Campeones 2021-22"></div>
+            <div class="pal-card__media"><img class="pal-card__photo" src="assets/palmares/card-campeon-de-campeones.webp" alt="Trofeos de Campeón de Campeones 1946, 1950-51 y 2021-22"></div>
             <div class="pal-card__body">
               <h3 class="pal-card__title"><span class="pal-card__n">5</span> Campeón de Campeones</h3>
               <p class="pal-card__years">1946 · 1950 · 1951 · 1962 · 2022</p>
               <button type="button" class="pal-card__btn" aria-expanded="false" aria-controls="pal-more-cdc">Ver más</button>
             </div>
             <div class="pal-more" id="pal-more-cdc" role="group" aria-label="Títulos ganados">
-              <div class="pal-card__media pal-more__media" aria-hidden="true"><img class="pal-card__cup" style="--k:0.56" src="assets/palmares-trofeos/cdc-1946.avif" alt=""><img class="pal-card__cup" style="--k:0.75" src="assets/palmares-trofeos/cdc-1951.avif" alt=""><img class="pal-card__cup" style="--k:0.9" src="assets/palmares-trofeos/cdc-2022.avif" alt=""></div>
+              <div class="pal-more__media" aria-hidden="true"><img class="pal-more__photo" src="assets/palmares/panel-campeon-de-campeones.webp" alt=""></div>
               <div class="pal-more__main">
               <div class="pal-more__head">
                 <p class="pal-more__title"><span class="pal-card__n">5</span> Campeón de Campeones</p>
@@ -444,16 +434,12 @@ body{margin:0}
   </main>
 </div>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-class Component extends DCLogic {
-  componentDidMount() {
-    const attrs = [["class","hist-body atlas-dark"]];
-    attrs.forEach(([k, v]) => document.body.setAttribute(k, v));
-    setTimeout(() => document.dispatchEvent(new Event('dc-page-ready')), 60);
-  }
-  renderVals() { return {}; }
-}
+<script>
+/* Arranque fuera del lienzo: clase del body y el evento que inicia los scripts de la página */
+document.body.className = 'hist-body atlas-dark';
+window.addEventListener('DOMContentLoaded', function () {
+  setTimeout(function () { document.dispatchEvent(new Event('dc-page-ready')); }, 60);
+});
 </script>
 </body>
 </html>

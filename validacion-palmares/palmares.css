@@ -43,7 +43,7 @@
 
 .pal-cards{display:none}
 .pal-vitrina.is-banner .pal-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:0 clamp(18px,3.4vw,52px);width:min(1180px,100%);min-height:0}
-.pal-card{position:relative;min-width:0;min-height:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;overflow:hidden;text-align:left;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:var(--atlas-black-soft);transition:border-color var(--dur-state) var(--ease-snap)}
+.pal-card{position:relative;min-width:0;min-height:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;overflow:hidden;text-align:left;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:#0b0b0b;transition:border-color var(--dur-state) var(--ease-snap)}
 .pal-vitrina.is-banner .pal-card{animation:palCardIn 800ms var(--ease-snap) 450ms backwards}
 .pal-vitrina.is-banner .pal-card:nth-child(2){animation-delay:570ms}
 .pal-vitrina.is-banner .pal-card:nth-child(3){animation-delay:690ms}
@@ -56,6 +56,12 @@
 .pal-card__cup:first-child:nth-last-child(3){z-index:3;margin:0 0 7cqh}
 .pal-card__cup:first-child:nth-last-child(3)~.pal-card__cup{z-index:2;margin:0 0 7cqh calc(-12 * min(1cqh, 1cqw))}
 .pal-card__cup:first-child:nth-last-child(3)~.pal-card__cup:last-child{z-index:1;margin-left:calc(-15 * min(1cqh, 1cqw))}
+/* Foto de la tarjeta: imagen panorámica (costados negros) ajustada al alto de la zona de arriba;
+   se extiende 20% hacia el texto y se desvanece al fondo de la tarjeta, así los trofeos nunca tocan el título */
+.pal-card>.pal-card__media{overflow:visible}
+.pal-card>.pal-card__media::before{content:none}
+.pal-card__photo{position:absolute;left:0;top:0;display:block;width:100%;height:120%;object-fit:cover;object-position:50% 0%;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);transition:transform var(--dur-panel) var(--ease-snap);transform-origin:50% 60%}
+.pal-card>.pal-card__body{position:relative;z-index:1}
 .pal-card__body{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:clamp(8px,calc(1.4 * min(1vh, 9px)),14px);padding:clamp(14px,calc(2.4 * min(1vh, 9px)),22px)}
 .pal-card__title{margin:0;font-family:var(--font-display);font-weight:var(--fw-display);font-size:var(--fs-h4);line-height:var(--lh-title-sm);letter-spacing:var(--trf-h4);text-transform:uppercase;color:var(--atlas-white)}
 .pal-card__n{color:var(--atlas-red)}
@@ -63,7 +69,7 @@
 .pal-card__btn{justify-self:stretch;width:100%;height:clamp(36px,calc(4.8 * min(1vh, 9px)),44px);padding:0 clamp(20px,2.4vw,36px);border:0;border-radius:var(--r-btn);background:var(--atlas-red);color:var(--atlas-white);font-family:var(--font-mono);font-weight:var(--fw-btn);font-size:var(--fs-tags);letter-spacing:var(--tr-btn);text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background var(--dur-state) var(--ease-snap)}
 .pal-card__btn:hover{background:var(--atlas-red-deep)}
 .pal-card__btn:focus-visible{outline:2px solid var(--atlas-white);outline-offset:3px}
-@media (hover:hover){.pal-card:not(.is-open):hover{border-color:var(--atlas-border-strong)}.pal-card:not(.is-open):hover>.pal-card__media .pal-card__cup{transform:scale(1.04)}}
+@media (hover:hover){.pal-card:not(.is-open):hover{border-color:var(--atlas-border-strong)}.pal-card:not(.is-open):hover .pal-card__photo{transform:scale(1.03)}}
 @media (min-width:768px) and (max-width:1023px){
 .pal-vitrina.is-banner .hist-ch__body{padding-left:32px;padding-right:32px}
 .pal-card__title{font-size:var(--fs-h5)}
@@ -75,7 +81,7 @@
 .pal-card{scroll-snap-align:start}
 .pal-vitrina.is-banner .pal-vitrina__title{font-size:38px}
 }
-@media (prefers-reduced-motion:reduce){.pal-vitrina.is-banner .pal-card{animation:none}.pal-vitrina__bg,.pal-card__cup{transition:none}}
+@media (prefers-reduced-motion:reduce){.pal-vitrina.is-banner .pal-card{animation:none}.pal-vitrina__bg,.pal-card__cup,.pal-card__photo{transition:none}}
 
 /* ── "Ver más" · lista de títulos sobre la propia tarjeta ── */
 .pal-more{position:absolute;inset:0;z-index:5;display:grid;grid-template-rows:minmax(0,1fr);background:rgba(10,8,8,0.72);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);visibility:hidden;opacity:0;transition:opacity var(--dur-panel) var(--ease-snap),visibility 0s linear var(--dur-panel)}
@@ -127,15 +133,13 @@
 @media (min-width:768px){
 .pal-vitrina.is-banner .pal-cards{position:relative}
 .pal-card.is-open{position:static;overflow:visible}
-.pal-more{grid-template-columns:minmax(0,1fr) minmax(0,2fr);overflow:hidden;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:var(--atlas-black-soft);backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+.pal-more{grid-template-columns:minmax(0,1fr) minmax(0,2fr);container-type:size;overflow:hidden;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:#060505;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
 .pal-card.is-open .pal-more{transition:none}
-.pal-more__media{display:flex}
-.pal-more__media .pal-card__cup{height:calc(var(--k) * min(90cqh, 112cqw))}
-.pal-card.is-open .pal-more__media .pal-card__cup{animation:palCupIn 700ms var(--ease-snap) 180ms both}
-@keyframes palCupIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.pal-more__media{display:block;grid-column:1 / -1;grid-row:1;position:relative;overflow:hidden;min-width:0;min-height:0}
+.pal-more__main{grid-column:2;grid-row:1;position:relative;z-index:1}
 .pal-more__main{opacity:0;transition:opacity 180ms ease-in}
 .pal-card.is-open .pal-more__main{opacity:1;transition:opacity 360ms var(--ease-snap) 260ms}
-.pal-card.is-closing .pal-more__main,.pal-card.is-closing .pal-more__media .pal-card__cup{opacity:0;transition:opacity 180ms ease-in;animation:none}
+.pal-card.is-closing .pal-more__main{opacity:0;transition:opacity 180ms ease-in;animation:none}
 .pal-more__head{padding:clamp(18px,calc(2.8 * min(1vh, 9px)),28px) clamp(14px,1.6vw,22px) clamp(14px,calc(2 * min(1vh, 9px)),20px) clamp(24px,2.8vw,40px)}
 .pal-more__title{font-size:var(--fs-h4)}
 .pal-more__list{padding:0 clamp(24px,2.8vw,40px) 20px}
@@ -152,5 +156,55 @@
 .pal-more__item .pal-more__year,.pal-more__item>p:not(.pal-more__year){grid-row:auto;grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){
-.pal-more__main,.pal-more__media .pal-card__cup{transition:none!important;animation:none!important}
+.pal-more__main{transition:none!important;animation:none!important}
+}
+
+/* ── "Ver más" · imagen panorámica de fondo en todo el panel (trofeos a la izquierda, piso y sombras bajo el texto).
+   Se ajusta al alto del panel y se recorre para centrar los trofeos en la primera columna; nunca deja hueco a la izquierda. ── */
+.pal-more__photo{--ph:min(100cqh, 44cqw);position:absolute;bottom:0;left:min(0px, calc(100cqw / 6 - 0.62 * var(--ph)));display:block;height:var(--ph);width:auto;max-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%);transform-origin:15% 60%}
+@media (min-width:768px){
+.pal-card.is-open .pal-more__photo{animation:palPhotoIn 800ms var(--ease-snap) 120ms both}
+@keyframes palPhotoIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.pal-card.is-closing .pal-more__photo{opacity:0;transition:opacity 180ms ease-in;animation:none}
+}
+@media (prefers-reduced-motion:reduce){.pal-more__photo{animation:none!important;transition:none!important}}
+
+/* ── Variante apilada (artboard de tablet): sin tarjetas ni "Ver más"; una columna con las tres secciones ya desplegadas ── */
+
+/* ── Variante compacta (artboard de móvil): misma columna apilada, cada título solo con año y marcador ── */
+/* Tamaños como las stat-cards de Home (Tabla General · Datos Clave): título display fs-h5, textos mono fs-tags */
+/* Imagen al 80 % para que respire */
+
+/* Tablet y móvil: logo y título más juntos (el SVG del logo trae ~24px vacíos abajo) */
+
+/* ══ Tablet y móvil (≤1023px): sin tarjetas ni "Ver más"; una columna con las tres secciones desplegadas ══ */
+@media (max-width:1023px){
+body.hist-body{overflow-y:auto}
+.hist-scroll{height:auto;overflow:visible;scroll-snap-type:none}
+.pal-vitrina{height:auto}
+.pal-vitrina .hist-ch__body{height:auto}
+.pal-vitrina.is-banner .pal-cards{grid-template-columns:none;grid-template-rows:none;grid-auto-flow:row;grid-auto-rows:auto;grid-auto-columns:auto;gap:clamp(16px,2.4vw,24px);width:min(1180px,100%);margin:0;padding:0;overflow:visible}
+.pal-vitrina .pal-card{display:block;grid-row:auto;overflow:visible;border:0;background:none}
+.pal-vitrina .pal-card>.pal-card__media,.pal-vitrina .pal-card>.pal-card__body,.pal-vitrina .pal-more__close{display:none}
+.pal-vitrina .pal-more{position:relative;inset:auto;z-index:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto;min-height:min(400px, 52cqw);visibility:visible;opacity:1;container-type:inline-size;overflow:hidden;border:1px solid var(--atlas-border-soft);border-radius:var(--r-lg);background:#060505;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+.pal-vitrina .pal-more__media{display:block;grid-column:1 / -1;grid-row:1;position:relative;overflow:hidden;min-width:0;min-height:0}
+.pal-vitrina .pal-more__main{grid-column:2;grid-row:1;position:relative;z-index:1;opacity:1;transition:none}
+.pal-vitrina .pal-more__photo{--ph:min(400px, 52cqw);top:0;bottom:auto;animation:none}
+.pal-vitrina .pal-more__list{overflow:visible}
+.pal-vitrina .pal-more__item{opacity:1;transform:none;transition:none}
+.pal-vitrina .pal-vitrina__title{margin-top:-18px}
+}
+
+/* ══ Móvil (≤767px): misma columna, cada título solo con año y marcador ══ */
+@media (max-width:767px){
+.pal-vitrina .pal-more__meta,.pal-vitrina .pal-more__text{display:none}
+.pal-vitrina .pal-more__item{gap:4px;padding:12px 0}
+.pal-vitrina .pal-more__head{padding:14px 12px 12px 4px}
+.pal-vitrina .pal-more__list{padding:0 14px 8px 4px}
+.pal-vitrina .pal-more__year{font-size:12px}
+.pal-vitrina .pal-more__score{font-size:10px;color:var(--atlas-fg-2)}
+.pal-vitrina .pal-more__title{font-size:var(--fs-h5);line-height:var(--lh-title-sm);letter-spacing:var(--tr-title);color:var(--atlas-fg-1)}
+.pal-vitrina .pal-more__score{line-height:1.4}
+.pal-vitrina .pal-more__photo{--ph:min(320px, 41.6cqw)}
+.pal-vitrina .pal-more{min-height:0}
 }

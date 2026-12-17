@@ -10,14 +10,14 @@
 /* Display · League Spartan con métricas corregidas: de origen deja ~20% de
    aire bajo las mayúsculas y las pega al elemento de arriba. En Webflow con
    Futura PT no hace falta este bloque. */
-@font-face{font-family:"Futura PT";font-style:normal;font-weight:800;font-display:swap;src:url("../fonts/FuturaCyrillic-ExtraBold.ttf") format("truetype");ascent-override:79.5%;descent-override:12.5%;line-gap-override:0%}
-@font-face{font-family:"Owners Body";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/OwnersText-Regular.otf") format("opentype")}
-@font-face{font-family:"Owners Body";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/OwnersText-Medium.otf") format("opentype")}
+@font-face{font-family:"Futura PT";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/FuturaCyrillic-ExtraBold.ttf") format("truetype");ascent-override:79.5%;descent-override:12.5%;line-gap-override:0%}
+@font-face{font-family:"Owners Body";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/OwnersText-Regular.otf") format("opentype")}
+@font-face{font-family:"Owners Body";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/OwnersText-Medium.otf") format("opentype")}
 /* Mono · JetBrains Mono NoDot */
-@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/JetBrainsMonoNoDot-Regular.otf") format("opentype")}
-@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/JetBrainsMonoNoDot-Medium.otf") format("opentype")}
-@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/JetBrainsMonoNoDot-Bold.otf") format("opentype")}
-@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:800;font-display:swap;src:url("../fonts/JetBrainsMonoNoDot-ExtraBold.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-Regular.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-Medium.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-Bold.otf") format("opentype")}
+@font-face{font-family:"JetBrains Mono NoDot";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/JetBrainsMonoNoDot-ExtraBold.otf") format("opentype")}
 @font-face {
   font-family: "Atlas Display";
   font-style: normal;
@@ -42,13 +42,13 @@
 }
 
 /* Futura Cyrillic · 7 pesos (locales en /fonts). Instalada; aún sin rol asignado. */
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:300;font-display:swap;src:url("../fonts/FuturaCyrillic-Light.ttf") format("truetype");}
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/FuturaCyrillic-Book.ttf") format("truetype");}
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/FuturaCyrillic-Medium.ttf") format("truetype");}
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/FuturaCyrillic-Demi.ttf") format("truetype");}
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/FuturaCyrillic-Bold.ttf") format("truetype");}
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:800;font-display:swap;src:url("../fonts/FuturaCyrillic-ExtraBold.ttf") format("truetype");}
-@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:900;font-display:swap;src:url("../fonts/FuturaCyrillic-Heavy.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:300;font-display:swap;src:url("fonts/FuturaCyrillic-Light.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/FuturaCyrillic-Book.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/FuturaCyrillic-Medium.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/FuturaCyrillic-Demi.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/FuturaCyrillic-Bold.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/FuturaCyrillic-ExtraBold.ttf") format("truetype");}
+@font-face{font-family:"Futura Cyrillic";font-style:normal;font-weight:900;font-display:swap;src:url("fonts/FuturaCyrillic-Heavy.ttf") format("truetype");}
 
 :root {
   /* ═══════════════════════════════════════════════════════════
