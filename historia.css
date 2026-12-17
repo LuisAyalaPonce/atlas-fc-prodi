@@ -894,7 +894,7 @@ body:not(.hist-started) .hist-ch--cover .hist-ch__copy { opacity: 0; }
    siempre a la misma altura y el título crece hacia abajo.
    El primer año rueda con el scroll; segundo año y título cambian con fade.
    ═══════════════════════════════════════════════════════════════ */
-.hist-ch:not(.hist-ch--cover):not(.hist-ch--outro) > .hist-ch__body { visibility: hidden; }
+.hist--hud .hist-ch:not(.hist-ch--cover):not(.hist-ch--outro) > .hist-ch__body { visibility: hidden; }
 .hist-hud {
   position: fixed;
   z-index: 30;
