@@ -873,3 +873,62 @@ body:not(.hist-started) .hist-ch--cover .hist-ch__copy { opacity: 0; }
 .hist-btn:not(.hist-btn--red) > span,
 .hist-btn:not(.hist-btn--red):hover > span,
 .hist-btn:not(.hist-btn--red):focus-visible > span { transform: none; }
+
+
+/* ── Historia · fundido a negro arriba y abajo de cada capítulo: al cambiar de página
+   la división entre fotos se ve como una franja negra, no como el corte de una foto a otra ── */
+.hist--fade .hist-ch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #000 0%, #000 2.5%, rgba(0,0,0,0.55) 7%, rgba(0,0,0,0) 16%),
+    linear-gradient(to top, #000 0%, #000 2.5%, rgba(0,0,0,0.55) 7%, rgba(0,0,0,0) 16%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Texto fijo · un solo bloque para todos los capítulos (historia.js)
+   Año, título y acciones no se mueven con el scroll: el año queda
+   siempre a la misma altura y el título crece hacia abajo.
+   El primer año rueda con el scroll; segundo año y título cambian con fade.
+   ═══════════════════════════════════════════════════════════════ */
+.hist-ch:not(.hist-ch--cover):not(.hist-ch--outro) > .hist-ch__body { visibility: hidden; }
+.hist-hud {
+  position: fixed;
+  z-index: 30;
+  top: min(61dvh, calc(100dvh - 390px));
+  left: 0;
+  width: min(100%, calc(780px + 2 * var(--page-pad)));
+  box-sizing: border-box;
+  padding: 0 var(--page-pad);
+  display: grid;
+  gap: clamp(10px, 1.2vw, 18px);
+  justify-items: start;
+  align-content: start;
+  pointer-events: none;
+}
+.hist-hud.is-off { visibility: hidden; }
+.hist-hud .hist-ch__yearline, .hist-hud .hist-ch__title, .hist-hud .hist-ch__actions { opacity: 1; transform: none; transition: none; }
+.hist-hud .hist-ch__yearline { min-height: 1em; }
+.hist-hud .hist-ch__year { white-space: pre; }
+.hist-hud .hist-ch__star { transition: opacity 200ms var(--ease-snap), transform 200ms var(--ease-snap); }
+.hist-hud .hist-ch__star.is-hidden { opacity: 0; transform: scale(0.6); }
+.hist-hud .hist-ch__title { max-width: var(--hist-col); }
+.hist-hud .hist-ch__title em { font-style: normal; color: inherit; }
+/* Descripción siempre visible · hasta 3 renglones en escritorio, peso regular */
+.hist-hud .hist-ch__copy { display: block; opacity: 1; transform: none; transition: none; max-width: 780px; font-weight: var(--fw-regular); font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); color: var(--atlas-fg-1); }
+.hist-hud .hist-y2 { display: inline-block; }
+.hist-hud .hist-ch__actions { pointer-events: auto; }
+.hist-hud .hist-ch__actions.is-busy { pointer-events: none; }
+.hist-hud__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 767px) {
+  .hist-hud { top: 48dvh; width: 100%; gap: 10px; }
+}
+
+/* Títulos partidos a mano con <br>: en tablet y escritorio cada renglón se mantiene entero */
+@media (min-width:768px){.hist-nowrap{white-space:nowrap}}
+
+/* Descripción del texto fijo: máximo 3 renglones */
+.hist-hud .hist-ch__copy { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }

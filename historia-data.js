@@ -35,7 +35,7 @@ window.HISTORIA = [
     full: "<p>Seis décadas de hogar, los primeros títulos amateur y el salto al profesionalismo en 1943.</p>"
   },
   {
-    id: "1946", year: "1946-1950", era: "Primeras copas y un <em>sable argentino</em>", star: false,
+    id: "1946", year: "1946-1950", era: "<span class=\"hist-nowrap\">Primeras copas y un</span><br> <em>sable argentino</em>", star: false,
     media: "photo", grade: "bw", src: "assets/historia/hist-1946.avif", pos: "center 30%",
     copy: "Copa México del 46, y una victoria 3-2 sobre River Plate tan contundente que Perón regaló a los Zorros una réplica del sable de San Martín.",
     full: "<p>Copa México del 46, y una victoria 3-2 sobre River Plate tan contundente que Perón regaló a los Zorros una réplica del sable de San Martín.</p>"
@@ -47,7 +47,7 @@ window.HISTORIA = [
     full: "<p>22 de abril de 1951. Penal de Edwin Cubero ante Chivas y Atlas se convierte en el primer campeón de Liga jalisciense.</p>"
   },
   {
-    id: "1958", year: "1958", era: "La primera <em>academia</em> de México", star: false,
+    id: "1958", year: "1958", era: "<span class=\"hist-nowrap\">La primera <em>academia</em></span><br> de México", star: false,
     media: "photo", grade: "bw", src: "assets/historia/hist-1958.avif", pos: "center 30%",
     copy: "Antes que nadie, Atlas funda la primera escuela organizada de fútbol del país. Nace “La Academia”.",
     full: "<p>Antes que nadie, Atlas funda la primera escuela organizada de fútbol del país. Nace “La Academia”.</p>"

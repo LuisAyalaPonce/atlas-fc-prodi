@@ -143,7 +143,7 @@
     document.body.classList.toggle('hist-at-cover', i === 0);
     var hint = document.getElementById('histHint');
     if (hint) hint.style.opacity = i === 0 ? '1' : '0';
-    if (history.replaceState) history.replaceState(null, '', '#' + CH[i].id);
+    try { history.replaceState(null, '', '#' + CH[i].id); } catch (e) {}
   }
 
   var io = new IntersectionObserver(function (entries) {
@@ -294,6 +294,151 @@
     if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goTo(active - 1); }
   });
 
+  /* ── Texto fijo · año en ruleta y título que se reacomoda ─────
+     Un solo bloque encima de las fotos. Su contenido sale de la posición
+     del scroll: entre dos capítulos, cada dígito del año sube o baja hasta
+     el siguiente; el segundo año y el título cambian con fade. Portada y cierre conservan su propio texto. */
+  var hud = document.createElement('div');
+  hud.className = 'hist-hud is-off';
+  hud.innerHTML =
+    '<div class="hist-ch__yearline" aria-hidden="true"><p class="hist-ch__year"><span class="hist-y1"></span><span class="hist-y2"></span></p><span class="hist-ch__star is-hidden">' + STAR + '</span></div>' +
+    '<p class="hist-ch__title" aria-hidden="true"></p>' +
+    '<p class="hist-hud__sr" aria-live="polite"></p>' +
+    '<p class="hist-ch__copy"></p>' +
+    '<div class="hist-ch__actions">' +
+      '<div class="hist-share-wrap"><button type="button" class="hist-round" data-share aria-label="Compartir este capítulo">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7"/><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/></svg>' +
+      '</button></div></div>';
+  scroll.parentNode.insertBefore(hud, scroll.nextSibling);
+  var hY1 = hud.querySelector('.hist-y1');
+  var hY2 = hud.querySelector('.hist-y2');
+  var hStar = hud.querySelector('.hist-ch__star');
+  var hTitle = hud.querySelector('.hist-ch__title');
+  var hSr = hud.querySelector('.hist-hud__sr');
+  var hCopy = hud.querySelector('.hist-ch__copy');
+  var hActs = hud.querySelector('.hist-ch__actions');
+  var hShare = hud.querySelector('[data-share]');
+
+  function isChapter(c) { return c && !c.kind; }
+  function flat(html) {
+    return String(html).replace(/<br\s*\/?>\s*/gi, '\n').replace(/<[^>]+>/g, '')
+      .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').toUpperCase();
+  }
+  var TXT = CH.map(function (c) {
+    return isChapter(c) ? { year: plain(c.year), title: flat(c.era), star: !!c.star } : null;
+  });
+  var EMPTY = { year: '', title: '', star: false };
+  function rnd(a, b) { var x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return x - Math.floor(x); }
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
+
+  /* Primer año: cada dígito rueda en su propio tramo del paso (orden al azar,
+     fijo por capítulo). El segundo año no rueda dígito a dígito: sale con fade
+     y el nuevo entra con fade contando desde unos años antes. */
+  function splitYear(y) { var k = y.indexOf('-'); return k < 0 ? [y, ''] : [y.slice(0, k), y.slice(k + 1)]; }
+  function rollFirst(a, b, f, seg) {
+    var n = Math.max(a.length, b.length), out = '';
+    for (var k = 0; k < n; k++) {
+      var ca = a.charAt(k), cb = b.charAt(k);
+      var s0 = 0.05 + rnd(k + 1, seg) * 0.4, t = ease((f - s0) / 0.5);
+      if (/[0-9]/.test(cb)) {
+        var from = /[0-9]/.test(ca) ? +ca : 0;
+        out += String(Math.round(from + (+cb - from) * t));
+      } else out += t < 0.5 ? ca : cb;
+    }
+    return out;
+  }
+  var RUN = 6; /* años que recorre el segundo año al entrar */
+  function setYear(a, b, f, seg) {
+    var A = splitYear(a), B = splitYear(b), t;
+    hY1.textContent = f ? rollFirst(A[0], B[0], f, seg) : A[0];
+    if (!f) { hY2.textContent = A[1] ? '-' + A[1] : ''; hY2.style.opacity = ''; return; }
+    if (f < 0.5) {
+      t = ease(f / 0.4);
+      hY2.textContent = A[1] ? '-' + A[1] : '';
+      hY2.style.opacity = String(1 - t);
+    } else {
+      t = ease((f - 0.5) / 0.45);
+      hY2.textContent = B[1] ? '-' + (+B[1] - Math.round((1 - t) * RUN)) : '';
+      hY2.style.opacity = String(t);
+    }
+  }
+
+  /* Título y descripción: fade out de los actuales y fade in de los siguientes, en la misma posición */
+  function setTitle(c, op) {
+    if (hTitle._c !== c) { hTitle._c = c; hTitle.innerHTML = c ? c.era : ''; hCopy.innerHTML = c ? c.copy : ''; }
+    hTitle.style.opacity = op;
+    hCopy.style.opacity = op;
+  }
+
+  var shown = -2, hudIdx = -1;
+  function settle(i) {
+    if (shown === i) return;
+    shown = i;
+    var c = CH[i];
+    if (!isChapter(c)) return;
+    setYear(plain(c.year), '', 0, i);
+    setTitle(c, '');
+    hStar.classList.toggle('is-hidden', !c.star);
+    hSr.textContent = plain(c.year) + ' · ' + plain(c.era);
+  }
+  function setHudChapter(i) {
+    if (hudIdx === i) return;
+    hudIdx = i;
+    var c = CH[i];
+    if (!isChapter(c)) return;
+    hShare.setAttribute('data-share', c.id);
+    var pop = hud.querySelector('.hist-share-pop');
+    if (pop) pop.parentNode.removeChild(pop);
+  }
+
+  /* El texto sigue al scroll a la mitad de su velocidad: cada cambio de
+     capítulo tarda STEP ms aunque la foto llegue antes */
+  var STEP = 1300, shownPos = null, lastT = 0, hudFrame = 0;
+  function targetPos() { return scroll.scrollTop / (scroll.clientHeight || 1); }
+  function tickHud(now) {
+    hudFrame = 0;
+    var target = targetPos();
+    if (shownPos === null || noMotion) shownPos = target;
+    var dt = lastT ? Math.min(64, now - lastT) : 16;
+    lastT = now;
+    var gap = target - shownPos, rate = Math.max(1, Math.abs(gap) * 2) / STEP;
+    shownPos = Math.abs(gap) <= rate * dt ? target : shownPos + Math.sign(gap) * rate * dt;
+    renderHud(shownPos);
+    if (shownPos !== target) hudFrame = requestAnimationFrame(tickHud); else lastT = 0;
+  }
+  function kickHud() { if (!hudFrame) hudFrame = requestAnimationFrame(tickHud); }
+
+  function renderHud(pos) {
+    if (pos === undefined) pos = shownPos === null ? targetPos() : shownPos;
+    var i = Math.floor(pos + 0.002), f = pos - i;
+    if (f < 0.004 || f > 0.996 || noMotion) { i = Math.round(pos); f = 0; }
+    i = Math.max(0, Math.min(CH.length - 1, i));
+    var A = TXT[i], B = f ? TXT[i + 1] : null;
+    if (!f) {
+      hud.classList.toggle('is-off', !A);
+      hud.style.opacity = A ? '' : '0';
+      hActs.style.opacity = '';
+      hActs.classList.remove('is-busy');
+      if (A) { settle(i); setHudChapter(i); }
+      return;
+    }
+    shown = -2;
+    var a = A || EMPTY, b = B || EMPTY;
+    hud.classList.remove('is-off');
+    hud.style.opacity = A && B ? '' : String(A ? 1 - ease(f / 0.7) : ease((f - 0.3) / 0.7));
+    setYear(a.year, b.year, f, i);
+    if (f < 0.5) setTitle(A ? CH[i] : null, String(1 - ease(f / 0.4)));
+    else setTitle(B ? CH[i + 1] : null, String(ease((f - 0.5) / 0.4)));
+    hStar.classList.toggle('is-hidden', !(f < 0.5 ? a.star : b.star));
+    hActs.style.opacity = String(Math.abs(f - 0.5) * 2);
+    hActs.classList.add('is-busy');
+    setHudChapter(f < 0.5 ? i : i + 1);
+  }
+
+
+  scroll.addEventListener('scroll', kickHud, { passive: true });
+  window.addEventListener('resize', function () { shownPos = null; kickHud(); });
+
   /* ── Arranque · deep link + gate ──────────────────────────── */
   setActive(0);
   var hash = location.hash.replace('#', '');
@@ -305,4 +450,6 @@
   try { seen = sessionStorage.getItem('atlas-historia-gate') === '1'; } catch (e) {}
   if (!seen) gate.classList.add('is-open');
   else document.body.classList.add('hist-started');
+  shownPos = targetPos();
+  renderHud();
 })();
