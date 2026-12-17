@@ -84,7 +84,7 @@ window.HISTORIA = [
   },
   {
     id: "2026", year: "2026", era: "Una <em>nueva era</em>", star: true,
-    media: "photo", grade: "none", src: "assets/historia/hist-2026.avif", pos: "center 50%", draft: true,
+    media: "photo", grade: "none", src: "assets/historia/hist-2026.avif", pos: "center 50%",
     copy: "Grupo PRODI toma el timón del club para escribir el siguiente capítulo rojinegro.",
     full: "<p>Grupo PRODI toma el timón del club para escribir el siguiente capítulo rojinegro.</p>"
   },
